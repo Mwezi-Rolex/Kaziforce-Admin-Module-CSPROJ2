@@ -384,3 +384,4 @@ Not started (only if the user asks).
 **Next:** prompts 5/6 (figures, report) still to run; nothing pending on data.
 
 **Blockers:** none.
+- **Correction (D-108):** the first test-URL wiring omitted `search_path` and the suites fell through to `public` again (997 audit rows in the demo database). Both the setup file and the reset script now pin the schema and only append when absent; dev stayed at 60 audit rows across a full run, which passed 133/133.

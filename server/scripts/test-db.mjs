@@ -28,6 +28,7 @@ if (!ownerUrl || !appUrl) {
 }
 
 function withSchema(url) {
+  if (url.includes('options=')) return url
   return `${url}${url.includes('?') ? '&' : '?'}options=-c%20search_path%3D${SCHEMA}`
 }
 

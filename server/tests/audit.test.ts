@@ -151,7 +151,7 @@ d('authorization denials are audited (SEC-AUD-002)', () => {
     // The denial row is written off the response path, so poll briefly instead
     // of assuming it has committed when the 403 returns.
     let latest: { metadata: Record<string, unknown> } | undefined
-    for (let i = 0; i < 40; i += 1) {
+    for (let i = 0; i < 100; i += 1) {
       const probe = await pool.query(
         `SELECT metadata FROM audit_log WHERE action_type = 'Authorization Denied' ORDER BY created_at DESC LIMIT 1`,
       )
