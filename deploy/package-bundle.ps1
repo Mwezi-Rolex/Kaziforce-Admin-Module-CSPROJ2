@@ -1,0 +1,53 @@
+# Builds the two upload bundles for a redeploy and prints the exact commands to
+# run next. Safe to run: it only reads the repository and writes two .tgz files
+# into .\deploy-out\ (gitignored). It does not connect to Azure, does not read
+# any key, and does not store any password.
+#
+#   powershell -ExecutionPolicy Bypass -File deploy\package-bundle.ps1 `
+#       -Domain pamojaview.spaincentral.cloudapp.azure.com
+#
+# Run it from the repository root on Node 22 (npx -y node@22 is used here).
+param(
+  [Parameter(Mandatory = $true)][string]$Domain,
+  [string]$SshUser = 'azureuser',
+  [string]$KeyPath = "$env:USERPROFILE\.ssh\kaziforce-vm-key.pem"
+)
+$ErrorActionPreference = 'Stop'
+$root = (Resolve-Path "$PSScriptRoot\..").Path
+Set-Location $root
+if ($Domain -notmatch '^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9-]+)+$') { throw "Domain '$Domain' is not a valid host name." }
+
+$dirty = git status --porcelain -- src server deploy package.json
+if ($dirty) { throw "Uncommitted changes in src/server/deploy. Commit first so the archive matches what you tested:`n$dirty" }
+
+$out = Join-Path $root 'deploy-out'
+New-Item -ItemType Directory -Force $out | Out-Null
+
+Write-Host '1/4 Build the frontend (dist/) on this machine'
+& npx --yes pnpm@10.34.3 install --frozen-lockfile
+& npx --yes pnpm@10.34.3 build
+if (-not (Test-Path "$root\dist\index.html")) { throw 'dist/index.html missing after build.' }
+
+Write-Host '2/4 Package the source (LF line endings are enforced by .gitattributes, D-101)'
+$src = Join-Path $out 'pamojaview-src.tgz'
+git archive --format=tar.gz -o $src HEAD
+Write-Host '3/4 Package dist/'
+$dist = Join-Path $out 'pamojaview-dist.tgz'
+tar -czf $dist -C "$root\dist" .
+
+Write-Host '4/4 Verify no CRLF in the shell and config files inside the archive'
+foreach ($p in 'deploy/azure-vm-install.sh', 'deploy/smoke-test.sh', 'deploy/systemd/kaziforce-api.service', 'deploy/nginx/kaziforce.conf', 'deploy/sql/02_grants.sql') {
+  $bytes = & tar -xzOf $src $p | Out-String
+  if ($bytes.Contains("`r")) { throw "CRLF found in $p inside the archive. Stop and fix .gitattributes." }
+}
+$h1 = (Get-FileHash $src -Algorithm SHA256).Hash
+$h2 = (Get-FileHash $dist -Algorithm SHA256).Hash
+Write-Host ''
+Write-Host "Bundles ready in $out"
+Write-Host "  pamojaview-src.tgz   sha256 $h1"
+Write-Host "  pamojaview-dist.tgz  sha256 $h2"
+Write-Host ''
+Write-Host 'Next, run these yourself (they use your SSH key; nothing here reads it):'
+Write-Host "  scp -i `"$KeyPath`" `"$src`" `"$dist`" ${SshUser}@${Domain}:~/"
+Write-Host "  ssh -i `"$KeyPath`" ${SshUser}@${Domain}"
+Write-Host 'Then on the VM, follow docs/REDEPLOY_PAMOJAVIEW.md section 4.'

@@ -48,20 +48,20 @@ reconciliation of the three copies is in `docs/FINAL_RECONCILIATION.md`.
 | 5.5 | Audit explorer with filters, outcome pills and export (Moderator) | `screenshots/06-audit-moderator.png` |
 | 5.6 | Audit explorer as a Viewer, with no export control | `screenshots/07-audit-viewer-no-export.png` |
 | 5.7 | System settings (Super Admin) | `screenshots/08-settings-superadmin.png` |
-| 5.8 | Public landing page | `screenshots/01-landing.png` |
+| 5.8 | Public landing page (full page here; the Word report shows the upper part) | `screenshots/01-landing.png` |
 | 5.9 | Dashboard as a Viewer | `screenshots/03-dashboard-viewer.png` |
 | 5.10 | Not-found page | `screenshots/10-not-found.png` |
-| 4.6 | Wireframe: operator sign-in (replaces the exported Figma wireframe) | `wireframes/wf-4-6-login.png` |
-| 4.7 | Wireframe: dashboard with live analytics cards and 14-day trend | `wireframes/wf-4-7-dashboard.png` |
-| 4.8 | Wireframe: user management table with account record panel | `wireframes/wf-4-8-users.png` |
-| 4.9 | Wireframe: moderation queue with bulk bar and model-suggestion column | `wireframes/wf-4-9-queue.png` |
-| 4.10 | Wireframe: audit explorer with filters, read-only table and export control | `wireframes/wf-4-10-audit.png` |
+| 4.6 | Wireframe: operator sign-in, form beside a photograph with an overlay card | `wireframes/wf-4-6-login.png` |
+| 4.7 | Wireframe: dashboard with greeting hero, photo shortcut cards, live analytics cards and 14-day trend | `wireframes/wf-4-7-dashboard.png` |
+| 4.8 | Wireframe: user management with page head, account table and record panel | `wireframes/wf-4-8-users.png` |
+| 4.9 | Wireframe: moderation queue with page head, bulk bar and model-suggestion column | `wireframes/wf-4-9-queue.png` |
+| 4.10 | Wireframe: audit explorer with page head, filters, read-only table and export control | `wireframes/wf-4-10-audit.png` |
 
 All ten screenshots were recaptured from the running application on 24 November
-2026, after the interface declutter, with `docs/draft/evidence/capture-screenshots.mjs`; the per-file route,
+2026, after the visual upgrade (D-112), with `docs/draft/evidence/capture-screenshots.mjs`; the per-file route,
 role, time, size and SHA-256 are in `docs/draft/evidence/o-screenshot-register.json`.
 None is taken from the design export or the hosted adaptation. The five
-wireframes (Figures 4.6 to 4.10) are drawn from the implemented layouts by
+wireframes (Figures 4.6 to 4.10) are drawn, also on 24 November, from the implemented layouts by
 `docs/draft/evidence/build-wireframes.mjs`; they are low-fidelity schematics,
 not exports from the design tool, and they omit the role switcher that the
 original wireframes showed (decision D-013).
@@ -142,13 +142,17 @@ The clone-to-running sequence in `README.md` is:
 **Deployment.** On 21 November 2026 the system was deployed to an Azure virtual
 machine (Ubuntu 24.04.5 LTS, 2 vCPU, 3.8 GiB RAM, region Spain Central) behind
 Nginx with a Let's Encrypt certificate, at
-`https://kaziforce-demo.spaincentral.cloudapp.azure.com`. The operator ran
+`https://kaziforce-demo.spaincentral.cloudapp.azure.com`, the address before the PamojaView rename. The operator ran
 `deploy/azure-vm-install.sh`, which scripts the numbered steps of
 `docs/DEPLOY.md`, then certbot, then the smoke test, and pasted the output
 back (Appendix 5; evidence track D). Planning had named the East US region;
 the student subscription's region policy refused it, so an allowed region was
-used (D-071). Deployment followed the 20 November submission. Response time,
-load and uptime on the server are not measured.
+used (D-071). Deployment followed the 20 November submission. The current build
+and the PamojaView address are packaged for redeployment by
+`docs/REDEPLOY_PAMOJAVIEW.md` and `deploy/package-bundle.ps1`; that redeployment
+and a smoke test of it are not yet recorded, so the 13-pass result below
+describes the 21 November build. Response time, load and uptime on the server
+are not measured.
 
 ## 5.3 System Implementation
 
@@ -381,12 +385,26 @@ the web server. Results are reported in §5.7.
 
 ### 5.3.8 Public interface
 
-The console is wrapped in a minimal public site: a landing page, a sign-in page
-and a not-found page. The landing page was designed from the existing design
-tokens. The product name in the interface replaced the placeholder brand from the
-design export, and the wireframe role-switching control present in that export
-was removed entirely, because the operator's role is derived from the signed
-session and must not be self-selectable.
+The console is wrapped in a public site: a landing page, a sign-in page and a
+not-found page. The landing page opens with a full-bleed photograph and the
+headline over a dark scrim, with three overlay cards that restate facts of the
+build: three operator tiers, five console screens and no decisions made by the
+model. Below it, a numbered sequence (report, review, record) sits beside a
+photograph; five cards describe the console screens; three portrait cards list
+what each operator tier can do; and four questions answer what a reviewer asks
+most often (does the model decide, can the audit log change, what can a Viewer
+do, how is access controlled). The sign-in page pairs the form with a photograph
+and an overlay card. Text over a photograph sits on a gradient scrim or a
+translucent card; the contrast of those overlays was not measured with a tool.
+The photographs come from Pexels under the Pexels licence and are credited in
+`public/images/CREDITS.md`. The product name in the interface replaced the
+placeholder brand from the design export, and the wireframe role-switching
+control present in that export was removed entirely, because the operator's role
+is derived from the signed session and must not be self-selectable.
+
+Every console screen opens with a page head: a photograph that fades into the
+brand colour, the screen's title and one sentence on its purpose. The dashboard
+puts the greeting and the live queue summary on its hero photograph (D-112).
 
 Inside the console, a persistent rail lists the screens the session may open:
 five entries for a Super Admin, with System Settings hidden from the other

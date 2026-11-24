@@ -19,10 +19,15 @@ mkdirSync(outDir, { recursive: true })
 const BASE = process.env.BASE_URL || 'http://localhost:8443'
 const CHROME = process.env.CHROME_PATH || 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe'
 
+// Local demo sign-ins by default (docs/BROWSER_CHECKLIST.md). To capture a
+// deployed site, set BASE_URL and CAPTURE_VIEWER_PASSWORD, CAPTURE_MODERATOR_PASSWORD
+// and CAPTURE_SUPERADMIN_PASSWORD in the shell for that run only; nothing is
+// written to disk. Production passwords live in the VM's root-only file.
+const env = process.env
 const ACCOUNTS = {
-  viewer: ['viewer@kaziforce.local', 'ViewerDemo!2026'],
-  moderator: ['moderator@kaziforce.local', 'ModeratorDemo!2026'],
-  superadmin: ['superadmin@kaziforce.local', 'SuperDemo!2026'],
+  viewer: [env.CAPTURE_VIEWER_EMAIL || 'viewer@kaziforce.local', env.CAPTURE_VIEWER_PASSWORD || 'ViewerDemo!2026'],
+  moderator: [env.CAPTURE_MODERATOR_EMAIL || 'moderator@kaziforce.local', env.CAPTURE_MODERATOR_PASSWORD || 'ModeratorDemo!2026'],
+  superadmin: [env.CAPTURE_SUPERADMIN_EMAIL || 'superadmin@kaziforce.local', env.CAPTURE_SUPERADMIN_PASSWORD || 'SuperDemo!2026'],
 }
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 const browser = await puppeteer.launch({ executablePath: CHROME, headless: true, args: ['--no-sandbox'] })
@@ -104,6 +109,11 @@ await clickText(p, 'button', /^\s*view\s*$/)
 await sleep(1200)
 await shot('04-users-moderator.png', '/console/users', 'Moderator', 'View clicked for the first listed account; record panel open. No sanction submitted.', p)
 await nav(p, 'Moderation Queue')
+// The first prediction after the model service starts is slow and can exceed the
+// client timeout, which correctly shows "Suggestion unavailable". Reload once so
+// the figure shows the warm state the report describes.
+await p.reload({ waitUntil: 'networkidle0' })
+await sleep(2500)
 // Checkbox order: toolbar select-all, table-header select-all, then one per row.
 // Tick the first two row boxes only, so the bulk bar reads "2 selected".
 const boxes = await p.$$('input[type=checkbox]')

@@ -18,3 +18,6 @@ ml/tests/__pycache__/
 server/.pgdata-stderr.log
 server/.pgdata-stdout.log
 server/.pgdata*
+
+# Redeploy bundles written by deploy/package-bundle.ps1
+deploy-out/
