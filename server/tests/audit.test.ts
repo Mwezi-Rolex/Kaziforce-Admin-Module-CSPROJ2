@@ -148,14 +148,24 @@ d('authorization denials are audited (SEC-AUD-002)', () => {
       `SELECT count(*)::int AS n FROM audit_log WHERE action_type = 'Authorization Denied'`,
     )
     await request(app).get('/api/v1/audit/export.csv').set('Cookie', cookie).expect(403)
-    const after = await pool.query(
-      `SELECT metadata FROM audit_log WHERE action_type = 'Authorization Denied' ORDER BY created_at DESC LIMIT 1`,
-    )
+    // The denial row is written off the response path, so poll briefly instead
+    // of assuming it has committed when the 403 returns.
+    let latest: { metadata: Record<string, unknown> } | undefined
+    for (let i = 0; i < 40; i += 1) {
+      const probe = await pool.query(
+        `SELECT metadata FROM audit_log WHERE action_type = 'Authorization Denied' ORDER BY created_at DESC LIMIT 1`,
+      )
+      if (probe.rows[0]?.metadata?.requiredPermission === 'audit.export') {
+        latest = probe.rows[0]
+        break
+      }
+      await new Promise((resolve) => setTimeout(resolve, 50))
+    }
     const { rows } = await pool.query(
       `SELECT count(*)::int AS n FROM audit_log WHERE action_type = 'Authorization Denied'`,
     )
     expect(rows[0].n).toBeGreaterThan(before.rows[0].n)
-    expect(after.rows[0].metadata).toMatchObject({ requiredPermission: 'audit.export', role: 'viewer' })
+    expect(latest?.metadata).toMatchObject({ requiredPermission: 'audit.export', role: 'viewer' })
   })
 })
 

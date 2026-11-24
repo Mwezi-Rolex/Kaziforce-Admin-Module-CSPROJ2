@@ -90,20 +90,54 @@ const OPERATORS = [
   { email: 'superadmin@kaziforce.local', name: 'Sasha Super Admin (Demo)', role: ROLE_NAMES[2] },
 ]
 
-// Sample platform accounts mirroring the Figma export's seed rows (usr_*) — SAMPLE DATA.
+// Sample platform accounts (SAMPLE DATA). Invented names on example.com, fixed
+// order, no randomness: every run produces the same rows. Statuses cover the
+// account axis (active, suspended, terminated) so the record panel and the
+// status filter have something real to show.
 const SAMPLE_USERS = [
-  { email: 'adwoa.mensah@example.com', name: 'Adwoa Mensah (Sample)', role: 'viewer', status: ACCOUNT_STATUS.Active },
-  { email: 'isaac.njeri@example.com', name: 'Isaac Njeri (Sample)', role: 'moderator', status: ACCOUNT_STATUS.Suspended },
-  { email: 'zainab.okafor@example.com', name: 'Zainab Okafor (Sample)', role: 'viewer', status: ACCOUNT_STATUS.Active },
-  { email: 'moses.kato@example.com', name: 'Moses Kato (Sample)', role: 'viewer', status: ACCOUNT_STATUS.Active },
+  { email: 'adwoa.mensah@example.com', name: 'Adwoa Mensah', role: 'viewer', status: ACCOUNT_STATUS.Active },
+  { email: 'isaac.njeri@example.com', name: 'Isaac Njeri', role: 'moderator', status: ACCOUNT_STATUS.Suspended },
+  { email: 'zainab.okafor@example.com', name: 'Zainab Okafor', role: 'viewer', status: ACCOUNT_STATUS.Active },
+  { email: 'moses.kato@example.com', name: 'Moses Kato', role: 'viewer', status: ACCOUNT_STATUS.Active },
+  { email: 'lerato.dlamini@example.com', name: 'Lerato Dlamini', role: 'viewer', status: ACCOUNT_STATUS.Active },
+  { email: 'chinedu.eze@example.com', name: 'Chinedu Eze', role: 'viewer', status: ACCOUNT_STATUS.Active },
+  { email: 'fatoumata.diallo@example.com', name: 'Fatoumata Diallo', role: 'moderator', status: ACCOUNT_STATUS.Suspended },
+  { email: 'aleksandra.wisniewska-kowalczyk@example.com', name: 'Aleksandra Wiśniewska-Kowalczyk', role: 'viewer', status: ACCOUNT_STATUS.Active },
+  { email: 'nguyen.thi.minh.anh@example.com', name: 'Nguyễn Thị Minh Anh', role: 'viewer', status: ACCOUNT_STATUS.Active },
+  { email: 'kwame.boateng@example.com', name: 'Kwame Boateng', role: 'viewer', status: ACCOUNT_STATUS.Terminated },
+  { email: 'thandiwe.ncube@example.com', name: 'Thandiwe Ncube', role: 'viewer', status: ACCOUNT_STATUS.Active },
+  { email: 'yusuf.abdallah@example.com', name: 'Yusuf Abdallah', role: 'viewer', status: ACCOUNT_STATUS.Active },
+  { email: 'amara.nwosu@example.com', name: 'Amara Nwosu', role: 'viewer', status: ACCOUNT_STATUS.Active },
+  { email: 'sipho.mokoena@example.com', name: 'Sipho Mokoena', role: 'viewer', status: ACCOUNT_STATUS.Active },
 ]
 
-const SAMPLE_CONTENT = [
-  { type: 'Gig listing', ownerIdx: 0, flag: { severity: 'High', status: 'Pending', category: 'off_platform_payment', reason: 'Possible off-platform payment request' } },
-  { type: 'Review', ownerIdx: 1, flag: { severity: 'Medium', status: 'Pending', category: 'abusive_language', reason: 'Review references undisclosed contact details' } },
-  { type: 'Portfolio submission', ownerIdx: 2, flag: { severity: 'Low', status: 'Pending', category: 'ip_infringement', reason: 'Portfolio item flagged for policy review' } },
-  { type: 'Gig listing', ownerIdx: 3, flag: { severity: 'High', status: 'Escalated', category: 'spam_or_promotion', reason: 'Repeated policy violations; escalated to Super Admin' } },
+// Worst-case profile (SEED_PROFILE=worst): values from the break-ui catalogue —
+// the longest plausible local part, a name that wraps at any sensible column
+// width, and non-Latin text.
+const WORST_USERS = [
+  { email: 'bartholomew.fitzgerald-kowalczyk.the-third@example.com', name: 'Bartholomew Fitzgerald-Kowalczyk Montgomery the Third', role: 'viewer', status: ACCOUNT_STATUS.Active },
+  { email: 'o.qu@example.com', name: 'Jo O. Qu', role: 'viewer', status: ACCOUNT_STATUS.Active },
+  { email: `${'a'.repeat(64)}@example.com`, name: 'A'.repeat(90), role: 'viewer', status: ACCOUNT_STATUS.Active },
+  { email: 'timur.petrov@example.com', name: 'Тимур Петров', role: 'viewer', status: ACCOUNT_STATUS.Suspended },
 ]
+
+const CONTENT_TYPES = ['Gig listing', 'Review', 'Portfolio submission'] as const
+
+// 27 flags: 14 Pending, 6 Approved, 4 Rejected, 3 Escalated. The queue lane holds
+// 24 of them, more than the 20-row page, so the pager and bulk bar are reachable;
+// the three escalated rows make Overrule / Uphold-and-ban visible.
+const FLAG_PLAN = [
+  ...Array.from({ length: 14 }, (_, i) => ({ status: 'Pending', i })),
+  ...Array.from({ length: 6 }, (_, i) => ({ status: 'Approved', i: i + 14 })),
+  ...Array.from({ length: 4 }, (_, i) => ({ status: 'Rejected', i: i + 20 })),
+  ...Array.from({ length: 3 }, (_, i) => ({ status: 'Escalated', i: i + 24 })),
+]
+
+const SEVERITIES = ['High', 'Medium', 'Low'] as const
+const SEED_ACTOR = { email: 'seed@example.com', name: 'Seed data (synthetic)' }
+
+// One ACTIVE owner receives an escalated flag so Uphold-and-ban is meaningful.
+const ESCALATED_OWNER_IDX = 11
 
 const SAMPLE_SETTINGS: Array<[string, string, boolean]> = [
   ['sample.moderation.queue_threshold', '20', false],
@@ -187,39 +221,118 @@ async function main() {
 
     const isProduction = process.env.NODE_ENV === 'production'
     const passwords = resolveOperatorPasswords(isProduction)
+    const operatorIds: Record<string, string> = {}
     for (const op of OPERATORS) {
       const hash = await bcrypt.hash(passwords[op.role], 12)
-      await upsertUser(op.email, op.name, op.role, ACCOUNT_STATUS.Active, hash, true)
+      operatorIds[op.role] = await upsertUser(op.email, op.name, op.role, ACCOUNT_STATUS.Active, hash, true)
     }
     for (const u of SAMPLE_USERS) {
       await upsertUser(u.email, u.name, u.role, u.status, null, false) // platform accounts never sign in here
     }
 
+    // SEED_PROFILE=worst adds the break-ui worst-case rows on top of the demo
+    // set: long and non-Latin identities plus a large page count. Fixed input,
+    // so the worst profile is as reproducible as the demo one.
+    const profile = process.env.SEED_PROFILE === 'worst' ? 'worst' : 'demo'
+    if (profile === 'worst') {
+      for (const u of WORST_USERS) await upsertUser(u.email, u.name, u.role, u.status, null, false)
+      for (let i = 0; i < 40; i += 1) {
+        const n = String(i + 1).padStart(2, '0')
+        await upsertUser(`person.${n}@example.com`, `Additional Person ${n}`, 'viewer', ACCOUNT_STATUS.Active, null, false)
+      }
+    }
+
     // Sample content + flags (SAMPLE DATA) — replace prior sample rows so the
-    // seed is idempotent (audit_log rows referencing them stay, by design).
+    // seed is idempotent. Seeded audit rows are deleted first (the ledger is
+    // INSERT-only for the app role, but the seed runs as the table owner).
     await conn.query(
       `DELETE FROM flags WHERE content_item_id IN (
          SELECT id FROM content_items WHERE owner_id IN (SELECT id FROM users WHERE email LIKE '%@example.com'))`,
     )
     await conn.query(`DELETE FROM content_items WHERE owner_id IN (SELECT id FROM users WHERE email LIKE '%@example.com')`)
+    await conn.query(`DELETE FROM audit_log WHERE metadata->>'seed' = 'true'`)
+
+    // Returning to the demo profile drops the worst-case population too, so the
+    // two profiles are exclusive rather than additive across runs.
+    if (profile === 'demo') {
+      await conn.query(`DELETE FROM users WHERE lower(email) LIKE 'person.%@example.com' OR lower(email) = ANY($1)`, [
+        WORST_USERS.map((u) => u.email.toLowerCase()),
+      ])
+    }
+
     const userIds = await conn.query<{ id: string; email: string }>(
-      `SELECT id, email FROM users WHERE lower(email) LIKE '%@example.com'`,
+      `SELECT id, email FROM users WHERE lower(email) LIKE '%@example.com' AND lower(email) <> $1`,
+      [SEED_ACTOR.email],
     )
-    const byEmail = new Map(userIds.rows.map((r) => [r.email, r.id]))
+    const byEmail = new Map(userIds.rows.map((r) => [r.email.toLowerCase(), r.id]))
     const ownerIds = SAMPLE_USERS.map((u) => byEmail.get(u.email.toLowerCase())!)
-    const reporter = ownerIds[2]
-    for (const item of SAMPLE_CONTENT) {
+    // Reporters rotate across five accounts so record-panel counts differ.
+    const reporterFor = (i: number) => ownerIds[2 + (i % 5)]
+    const moderatorId = operatorIds.moderator
+    const now = Date.now()
+    const flagIds: string[] = []
+
+    for (const { status, i } of FLAG_PLAN) {
+      const ownerIdx = status === 'Escalated' && i % 2 === 0 ? ESCALATED_OWNER_IDX : i % 9
+      // Two owners carry several items so the record panel has real history.
+      const owner = i % 7 === 0 ? ownerIds[2] : i % 5 === 0 ? ownerIds[1] : ownerIds[ownerIdx]
+      const [category, reason] = [
+        ['off_platform_payment', 'Possible off-platform payment request'],
+        ['abusive_language', 'Abusive or dismissive language in the body'],
+        ['spam_or_promotion', 'Repeated promotional links across listings'],
+        ['credential_misrepresentation', 'Claimed certification not evidenced'],
+        ['ip_infringement', 'Portfolio item may reuse protected work'],
+        ['other', 'Reported by a buyer for policy review'],
+      ][i % 6]
+      const createdAt = new Date(now - i * 37 * 60_000)
       const { rows } = await conn.query(
-        `INSERT INTO content_items (content_type, owner_id)
-         VALUES ($1, $2)
+        `INSERT INTO content_items (content_type, owner_id, created_at)
+         VALUES ($1, $2, $3)
          RETURNING id`,
-        [item.type, ownerIds[item.ownerIdx]],
+        [CONTENT_TYPES[i % 3], owner, new Date(createdAt.getTime() - 86_400_000)],
       )
-      await conn.query(
-        `INSERT INTO flags (content_item_id, reported_by, severity, flag_status, reason, reason_category)
-         VALUES ($1, $2, $3, $4, $5, $6)`,
-        [rows[0].id, reporter, item.flag.severity, item.flag.status, item.flag.reason, item.flag.category],
+      const decided = status === 'Approved' || status === 'Rejected'
+      const flag = await conn.query<{ id: string }>(
+        `INSERT INTO flags (content_item_id, reported_by, severity, flag_status, reason, reason_category, created_at, decided_by, decided_at)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+         RETURNING id`,
+        [
+          rows[0].id,
+          reporterFor(i),
+          SEVERITIES[i % 3],
+          status,
+          reason,
+          category,
+          createdAt,
+          decided ? moderatorId : null,
+          decided ? new Date(createdAt.getTime() + 3_600_000) : null,
+        ],
       )
+      flagIds.push(flag.rows[0].id)
+    }
+
+    if (profile === 'worst') {
+      // 60 extra pending flags with long reasons, owned in rotation.
+      const worstIds = WORST_USERS.map((u) => byEmail.get(u.email.toLowerCase())!)
+      for (let i = 0; i < 60; i += 1) {
+        const created = new Date(now - i * 11 * 60_000)
+        const item = await conn.query<{ id: string }>(
+          `INSERT INTO content_items (content_type, owner_id, created_at) VALUES ($1, $2, $3) RETURNING id`,
+          [CONTENT_TYPES[i % 3], worstIds[i % worstIds.length], created],
+        )
+        const flag = await conn.query<{ id: string }>(
+          `INSERT INTO flags (content_item_id, reported_by, severity, flag_status, reason, reason_category, created_at)
+           VALUES ($1, $2, $3, 'Pending', $4, 'other', $5) RETURNING id`,
+          [
+            item.rows[0].id,
+            reporterFor(i),
+            SEVERITIES[i % 3],
+            `Worst-case probe row ${i + 1}: a deliberately long report reason that occupies several lines in the queue table and must not squeeze the action buttons out of the row.`,
+            created,
+          ],
+        )
+        flagIds.push(flag.rows[0].id)
+      }
     }
 
     for (const [key, value, toggle] of SAMPLE_SETTINGS) {
@@ -231,8 +344,56 @@ async function main() {
       )
     }
 
+    // Seeded audit history (SAMPLE DATA). The actor is a dedicated user
+    // (seed@example.com) and every row also carries metadata.seed = true, so no
+    // seeded event can be mistaken for a real operator action (D-107).
+    const seedActorId = await upsertUser(SEED_ACTOR.email, SEED_ACTOR.name, 'viewer', ACCOUNT_STATUS.Active, null, true)
+    const actions = [
+      'Operator Login',
+      'Content Approved',
+      'Content Rejected',
+      'Content Escalated',
+      'User Suspended',
+      'Role Assigned',
+      'Configuration Updated',
+      'Flag Overruled',
+      'Escalation Upheld',
+      'Authorization Denied',
+    ]
+    const targetUsers = ownerIds
+    for (let i = 0; i < 60; i += 1) {
+      const outcome = i % 13 === 0 ? 'Failure' : i % 9 === 0 ? 'Blocked' : 'Success'
+      const isUserTarget = i % 4 === 0
+      await conn.query(
+        `INSERT INTO audit_log (operator_id, action_type, target_entity_type, target_entity_id, metadata, created_at, actor_ip, outcome, correlation_id)
+         VALUES ($1, $2, $3, $4, $5::jsonb, $6, '127.0.0.1', $7, $8)`,
+        [
+          seedActorId,
+          actions[i % actions.length],
+          isUserTarget ? 'platform_user' : 'flag',
+          isUserTarget ? targetUsers[i % targetUsers.length] : flagIds[i % flagIds.length],
+          JSON.stringify({ seed: true, note: `Seeded history row ${i + 1}` }),
+          new Date(now - ((i * 5) % 336) * 3_600_000),
+          outcome,
+          `seed-${String(i + 1).padStart(3, '0')}`,
+        ],
+      )
+    }
+
+    const counts = await conn.query<{ users: string; flags: string; content: string; audit: string; settings: string }>(
+      `SELECT
+         (SELECT count(*) FROM users) AS users,
+         (SELECT count(*) FROM flags) AS flags,
+         (SELECT count(*) FROM content_items) AS content,
+         (SELECT count(*) FROM audit_log) AS audit,
+         (SELECT count(*) FROM system_settings) AS settings`,
+    )
+
     await conn.query('COMMIT')
-    console.log('seed complete — SAMPLE DATA inserted (roles, permissions, 3 demo operators, 4 sample accounts, 4 content items + flags, 3 settings keys)')
+    const c = counts.rows[0]
+    console.log(
+      `seed complete (${profile} profile) — SAMPLE DATA: ${c.users} users, ${c.content} content items, ${c.flags} flags, ${c.audit} audit rows, ${c.settings} settings keys`,
+    )
     if (isProduction) {
       // Never print production credentials.
       console.log('operator accounts seeded from environment variables (passwords not shown).')

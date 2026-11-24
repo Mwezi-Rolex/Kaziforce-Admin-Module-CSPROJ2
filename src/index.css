@@ -61,6 +61,12 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
 .user-table-scroll::-webkit-scrollbar-track { background: #e6e5dc; }
 .user-table-scroll::-webkit-scrollbar-thumb { border: 3px solid #e6e5dc; border-radius: 99px; background: #718078; }
 
+/* User table: a 64-character local part wraps instead of widening the table
+   past the viewport and pushing the action buttons out of view. */
+.users-table td:nth-child(2) { overflow-wrap: anywhere; max-width: 280px; }
+.users-table td:last-child, .users-table th:last-child { white-space: nowrap; }
+.users-table td:last-child button { flex-shrink: 0; }
+
 /* Account record layout (DISCREPANCIES row 19, fixed): the grid previously
    addressed a five-child shape (children 1-3 left, 4-5 right), but the page
    renders TWO children — the account table (1st) and the record panel (2nd) —
@@ -90,6 +96,13 @@ table { width:100%; border-collapse:collapse; text-align:left; } th { background
 
 .pill { display:inline-flex; align-items:center; gap:4px; border-radius:999px; border:1px solid #d4d8d1; padding:3px 7px; font-family:'DM Mono'; font-size:9px; line-height:1; letter-spacing:.03em; color:#5d6961; background:#f5f5ef; }.pill-high { color:#963721; background:#fff0eb; border-color:#e4b3a7; }.pill-medium { color: #89651d; background:#fff7df; border-color:#e8d398; }.pill-low, .pill-active { color:#246144; background:#e9f4eb; border-color:#afd0b7; }.pill-suspended { color:#6c5242; background:#f1ece7; border-color:#d8c9bc; }
 
+/* Queue table: keep the three decision buttons inside 1440 px (break-ui probe).
+   Tighter cells and a single-line reporter give back the width the Actions
+   column needs; the table still scrolls horizontally below ~1000 px. */
+.queue-table td, .queue-table th { padding-left: 10px; padding-right: 10px; }
+.queue-table td:last-child, .queue-table th:last-child { white-space: nowrap; }
+.queue-table td:last-child button { flex-shrink: 0; }
+.queue-table td:nth-child(3) button { display: block; max-width: 190px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .bulkbar { display:flex; align-items:center; justify-content:space-between; margin-top:12px; border:1px solid #a9c9b1; background:#edf5ed; padding:10px 12px; }
 .decision { border:1px solid #cfd3cb; border-radius:2px; background:#fff; padding:6px 7px; font-size:10px; color:#546259; }.decision:hover { background:#edf2ed; }.decision.approve { color:#276344; }.decision.reject { color:#9a3b27; }
 .toggle { position:relative; height:24px; width:44px; border:0; border-radius:999px; background:#276344; padding:3px; }.toggle span { display:block; height:18px; width:18px; border-radius:999px; background:#fff; transition:transform .2s ease; }
@@ -124,6 +137,12 @@ table { width:100%; border-collapse:collapse; text-align:left; } th { background
 }
 
 /* Narrow tablet / large phone: single column, compact rail, stacked panels. */
+/* The console is a desktop surface; below 960 px it pans instead of
+   squeezing the rail into a 126 px main column (break-ui probe). */
+@media (max-width: 960px) {
+  .kz-console { min-width: 960px; }
+}
+
 @media (max-width: 900px) {
   .console-rail { width: 176px; padding-left: 12px; padding-right: 12px; }
   .console-main { margin-left: 176px; }

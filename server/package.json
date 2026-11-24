@@ -13,7 +13,8 @@
     "seed": "tsx src/seed/seed.ts",
     "bootstrap": "node scripts/bootstrap.mjs",
     "test": "jest --runInBand",
-    "demo:reset": "node scripts/reset-demo-locks.mjs"
+    "demo:reset": "node scripts/reset-demo-locks.mjs",
+    "test:db:reset": "node scripts/test-db.mjs"
   },
   "dependencies": {
     "bcryptjs": "^3.0.2",

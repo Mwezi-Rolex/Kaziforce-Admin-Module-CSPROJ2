@@ -374,3 +374,13 @@ Not started (only if the user asks).
 **Next:** prompt 5 (seed-populated lists) per `docs/prompts/declutter-rebrand-and-final-doc.md`.
 
 **Blockers:** none.
+
+---
+
+## Seed-populated lists and test isolation (2026-11-24, branch chore/declutter-pamojaview)
+
+**Done:** seeded demo data expanded through the seed only (D-109): 14 accounts incl. suspended/terminated, 27 flags across every status/severity, 3 escalated, 60 marked audit rows over 14 days (D-107), settings keys. Backed up the old database to `server/.pgdata-backup-2026-11-24.sql` (ignored by `server/.pgdata*`), recreated and re-seeded it. Jest now runs in a `kaziforce_test` schema via `TEST_*` URLs and `npm run test:db:reset` (D-108), so suites no longer pollute the demo. break-ui pass over every list: seeded and zero-row states correct; fixed the queue Actions clip at 1440 and the long-email users overflow.
+
+**Next:** prompts 5/6 (figures, report) still to run; nothing pending on data.
+
+**Blockers:** none.

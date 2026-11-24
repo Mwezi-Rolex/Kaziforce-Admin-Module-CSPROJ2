@@ -338,7 +338,7 @@ export function QueuePage() {
           </div>
         ) : (
           <div className="table-scroll">
-            <table>
+            <table className="queue-table">
               <thead>
                 <tr>
                   <th>

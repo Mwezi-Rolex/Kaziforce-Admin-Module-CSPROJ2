@@ -223,7 +223,7 @@ export function UsersPage() {
             </div>
           ) : (
             <div className="table-scroll">
-              <table>
+              <table className="users-table">
                 <thead>
                   <tr>
                     <th>View</th>
