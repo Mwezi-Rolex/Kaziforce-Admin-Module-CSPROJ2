@@ -319,3 +319,26 @@ Not started (only if the user asks).
 **Next:** owner hard-refreshes the site (Ctrl+F5) and confirms sign-in plus the dashboard; optional Nginx rate-limit/JSON-log merge by hand (certbot owns the live file).
 
 **Blockers:** none.
+
+---
+## Chapter 5 figure refresh (2026-11-24)
+**Done:** all ten screenshots recaptured and the register rewritten; five wireframes redrawn in docs/draft/wireframes; chapter-5 draft figure list, Figure 5.3/5.4 text and defect table updated (D-102).
+**Next:** populate an escalated item and recapture Figure 5.4 (09-escalation-superadmin.png); confirm the queue Actions-column clip in a headed browser; paste the wireframes and screenshots into the Word file by hand.
+**Blockers:** none.
+
+
+---
+## Prompt series: declutter, rebrand, final document (2026-11-24)
+**Done:** wrote `docs/prompts/declutter-rebrand-and-final-doc.md`: six prompts (slop inventory, slop removal, optional anti-slop lint, PamojaView frontend rename, seed-populated lists, figure recapture, new Word document), each naming the `.zcode/skills` it loads. No code changed.
+**Next:** the user sends prompt 1 in a fresh session.
+**Blockers:** none.
+
+---
+
+## Frontend slop audit (2026-11-24, branch chore/declutter-pamojaview)
+
+**Done:** `docs/SLOP_AUDIT.md` written (D-103): 108 rows across the six requested categories (A 37, B 6, C 14, D 8, E 12, F 31), every row with file:line, proposed action and reason, test/layout consequences marked. `ask-emil` answered that no narrower skill fits and pointed to `emil-design-eng` + `break-ui`; both were read and applied. No code changed.
+
+**Next:** prompt 2 removes the A–E items and re-flows `.kz-rail-foot` / `.kz-console-footer`; prompt 2 should follow the F list before deleting anything.
+
+**Blockers:** none. Note for reproduction: the local 5433 cluster was stopped at session start; server tests were run after starting it (`pg_ctl -D server/.pgdata -o "-p 5433" -w start`).
