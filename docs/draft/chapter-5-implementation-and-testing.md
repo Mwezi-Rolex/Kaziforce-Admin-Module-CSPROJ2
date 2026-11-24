@@ -6,7 +6,7 @@ show, third person throughout. Every measured figure cites the command that
 produced it. Items not yet observed are marked **not yet verified**.
 
 The organisation is referred to as "the industry partner" or "the platform". The
-interface brand shown in screenshots is the product name.
+interface brand shown in screenshots is **PamojaView**.
 
 ## 5.1 Introduction
 
@@ -51,9 +51,20 @@ reconciliation of the three copies is in `docs/FINAL_RECONCILIATION.md`.
 | 5.8 | Public landing page | `screenshots/01-landing.png` |
 | 5.9 | Dashboard as a Viewer | `screenshots/03-dashboard-viewer.png` |
 | 5.10 | Not-found page | `screenshots/10-not-found.png` |
+| 4.6 | Wireframe: operator sign-in (replaces the exported Figma wireframe) | `wireframes/wf-4-6-login.png` |
+| 4.7 | Wireframe: dashboard with live analytics cards and 14-day trend | `wireframes/wf-4-7-dashboard.png` |
+| 4.8 | Wireframe: user management table with account record panel | `wireframes/wf-4-8-users.png` |
+| 4.9 | Wireframe: moderation queue with bulk bar and model-suggestion column | `wireframes/wf-4-9-queue.png` |
+| 4.10 | Wireframe: audit explorer with filters, read-only table and export control | `wireframes/wf-4-10-audit.png` |
 
-All ten images were captured from the running application on 20 November 2026
-(Appendix 3). None is taken from the design export or the hosted adaptation.
+All ten screenshots were recaptured from the running application on 24 November
+2026, after the interface declutter, with `docs/draft/evidence/capture-screenshots.mjs`; the per-file route,
+role, time, size and SHA-256 are in `docs/draft/evidence/o-screenshot-register.json`.
+None is taken from the design export or the hosted adaptation. The five
+wireframes (Figures 4.6 to 4.10) are drawn from the implemented layouts by
+`docs/draft/evidence/build-wireframes.mjs`; they are low-fidelity schematics,
+not exports from the design tool, and they omit the role switcher that the
+original wireframes showed (decision D-013).
 
 ## 5.2 Implementation Environment
 
@@ -245,10 +256,11 @@ Admin authority. Every one of these actions writes an audit event.
 Figure 5.2 shows the screen as a Moderator with a sample account's record open:
 the Moderator sees the suspension control and a note that role assignment and
 bans require Super Admin authority. The record's report and content lists are
-scroll containers; with the sample data neither list is long enough to scroll,
-so no scrolled image was captured. The capture also shows a layout defect at a
-1440-pixel viewport: the table and the record panel stack in one narrow column
-and the Role column is clipped (§5.4.5).
+scroll containers, and the seeded history is long enough to scroll inside the
+panel. The earlier 20 November capture had shown a layout defect at a
+1440-pixel viewport: the table and the record panel stacked in one narrow column
+and the Role column was clipped (§5.4.5). The restyle fixed it, and the 24
+November capture shows the record band and the Role column in full.
 
 ![Figure 5.2: User Control Centre as a Moderator, with an account record open](screenshots/04-users-moderator.png)
 
@@ -277,12 +289,13 @@ severity, action and confidence, and a boolean indicating whether the moderator
 **followed or overrode** the suggestion, so that live decisions can later become
 labelled training data.
 
-Single and bulk decisions apply as soon as the button is pressed; the two-step
-confirmation dialog is reserved for the permanent ban. Figure 5.3 shows two
-selected flags with the bulk bar and the "Suggestion only" column, captured with
-the model service running. Figure 5.4 shows the Super Admin lane with the
-overrule and uphold-and-ban controls. No decision was submitted for either
-capture.
+Every decision passes through the two-step confirmation dialog. Figure 5.3
+shows two selected flags with the bulk bar and the "Suggestion only" column,
+captured with the model service running. Figure 5.4 shows the Super Admin lane
+with the three escalated flags in the seed data, so the overrule and
+uphold-and-ban controls are visible. No decision was submitted for either
+capture. The Actions column fits inside the queue table at the 1440-pixel
+viewport (both figures).
 
 ![Figure 5.3: Moderation queue as a Moderator, with the bulk bar and model suggestions](screenshots/05-queue-moderator.png)
 
@@ -520,15 +533,16 @@ without `--runInBand`, letting suites share a database and interfere. It did not
 reproduce across six sequential runs of the configured command. The configured
 `npm test` script uses `--runInBand` and is stable.
 
-**Open defects found on 20 November.** Two defects were found during the final
-verification run. Both are recorded in `docs/draft/DISCREPANCIES.md` and were
-not corrected, because the application was feature-frozen and a change on the
-submission day would invalidate the test evidence above.
+**Defects found on 20 November.** Two defects were found during the final
+verification run and recorded in `docs/draft/DISCREPANCIES.md`. Both were left
+uncorrected at the freeze. All three rows below are now fixed; the fixes are
+later commits and post-date the frozen test evidence.
 
 | Defect | How it was found | Status |
 |---|---|---|
-| The CSV export writes `createdAt` with literal quote marks around the timestamp, because a date object is serialised as JSON before CSV escaping | Reading the exported CSV in the live check (O-15) | Open; fix proposed in DISCREPANCIES row 18 |
-| At a 1440-pixel viewport the User Control Centre stacks the account table and record panel in one narrow column and clips the Role column | Screenshot capture (Figure 5.2) | Open; to be confirmed in a headed browser (DISCREPANCIES row 19) |
+| The CSV export writes `createdAt` with literal quote marks around the timestamp, because a date object is serialised as JSON before CSV escaping | Reading the exported CSV in the live check (O-15) | Fixed after the freeze (commits `5670566`, `d4ff42b`, DISCREPANCIES row 18) |
+| At a 1440-pixel viewport the User Control Centre stacked the account table and record panel in one narrow column and clipped the Role column | Screenshot capture of 20 November (earlier Figure 5.2) | Fixed in the restyle (D-083, D-097); the 24 November capture shows the Role column in full |
+| At a 1440-pixel viewport the Actions column of the moderation queue table is clipped at the right edge ("Escalat…", "Read-o…") | Screenshot capture of 24 November (Figure 5.3) | Fixed on 24 November (D-109); the new capture shows the full Actions column |
 
 Every Jest run also ends with the warning "Jest did not exit one second after
 the test run has completed". The runs exit with code 0; the open handle was not
@@ -551,9 +565,10 @@ design's single 1000 px breakpoint, so the navigation rail narrows and multi-col
 panels stack on tablet-width viewports. The compiled stylesheet was inspected to
 confirm these rules survive the build.
 
-The ten figures were captured with headless Google Chrome 157 driven by a
-script at a 1440 × 900 viewport (Appendix 3). That run rendered every screen
-and exposed the layout defect above, but it was a capture, not a browser test:
+The ten screenshots were captured on 24 November 2026 with headless Google
+Chrome 158 driven by `capture-screenshots.mjs` at a 1440 px wide viewport
+(Appendix 3). That run rendered every screen and recorded the layout state after the fixes
+above, but it was a capture, not a browser test:
 it did not follow the checklist and is not reported as a Chrome result.
 
 **Not yet verified.** Manual checks in Chrome, Firefox and Edge, including the

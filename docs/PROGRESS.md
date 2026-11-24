@@ -385,3 +385,13 @@ Not started (only if the user asks).
 
 **Blockers:** none.
 - **Correction (D-108):** the first test-URL wiring omitted `search_path` and the suites fell through to `public` again (997 audit rows in the demo database). Both the setup file and the reset script now pin the schema and only append when absent; dev stayed at 60 audit rows across a full run, which passed 133/133.
+
+---
+
+## Report figures after declutter (2026-11-24, branch chore/declutter-pamojaview)
+
+**Done:** all ten screenshots recaptured on the populated seed with PamojaView (D-110) and the register rewritten; five wireframes redrawn to the new layouts; Chapter 5 evidence note, Figure 5.2/5.3/5.4 text and defect table updated (all three defects now marked fixed). DOM checks over the captured routes: brand present, zero emoji/arrow glyphs, Viewer audit has no export control, Actions column inside its scroll container, escalation lane 3 rows with Overrule and Uphold-and-ban.
+
+**Next:** prompt 6 (new Word document) still to run; paste the PNGs into the report there.
+
+**Blockers:** none. Images were checked from the DOM and PNG headers, not visually, because this model route cannot display images.
