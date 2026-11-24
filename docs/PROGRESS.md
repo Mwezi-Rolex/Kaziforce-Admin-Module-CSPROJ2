@@ -395,3 +395,13 @@ Not started (only if the user asks).
 **Next:** prompt 6 (new Word document) still to run; paste the PNGs into the report there.
 
 **Blockers:** none. Images were checked from the DOM and PNG headers, not visually, because this model route cannot display images.
+
+---
+
+## New final Word document (2026-11-24, branch chore/declutter-pamojaview)
+
+**Done:** built `docs/draft/PamojaView - Final Documentation.docx` (D-111) through the D-099 pipeline: PamojaView brand, 24 figures (wireframes 4.6–4.10, screenshots 5.1–5.10, architecture renumbered 4.11), completed abbreviation list, populated escalation figure, fixed defect rows, Chrome 158. Verified 76 pages, figure/table counts equal to both lists, no capital "Kaziforce". Postcheck 0 errors / 2 accepted warnings.
+
+**Next:** the student updates TOC/Lists page numbers (F9), adds the Turn-It-In appendix, signs the declaration and approval pages.
+
+**Blockers:** none.
