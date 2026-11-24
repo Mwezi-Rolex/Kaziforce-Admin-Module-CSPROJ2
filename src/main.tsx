@@ -4,6 +4,7 @@ import { BrowserRouter } from 'react-router-dom'
 import App from './App'
 import { SessionProvider } from './app/SessionContext'
 import './index.css'
+import './visual.css'
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>

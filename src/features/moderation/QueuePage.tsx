@@ -225,7 +225,16 @@ export function QueuePage() {
 
   return (
     <>
-      <PageTitle kicker="Content moderation" title={lane === 'escalated' ? 'Escalation review' : 'Review queue'}>
+      <PageTitle
+        kicker="Content moderation"
+        title={lane === 'escalated' ? 'Escalation review' : 'Review queue'}
+        subtitle={
+          lane === 'escalated'
+            ? 'Flags a Moderator escalated. Overrule the decision, or uphold it with a permanent ban.'
+            : 'Flagged content ranked by severity. Suggestions come from the model, but an operator makes every decision.'
+        }
+        image="/images/workforce-review.jpg"
+      >
         <div className="text-right">
           <p className="font-mono text-[10px] uppercase tracking-[.14em] text-[#636d66]">Rule-based priority queue</p>
           <p className="mt-1 text-xs text-[#636d66]">{canDecide ? 'Decision authority active' : 'Read-only operator view'}</p>

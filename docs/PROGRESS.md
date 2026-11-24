@@ -405,3 +405,9 @@ Not started (only if the user asks).
 **Next:** the student updates TOC/Lists page numbers (F9), adds the Turn-It-In appendix, signs the declaration and approval pages.
 
 **Blockers:** none.
+
+---
+## Visual upgrade of the landing page and console (2026-11-24, branch feat/visual-upgrade)
+**Done:** skills installed into `.kiro/skills/` (list and exclusions in D-112); new `src/visual.css`; landing page rebuilt (full-bleed hero with glass fact cards, numbered how-it-works beside a photograph, five-card bento, three tier portrait cards with permissions over the image, FAQ accordion, closing band with wordmark); sign-in gets a subtitle and an overlay card; every console page head (users, queue, audit, settings) now carries a photograph, subtitle and scrim; dashboard greeting moved onto the hero and the three shortcut cards became photo cards. Audited with web-design-guidelines (focus ring on dark surfaces, `summary` focus, curly quotes, `fetchpriority`, `translate="no"`); impeccable detector reported only two old `border-left` bars in `index.css` (regex rules only). No new image, no new dependency.
+**Next:** the person taking screenshots recaptures the landing, sign-in and console screens (the old Figures 5.x predate this look); decide whether to remove the two `side-tab` bars the detector flagged; review `public/images/operator-portrait-1.jpg` (1.2 MB) for resizing.
+**Blockers:** none.

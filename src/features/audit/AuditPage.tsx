@@ -85,7 +85,12 @@ export function AuditPage() {
 
   return (
     <>
-      <PageTitle kicker="Immutable record" title="Audit log explorer">
+      <PageTitle
+        kicker="Immutable record"
+        title="Audit log explorer"
+        subtitle="Every sign-in, decision, sanction and configuration change, in the order it happened. Entries can be read and exported, never edited."
+        image="/images/workforce-trust.jpg"
+      >
         {canExport ? (
           <a className="primary-button" href={exportHref} download>
             Export CSV

@@ -72,15 +72,32 @@ export function Loading({ label = 'Loading…' }: { label?: string }) {
   )
 }
 
-export function PageTitle({ kicker, title, children }: { kicker: string; title: string; children?: ReactNode }) {
+// Console page head (D-112): a photograph at the right edge fading into the
+// brand green, with the page's one-line purpose under the title. The image is
+// decorative (alt=""); the title and subtitle carry the meaning.
+export function PageTitle({
+  kicker,
+  title,
+  subtitle,
+  image,
+  children,
+}: {
+  kicker: string
+  title: string
+  subtitle?: string
+  image?: string
+  children?: ReactNode
+}) {
   return (
-    <div className="mb-8 flex items-end justify-between">
+    <header className="pv-pagehead">
+      {image && <img src={image} alt="" width={1920} height={1280} decoding="async" />}
       <div>
         <p className="eyebrow">{kicker}</p>
-        <h1 className="mt-2 font-serif text-[42px] leading-none tracking-tight">{title}</h1>
+        <h1 className="font-serif leading-none tracking-tight">{title}</h1>
+        {subtitle && <p className="pv-pagehead-sub">{subtitle}</p>}
       </div>
-      {children}
-    </div>
+      {children && <div className="pv-pagehead-aside">{children}</div>}
+    </header>
   )
 }
 

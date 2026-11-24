@@ -68,7 +68,12 @@ export function SettingsPage() {
 
   return (
     <>
-      <PageTitle kicker={canManage ? 'Super Admin only' : 'Read-only view'} title="System settings" />
+      <PageTitle
+        kicker={canManage ? 'Super Admin only' : 'Read-only view'}
+        title="System settings"
+        subtitle="Configuration keys and feature toggles. Each change asks for confirmation and is written to the audit log."
+        image="/images/workforce-studio.png"
+      />
 
       {error && (
         <div className="mb-4">

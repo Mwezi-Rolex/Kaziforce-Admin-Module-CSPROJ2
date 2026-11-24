@@ -32,52 +32,60 @@ export function DashboardPage() {
 
   return (
     <div className="kz-dashboard">
-      <div className="flex items-end justify-between gap-4">
-        <h1>
-          Welcome back, <em className="kz-serif-em">{firstName}.</em>
-        </h1>
-        <span className="kz-date-chip">{today}</span>
-      </div>
-
-      {/* Hero band */}
-      <div className="kz-dash-hero">
-        <img src="/images/workforce-collab.jpg" alt="" loading="lazy" />
+      {/* Hero: the greeting sits on the photograph, over a scrim (D-112). */}
+      <section className="kz-dash-hero pv-dash-hero">
+        <img src="/images/workforce-collab.jpg" alt="" width={1920} height={1280} decoding="async" />
         <div className="kz-dash-hero-overlay" />
         <div className="kz-dash-hero-copy">
+          <p className="eyebrow">{today}</p>
+          <h1>Welcome back, {firstName}.</h1>
+          <p className="pv-dash-sub">
+            {a ? (
+              `${a.queue.pending} flagged ${a.queue.pending === 1 ? 'item is' : 'items are'} waiting for review and ${a.queue.escalated} ${a.queue.escalated === 1 ? 'is' : 'are'} escalated.`
+            ) : (
+              'Your workspace summary is loading.'
+            )}
+          </p>
           <Link to="/console/audit" className="kz-cta lime">
             Explore the audit trail
           </Link>
         </div>
-      </div>
+      </section>
 
-      {/* Control centre cards */}
-      <div className="mt-10 flex items-baseline justify-between gap-4">
-        <h2 className="text-lg font-medium">Your control centre</h2>
-      </div>
+      {/* Shortcut cards: one photograph and one sentence per screen */}
+      <h2 className="mt-10 text-lg font-medium">Your control centre</h2>
       <div className="kz-control-cards mt-4">
         {[
           {
             to: '/console/users',
-            title: 'People & permissions',
+            title: 'People and permissions',
+            desc: 'Search accounts and open a record to see its flags and content.',
+            img: '/images/workforce-hands.jpg',
             link: 'User Control Centre',
             show: can(user?.permissions, PERMISSIONS.usersView),
           },
           {
             to: '/console/queue',
-            title: 'Decisions that matter',
+            title: 'Moderation',
+            desc: 'Review flagged content ranked by severity and record a decision.',
+            img: '/images/workforce-review.jpg',
             link: 'Moderation Queue',
             show: can(user?.permissions, PERMISSIONS.auditView),
           },
           {
             to: '/console/audit',
-            title: 'A record you can trust',
+            title: 'Audit trail',
+            desc: 'Read every operator action in the order it happened.',
+            img: '/images/workforce-trust.jpg',
             link: 'Audit Explorer',
             show: can(user?.permissions, PERMISSIONS.auditView),
           },
         ].flatMap((c) =>
           c.show ? (
-            <Link key={c.to} to={c.to} className="kz-control-card">
+            <Link key={c.to} to={c.to} className="kz-control-card pv-card-photo">
+              <img src={c.img} alt="" width={1920} height={1280} loading="lazy" decoding="async" />
               <h3>{c.title}</h3>
+              <p>{c.desc}</p>
               <span className="kz-control-link">{c.link}</span>
             </Link>
           ) : (

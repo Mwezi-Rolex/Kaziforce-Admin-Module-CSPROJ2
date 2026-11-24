@@ -89,6 +89,7 @@ export function LoginPage() {
           <h1 className="kz-serif-xl mt-5" style={{ color: '#173e32' }}>
             Operator sign in
           </h1>
+          <p className="pv-login-sub">Use the operator account you were issued. Your tier decides what each screen lets you do.</p>
 
           <form
             id="login-form"
@@ -152,6 +153,13 @@ export function LoginPage() {
             alt="Digital professionals collaborating in a sunlit studio"
           />
           <div className="kz-hero-story-overlay" />
+          <div className="pv-glass pv-story-card">
+            <h2>Every action is recorded</h2>
+            <p>
+              Sign-ins, decisions and configuration changes are written to an append-only audit log. Your role is read
+              from the signed session on every request.
+            </p>
+          </div>
         </div>
       </div>
     </div>

@@ -177,7 +177,12 @@ export function UsersPage() {
 
   return (
     <>
-      <PageTitle kicker="User management" title="Account control" />
+      <PageTitle
+        kicker="User management"
+        title="Account control"
+        subtitle="Search accounts, open a record to see its flags and content, and change its state within your tier's authority."
+        image="/images/workforce-hands.jpg"
+      />
 
       <Toolbar>
         <input
