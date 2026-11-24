@@ -234,3 +234,70 @@ pass.
   dead selectors.
 - No emoji, arrows or glyphs exist in `src/lib/`, `src/app/SessionContext.tsx` or
   `src/app/guards.tsx`; their copy is functional or an error message.
+
+---
+
+## Code-level (deferred)
+
+Installed and run in the same session as this section (D-105): vendored plugin at
+`tools/oxlint/anti-slop`, `oxlint@1.95.0` + `@oxlint/plugins@1.95.0`, config
+`.oxlintrc.json`, script `pnpm lint:slop` (`oxlint src server/src`).
+
+Scope of fixes: only the eleven files prompt 2 changed. Those eleven now report
+**0 warnings, 0 errors** (`oxlint` on the file list, 1.95.0). Everything below is
+the remainder — **289 findings across 31 files**, ranked by what the rule protects.
+`src/legacy/` is linted because the command names `src`, but it is outside prompt
+2's scope and its 23 findings sit in the last group.
+
+### P1 — contract erosion in the API layer (15 findings)
+
+These are the rules' main value: they mark where a value's shape stops being
+evidenced and starts being guessed.
+
+| file:line | rule | what it is | suggested action |
+| --- | --- | --- | --- |
+| `server/src/services/roleService.ts:14` | `no-unknown-returns` | function returns `unknown` to its caller | name the row type it returns |
+| `server/src/middleware/errors.ts:24` | `no-unknown-parameters` | `err` parameter is unparsed | `unknown` + narrowing helper, or `Error` |
+| `server/src/lib/csv.ts:8` | `no-unknown-parameters` | `value` parameter is unparsed | union of the CSV column types |
+| `server/src/lib/csv.ts:16` | `no-runtime-typeof` | `typeof` narrows a union | parse to the column type before formatting |
+| `server/src/services/modelClient.ts:66` | `no-runtime-typeof` | response shape checked by `typeof` | validate the suggestion payload once |
+| `server/src/routes/audit.ts:137` (×2) | `no-unsafe-dictionary-type` | query-builder dictionary of `unknown` | typed parameter map |
+| `server/src/lib/api.ts:7, 22` | `no-unsafe-dictionary-type` | request options dictionary | interface with known keys |
+| `server/src/lib/types.ts:59` | `no-unsafe-dictionary-type` | `Record<string, unknown>` in a domain type | narrow to the settings value union |
+| `server/src/lib/useApi.ts:6` | `no-unsafe-dictionary-type` | generic dictionary | typed meta rather than an open record |
+| `server/src/services/auditLogger.ts:29` | `no-unsafe-dictionary-type` | metadata dictionary | `AuditMetadata` alias |
+
+### P2 — typing evidence (10 findings)
+
+| file:line | rule | suggested action |
+| --- | --- | --- |
+| `server/src/seed/seed.ts:26, 50, 56, 84` | `no-known-value-widening` | `satisfies` on the literals; keep the named matrix type for iteration |
+| `server/src/routes/moderation.ts:86, 91` | `no-known-value-widening` | `satisfies Record<Decision, FlagStatus>` / `…, string>` |
+| `server/src/routes/audit.ts:8` | `no-unused-vars` | delete the unused `AUDIT_OUTCOMES` import |
+| `src/legacy/ExportApp.tsx:113` (×2) | `no-unused-vars` | drop `onNotice`, `onBan` from the signature |
+
+### P3 — assertion justifications (15 findings)
+
+Every `as` in the untouched files. Each needs a one-line `SAFETY:` comment directly
+above it, as done for the prompt-2 files. Distribution:
+`server/src/middleware/auth.ts` 1, `server/src/middleware/errors.ts` 1,
+`server/src/routes/audit.ts` 1, `server/src/routes/moderation.ts` 1,
+`server/src/seed/seed.ts` 1, `server/src/services/auditLogger.ts` 1,
+`server/src/services/modelClient.ts` 3, `server/src/services/roleService.ts` 1,
+`server/src/lib/api.ts` 2, `src/legacy/ExportApp.tsx` 3.
+
+### P4 — readable spacing (251 findings)
+
+Mechanical and autofixable, but touching 31 files, so it was left out of this pass
+to keep the diff reviewable. Per file (top): `server/src/routes/moderation.ts` 39,
+`server/src/routes/users.ts` 32, `server/src/seed/seed.ts` 24,
+`server/src/routes/audit.ts` 21, `src/legacy/ExportApp.tsx` 17,
+`server/src/routes/settings.ts` 11, `server/src/services/authService.ts` 11,
+`server/src/lib/vocabulary.ts` 9. Autofix with
+`pnpm exec oxlint --fix src server/src` (verify the second run reports 0).
+
+### P5 — legacy only (deferred, outside prompt 2)
+
+`src/legacy/ExportApp.tsx`: one `no-array-filter-map` at line 106, plus the
+unused parameters and three assertion comments counted above. The file is not
+mounted by `App.tsx`; it is reference material.

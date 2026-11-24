@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useSession } from '../../app/SessionContext'
 import { ConfirmDialog } from '../../components/ui/ConfirmDialog'
 import { Notice } from '../../components/ui/Notice'
-import { Button, EmptyState, ErrorState, Loading, PageTitle, Panel, Pill } from '../../components/ui/primitives'
+import { EmptyState, ErrorState, Loading, PageTitle, Panel, Pill } from '../../components/ui/primitives'
 import { api } from '../../lib/api'
 import { PERMISSIONS, can } from '../../lib/permissions'
 import type { SystemSetting } from '../../lib/types'
@@ -29,6 +29,7 @@ export function SettingsPage() {
   const run = async (fn: () => Promise<string>) => {
     setActing(true)
     setError(null)
+
     try {
       setNotice(await fn())
       list.reload()
@@ -48,6 +49,7 @@ export function SettingsPage() {
         method: 'PUT',
         body: JSON.stringify({ value }),
       })
+
       return `Configuration "${s.key}" updated. Change recorded in the audit log.`
     })
 
@@ -58,6 +60,7 @@ export function SettingsPage() {
         method: 'POST',
         body: JSON.stringify({ enabled }),
       })
+
       return `Feature "${s.key}" ${enabled ? 'enabled' : 'disabled'}. Recorded in the audit log; effective without redeployment.`
     })
 

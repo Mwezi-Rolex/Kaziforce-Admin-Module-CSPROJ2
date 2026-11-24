@@ -354,3 +354,13 @@ Not started (only if the user asks).
 **Next:** a person views landing/login/dashboard once (screenshots in `%TEMP%\slop-shots` were probe-only); then the remaining prompts in `docs/prompts/declutter-rebrand-and-final-doc.md`.
 
 **Blockers:** none.
+
+---
+
+## Anti-slop lint install (2026-11-24, branch chore/declutter-pamojaview)
+
+**Done:** `install-anti-slop` followed end to end (D-105): plugin vendored to `tools/oxlint/anti-slop`, oxlint + @oxlint/plugins pinned 1.95.0, `.oxlintrc.json` added (no existing lint config replaced), `lint:slop` script, provenance recorded in `UPSTREAM.md`. First run 352 diagnostics; fixed 0→ only the eleven prompt-2 files, which now report 0. 289 findings ranked under "Code-level (deferred)" in `docs/SLOP_AUDIT.md`.
+
+**Next:** clear P1 contract findings in the server before the next feature; batch P4 spacing with `oxlint --fix` in a dedicated commit. Prompt 3 (rename) follows.
+
+**Blockers:** none. The plugin's upstream commit is not carried by the skill bundle; `UPSTREAM.md` records it as unknown.

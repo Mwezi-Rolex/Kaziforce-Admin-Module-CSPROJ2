@@ -15,21 +15,23 @@ const NAV: NavEntry[] = [
   { to: '/console/audit', label: 'Audit Explorer', permission: PERMISSIONS.auditView },
 ]
 
-const TITLES: Record<string, string> = {
+const TITLES = {
   '/console/dashboard': 'Dashboard Analytics',
   '/console/users': 'User Control Centre',
   '/console/queue': 'Moderation Queue',
   '/console/audit': 'Audit Explorer',
   '/console/settings': 'System Settings',
-}
+} satisfies Record<string, string>
 
 export function ConsoleLayout() {
   const { user, logout } = useSession()
   const navigate = useNavigate()
   const location = useLocation()
+
   if (!user) return null
 
-  const pageTitle = TITLES[location.pathname] ?? 'Workspace'
+  // SAFETY: the router only mounts this layout under /console/*; unknown paths fall back below.
+  const pageTitle = TITLES[location.pathname as keyof typeof TITLES] ?? 'Workspace'
   const isSettings = location.pathname === '/console/settings'
 
   return (
@@ -53,15 +55,19 @@ export function ConsoleLayout() {
 
         <p className="kz-rail-label">Workspace</p>
         <nav className="kz-rail-nav" aria-label="Console">
-          {NAV.filter((entry) => !entry.permission || can(user.permissions, entry.permission)).map((entry) => (
-            <NavLink
-              key={entry.to}
-              to={entry.to}
-              className={({ isActive }) => `kz-rail-item ${isActive ? 'kz-rail-active' : ''}`}
-            >
-              <span>{entry.label}</span>
-            </NavLink>
-          ))}
+          {NAV.flatMap((entry) =>
+            !entry.permission || can(user.permissions, entry.permission) ? (
+              <NavLink
+                key={entry.to}
+                to={entry.to}
+                className={({ isActive }) => `kz-rail-item ${isActive ? 'kz-rail-active' : ''}`}
+              >
+                <span>{entry.label}</span>
+              </NavLink>
+            ) : (
+              []
+            ),
+          )}
         </nav>
 
         <div className="kz-rail-foot">

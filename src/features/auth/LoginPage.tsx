@@ -5,6 +5,8 @@ import { BrandMark, ErrorState, Field } from '../../components/ui/primitives'
 import { ApiError } from '../../lib/api'
 import { useSession } from '../../app/SessionContext'
 
+type FieldErrors = { email?: string; password?: string }
+
 const loginSchema = z.object({
   email: z.string().trim().email('Enter a valid email address'),
   password: z.string().min(1, 'Enter your password'),
@@ -21,7 +23,7 @@ export function LoginPage() {
   const location = useLocation()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
-  const [fieldErrors, setFieldErrors] = useState<{ email?: string; password?: string }>({})
+  const [fieldErrors, setFieldErrors] = useState<FieldErrors>({})
   const [apiError, setApiError] = useState<string | null>(null)
   const [submitting, setSubmitting] = useState(false)
 
@@ -29,16 +31,28 @@ export function LoginPage() {
     e.preventDefault()
     setApiError(null)
     const parsed = loginSchema.safeParse({ email, password })
+
     if (!parsed.success) {
-      const errs: { email?: string; password?: string } = {}
-      for (const issue of parsed.error.issues) errs[issue.path[0] as 'email' | 'password'] = issue.message
+      const errs: FieldErrors = {}
+
+      for (const issue of parsed.error.issues) {
+        // SAFETY: the schema has exactly the two top-level keys `email` and `password`.
+        const field = issue.path[0] as 'email' | 'password'
+
+        errs[field] = issue.message
+      }
+
       setFieldErrors(errs)
+
       return
     }
+
     setFieldErrors({})
     setSubmitting(true)
+
     try {
       await login(parsed.data.email, parsed.data.password)
+      // SAFETY: RequireAuth writes `{ from: location.pathname }` into router state.
       const from = (location.state as { from?: string } | null)?.from
       navigate(from && from.startsWith('/console') ? from : '/console', { replace: true })
     } catch (err) {

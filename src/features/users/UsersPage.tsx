@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState, type ChangeEvent } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { useSession } from '../../app/SessionContext'
 import { ConfirmDialog } from '../../components/ui/ConfirmDialog'
@@ -38,6 +38,7 @@ export function UsersPage() {
   // Deep link from the moderation queue (?focus=<accountId>) opens the record.
   useEffect(() => {
     const focus = searchParams.get('focus')
+
     if (focus) {
       setSelectedId(focus)
       setSearchParams({}, { replace: true })
@@ -54,6 +55,7 @@ export function UsersPage() {
 
   useEffect(() => {
     const t = window.setTimeout(() => setDebounced(query.trim()), 300)
+
     return () => window.clearTimeout(t)
   }, [query])
 
@@ -69,8 +71,10 @@ export function UsersPage() {
       )}&page=${page}&size=20`,
     [debounced, status, role, page],
   )
+
   const list = useApi<Account[]>(listPath)
   const detail = useApi<AccountDetail>(selectedId ? `/api/v1/users/${selectedId}` : null)
+  // SAFETY: /api/v1/users returns meta as the documented page/size/total block.
   const listMeta = list.meta as UsersMeta | undefined
 
   const canSuspend = can(user?.permissions, PERMISSIONS.usersSuspend)
@@ -82,9 +86,19 @@ export function UsersPage() {
   const isLocked = (a: { lockedUntil?: string | null }) =>
     Boolean(a.lockedUntil && new Date(a.lockedUntil).getTime() > Date.now())
 
+  // SAFETY: the status select's option values are exactly this union.
+  const onStatusChange = (e: ChangeEvent<HTMLSelectElement>) => setStatus(e.target.value as 'All' | AccountStatus)
+  // SAFETY: the role select's option values are exactly this union.
+  const onRoleChange = (e: ChangeEvent<HTMLSelectElement>) => setRole(e.target.value as 'All' | 'viewer' | 'moderator' | 'super_admin')
+  // SAFETY: every caller runs inside the isLocked() guard, which proved the timestamp.
+  const lockUntil = (a: Account) => formatTime(a.lockedUntil as string)
+  // SAFETY: Severity is the literal union High|Medium|Low, whose lowercase is the tone union.
+  const severityTone = (s: Severity) => s.toLowerCase() as 'high' | 'medium' | 'low'
+
   const act = async (fn: () => Promise<void>, message: string) => {
     setActing(true)
     setActionError(null)
+
     try {
       await fn()
       setNotice(message)
@@ -122,6 +136,7 @@ export function UsersPage() {
       confirmLabel: 'Suspend account',
       run: async () => {
         await api(`/api/v1/users/${account.id}/suspend`, { method: 'POST', body: JSON.stringify({}) })
+
         return `Account ${account.email} suspended. Immutable audit event created.`
       },
     })
@@ -140,6 +155,7 @@ export function UsersPage() {
       confirmLabel: 'Clear lockout',
       run: async () => {
         await api(`/api/v1/users/${account.id}/unlock`, { method: 'POST', body: JSON.stringify({}) })
+
         return `Lockout cleared for ${account.email}. Recorded in the audit log.`
       },
     })
@@ -152,6 +168,7 @@ export function UsersPage() {
       confirmLabel: 'Assign role',
       run: async () => {
         await api(`/api/v1/users/${account.id}/role`, { method: 'POST', body: JSON.stringify({ role }) })
+
         return `Role assignment for ${account.email} recorded in audit log.`
       },
     })
@@ -169,13 +186,13 @@ export function UsersPage() {
           placeholder="Search by account ID, email, or name"
           aria-label="Search accounts"
         />
-        <select value={status} onChange={(e) => setStatus(e.target.value as 'All' | AccountStatus)} aria-label="Filter by account state">
+        <select value={status} onChange={onStatusChange} aria-label="Filter by account state">
           <option value="All">All account states</option>
           <option value="Active">Active</option>
           <option value="Suspended">Suspended</option>
           <option value="Terminated">Terminated</option>
         </select>
-        <select value={role} onChange={(e) => setRole(e.target.value as 'All' | 'viewer' | 'moderator' | 'super_admin')} aria-label="Filter by role">
+        <select value={role} onChange={onRoleChange} aria-label="Filter by role">
           <option value="All">All roles</option>
           <option value="viewer">Viewer</option>
           <option value="moderator">Moderator</option>
@@ -305,9 +322,7 @@ export function UsersPage() {
                   <div>
                     <dt>Login lock</dt>
                     <dd>
-                      <Pill tone="suspended">
-                        until {formatTime(selected.lockedUntil as string)}
-                      </Pill>
+                      <Pill tone="suspended">until {lockUntil(selected)}</Pill>
                     </dd>
                   </div>
                 )}
@@ -323,7 +338,7 @@ export function UsersPage() {
                   selected.flagsReported.map((flag) => (
                     <p key={flag.id} className="history-item">
                       <span className="mono">{flag.id.slice(0, 8)}…</span>
-                      <Pill label="Severity" tone={flag.severity.toLowerCase() as 'high' | 'medium' | 'low'}>
+                      <Pill label="Severity" tone={severityTone(flag.severity)}>
                         {flag.severity}
                       </Pill>
                     </p>

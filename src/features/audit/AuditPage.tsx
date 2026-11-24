@@ -1,7 +1,7 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState, type ChangeEvent } from 'react'
 import { useSession } from '../../app/SessionContext'
 import { Pager } from '../../components/ui/Pager'
-import { Button, EmptyState, ErrorState, Loading, PageTitle, Pill } from '../../components/ui/primitives'
+import { EmptyState, ErrorState, Loading, PageTitle, Pill } from '../../components/ui/primitives'
 import { Toolbar } from '../../components/ui/Toolbar'
 import { PERMISSIONS, can } from '../../lib/permissions'
 import type { AuditEvent, AuditOutcome } from '../../lib/types'
@@ -35,13 +35,22 @@ export function AuditPage() {
 
   const canExport = can(user?.permissions, PERMISSIONS.auditExport)
 
+  // SAFETY: the outcome select's option values are exactly these three outcomes.
+  const onOutcomeChange = (e: ChangeEvent<HTMLSelectElement>) => setOutcome(e.target.value as '' | AuditOutcome)
+
   const filterParams = useMemo(() => {
     const params = new URLSearchParams()
+
     if (from) params.set('from', from)
+
     if (to) params.set('to', to)
+
     if (actor.trim()) params.set('actor', actor.trim())
+
     if (action) params.set('action', action)
+
     if (outcome) params.set('outcome', outcome)
+
     return params
   }, [from, to, actor, action, outcome])
 
@@ -55,6 +64,7 @@ export function AuditPage() {
     const params = new URLSearchParams(filterParams)
     params.set('page', String(page))
     params.set('size', '25')
+
     return `/api/v1/audit?${params.toString()}`
   }, [filterParams, page])
 
@@ -64,11 +74,13 @@ export function AuditPage() {
   // never the CSV (SEMANTIC_MODEL.md BUG-1, fixed).
   const exportHref = useMemo(() => {
     const query = filterParams.toString()
+
     return `/api/v1/audit/export.csv${query ? `?${query}` : ''}`
   }, [filterParams])
 
   const list = useApi<AuditEvent[]>(listPath)
   const events = list.data ?? []
+  // SAFETY: /api/v1/audit returns meta as the documented page/size/total/actionTypes block.
   const meta = list.meta as AuditMeta | undefined
 
   return (
@@ -109,7 +121,7 @@ export function AuditPage() {
         </select>
         <select
           value={outcome}
-          onChange={(e) => setOutcome(e.target.value as '' | AuditOutcome)}
+          onChange={onOutcomeChange}
           aria-label="Filter by outcome"
         >
           <option value="">All outcomes</option>

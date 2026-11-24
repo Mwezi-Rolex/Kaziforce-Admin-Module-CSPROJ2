@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState, type ChangeEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useSession } from '../../app/SessionContext'
 import { Pager } from '../../components/ui/Pager'
@@ -13,6 +13,7 @@ import { useApi } from '../../lib/useApi'
 import { formatDateTime } from '../../lib/format'
 
 const SEVERITY_TONE: Record<Severity, 'high' | 'medium' | 'low'> = { High: 'high', Medium: 'medium', Low: 'low' }
+
 const STATUS_TONE: Partial<Record<FlagStatus, 'neutral' | 'active' | 'suspended'>> = {
   Pending: 'neutral',
   Approved: 'active',
@@ -35,6 +36,7 @@ export function SuggestionCell({ suggestion }: { suggestion: Suggestion | undefi
   if (!suggestion || !suggestion.available) {
     return <span className="mono text-[#666b66]">Suggestion unavailable</span>
   }
+
   return (
     <span className="flex flex-col gap-1">
       <span className="eyebrow" style={{ color: '#8a661d' }}>
@@ -70,6 +72,11 @@ export function QueuePage() {
   const canEscalate = can(user?.permissions, PERMISSIONS.moderationEscalate)
   const effectiveStatus = lane === 'escalated' ? 'Escalated' : status
 
+  // SAFETY: the severity select's option values are exactly this union.
+  const onSeverityChange = (e: ChangeEvent<HTMLSelectElement>) => setSeverity(e.target.value as 'All' | Severity)
+  // SAFETY: the status select's option values are exactly this union.
+  const onStatusChange = (e: ChangeEvent<HTMLSelectElement>) => setStatus(e.target.value as 'All' | FlagStatus)
+
   // A filter or lane change resets to the first page.
   useEffect(() => {
     setPage(1)
@@ -79,8 +86,10 @@ export function QueuePage() {
     () => `/api/v1/moderation/queue?severity=${severity}&status=${effectiveStatus}&page=${page}&size=20`,
     [severity, effectiveStatus, page],
   )
+
   const list = useApi<Flag[]>(listPath)
   const flags = list.data ?? []
+  // SAFETY: /api/v1/moderation/queue returns meta as the documented page/size/total block.
   const meta = list.meta as QueueMeta | undefined
 
   // Fetch suggestion-only predictions for the visible flags. Fail-safe: if the
@@ -88,10 +97,13 @@ export function QueuePage() {
   // the queue still works (CON-ML-A-001, AGENTS.md ML rules).
   useEffect(() => {
     const ids = (list.data ?? []).map((f) => f.id)
+
     if (!ids.length) {
       setSuggestions({})
+
       return
     }
+
     let cancelled = false
     api<Record<string, Suggestion>>('/api/v1/moderation/suggestions', {
       method: 'POST',
@@ -103,6 +115,7 @@ export function QueuePage() {
       .catch(() => {
         if (!cancelled) setSuggestions({})
       })
+
     return () => {
       cancelled = true
     }
@@ -110,11 +123,14 @@ export function QueuePage() {
 
   const displayedFlags = useMemo(() => {
     if (!sortByPredicted) return flags
+
     // Sort by predicted severity where a suggestion exists, else by stored severity.
     const rank = (f: Flag) => {
       const s = suggestions[f.id]
-      return SEVERITY_ORDER[(s && s.available ? s.severity : f.severity) as Severity] ?? 0
+
+      return SEVERITY_ORDER[s && s.available ? s.severity : f.severity] ?? 0
     }
+
     return [...flags].sort((a, b) => rank(b) - rank(a))
   }, [flags, suggestions, sortByPredicted])
 
@@ -126,6 +142,7 @@ export function QueuePage() {
   const run = async (fn: () => Promise<string>, fallbackError: string) => {
     setActing(true)
     setError(null)
+
     try {
       setNotice(await fn())
       list.reload()
@@ -159,6 +176,7 @@ export function QueuePage() {
       destructive: decision === 'reject',
       run: async () => {
         await api(`/api/v1/moderation/flags/${id}/decision`, { method: 'POST', body: JSON.stringify({ decision }) })
+
         return `Decision recorded. Immutable audit event created.`
       },
     })
@@ -177,7 +195,9 @@ export function QueuePage() {
           method: 'POST',
           body: JSON.stringify({ flagIds: selected, decision }),
         })
+
         const failedNote = data.failed.length ? ` (${data.failed.length} skipped — already decided)` : ''
+
         return `Bulk ${decision} applied to ${data.applied.length} item${data.applied.length === 1 ? '' : 's'}. Immutable audit events created.${failedNote}`
       },
     })
@@ -195,6 +215,7 @@ export function QueuePage() {
       destructive: resolution === 'uphold',
       run: async () => {
         await api(`/api/v1/moderation/flags/${id}/escalation`, { method: 'POST', body: JSON.stringify({ resolution }) })
+
         return resolution === 'overrule'
           ? 'Flag overruled to approved. Immutable audit event created.'
           : 'Escalation upheld — content owner terminated. Immutable audit events created.'
@@ -236,14 +257,14 @@ export function QueuePage() {
       )}
 
       <Toolbar>
-        <select value={severity} onChange={(e) => setSeverity(e.target.value as 'All' | Severity)} aria-label="Filter by severity">
+        <select value={severity} onChange={onSeverityChange} aria-label="Filter by severity">
           <option value="All">All severity levels</option>
           <option value="High">High</option>
           <option value="Medium">Medium</option>
           <option value="Low">Low</option>
         </select>
         {lane === 'queue' && (
-          <select value={status} onChange={(e) => setStatus(e.target.value as 'All' | FlagStatus)} aria-label="Filter by flag status">
+          <select value={status} onChange={onStatusChange} aria-label="Filter by flag status">
             <option value="All">All statuses</option>
             <option value="Pending">Pending</option>
             <option value="Approved">Approved</option>

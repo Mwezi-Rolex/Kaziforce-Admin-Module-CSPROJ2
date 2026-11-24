@@ -11,7 +11,9 @@ type PagerProps = {
 // list fits on one page.
 export function Pager({ page, size, total, onPage }: PagerProps) {
   const pages = Math.max(1, Math.ceil(total / size))
+
   if (pages <= 1) return null
+
   return (
     <nav className="mt-4 flex items-center gap-3" aria-label="Pagination">
       <button type="button" className="minor-button" disabled={page <= 1} onClick={() => onPage(page - 1)}>

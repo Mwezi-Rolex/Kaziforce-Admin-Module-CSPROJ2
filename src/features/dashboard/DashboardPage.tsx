@@ -16,14 +16,17 @@ export function DashboardPage() {
   const recent = useApi<AuditEvent[]>('/api/v1/audit?size=4')
   const analytics = useApi<DashboardAnalytics>('/api/v1/analytics/dashboard')
   const firstName = user?.fullName.split(' ')[0] ?? 'operator'
+
   const today = new Date().toLocaleDateString('en-GB', {
     weekday: 'long',
     day: 'numeric',
     month: 'long',
     year: 'numeric',
   })
+
   const a = analytics.data
   const maxEvents = a ? Math.max(...a.trend.map((p) => p.events), 1) : 1
+
   const decided7d =
     a ? a.decisions7d.approved + a.decisions7d.rejected + a.decisions7d.escalated : 0
 
@@ -71,14 +74,16 @@ export function DashboardPage() {
             link: 'Audit Explorer',
             show: can(user?.permissions, PERMISSIONS.auditView),
           },
-        ]
-          .filter((c) => c.show)
-          .map((c) => (
+        ].flatMap((c) =>
+          c.show ? (
             <Link key={c.to} to={c.to} className="kz-control-card">
               <h3>{c.title}</h3>
               <span className="kz-control-link">{c.link}</span>
             </Link>
-          ))}
+          ) : (
+            []
+          ),
+        )}
       </div>
 
       {/* Live analytics + recent audit */}
