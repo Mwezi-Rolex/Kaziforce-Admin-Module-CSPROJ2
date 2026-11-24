@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { BRAND } from '../../app/brand'
 
 // Public landing (CON-WEB-001; D-104 removes the taglines and the closing
 // brand block from the image-heavy design — the facts, the three steps and
@@ -58,7 +59,7 @@ export function LandingPage() {
         <div className="kz-band-inner">
           <span className="kz-band-label">
             <span />
-            How Kaziforce works
+            How {BRAND} works
           </span>
           <div className="kz-steps mt-10">
             {[

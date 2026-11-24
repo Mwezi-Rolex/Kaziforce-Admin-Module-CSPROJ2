@@ -67,6 +67,11 @@ describe('console shell and dashboard carry no emoji or arrow glyphs (D-104)', (
     expect(text).not.toMatch(/[🔒🛡⚙🗓]/u)
     expect(text).not.toMatch(/[▦◎≡◫◉⎋×]/)
 
+    // Brand rename (D-106): the shell shows the new name and the P mark, never the old one.
+    expect(screen.getByText('PamojaView')).toBeInTheDocument()
+    expect(document.querySelector('.kz-rail-logo')?.textContent).toBe('P')
+    expect(text).not.toMatch(/Kaziforce/)
+
     // The controls the glyphs used to stand for still exist as words.
     expect(screen.getByRole('link', { name: 'Dashboard Analytics' })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'System Settings' })).toBeInTheDocument()

@@ -1,5 +1,6 @@
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { PERMISSIONS, ROLE_LABEL, can } from '../../lib/permissions'
+import { BRAND, BRAND_INITIAL } from '../brand'
 import { useSession } from '../SessionContext'
 
 type NavEntry = { to: string; label: string; permission?: string }
@@ -47,9 +48,9 @@ export function ConsoleLayout() {
       <aside className="kz-rail">
         <div className="kz-rail-brand">
           <span className="kz-rail-logo" aria-hidden="true">
-            K
+            {BRAND_INITIAL}
           </span>
-          <span className="kz-rail-brand-name">Kaziforce</span>
+          <span className="kz-rail-brand-name">{BRAND}</span>
           <span className="kz-rail-brand-sub">Governance console</span>
         </div>
 

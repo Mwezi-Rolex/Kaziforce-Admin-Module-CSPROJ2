@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { z } from 'zod'
 import { BrandMark, ErrorState, Field } from '../../components/ui/primitives'
+import { BRAND } from '../../app/brand'
 import { ApiError } from '../../lib/api'
 import { useSession } from '../../app/SessionContext'
 
@@ -75,7 +76,7 @@ export function LoginPage() {
           <div className="mb-10 flex items-center gap-3">
             <BrandMark />
             <div>
-              <p className="font-serif text-xl leading-none">Kaziforce</p>
+              <p className="font-serif text-xl leading-none">{BRAND}</p>
               <p className="mt-1 font-mono text-[9px] uppercase tracking-[.2em] text-[#7a847e]">
                 Governance console
               </p>

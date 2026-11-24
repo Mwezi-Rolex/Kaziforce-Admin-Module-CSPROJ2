@@ -364,3 +364,13 @@ Not started (only if the user asks).
 **Next:** clear P1 contract findings in the server before the next feature; batch P4 spacing with `oxlint --fix` in a dedicated commit. Prompt 3 (rename) follows.
 
 **Blockers:** none. The plugin's upstream commit is not carried by the skill bundle; `UPSTREAM.md` records it as unknown.
+
+---
+
+## Brand rename to PamojaView (2026-11-24, branch chore/declutter-pamojaview)
+
+**Done:** visible brand replaced across rail, public header/footer, login, landing, 404, title/meta and the CSS header (D-106). Single constant `src/app/brand.ts`; mark letter derived from it. No old-name string remains outside intentional comments and the out-of-scope list.
+
+**Next:** prompt 5 (seed-populated lists) per `docs/prompts/declutter-rebrand-and-final-doc.md`.
+
+**Blockers:** none.

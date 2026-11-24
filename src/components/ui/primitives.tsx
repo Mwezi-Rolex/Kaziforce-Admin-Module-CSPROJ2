@@ -1,4 +1,5 @@
 import type { ButtonHTMLAttributes, ReactNode } from 'react'
+import { BRAND_INITIAL } from '../../app/brand'
 
 type ButtonVariant = 'primary' | 'minor' | 'danger'
 type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & { variant?: ButtonVariant }
@@ -86,7 +87,7 @@ export function PageTitle({ kicker, title, children }: { kicker: string; title: 
 export function BrandMark() {
   return (
     <div className="grid h-9 w-9 place-items-center rounded-sm bg-[#103e32] font-serif text-xl text-[#fcfaf2]">
-      K
+      {BRAND_INITIAL}
     </div>
   )
 }
