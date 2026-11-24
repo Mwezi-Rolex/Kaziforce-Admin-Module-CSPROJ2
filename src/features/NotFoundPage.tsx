@@ -16,7 +16,7 @@ export function NotFoundPage() {
         </p>
         <div className="mt-8 flex justify-center gap-3">
           <Link to="/" className="primary-button">
-            Overview <span aria-hidden="true">→</span>
+            Overview
           </Link>
           <Link to="/console" className="minor-button">
             Console

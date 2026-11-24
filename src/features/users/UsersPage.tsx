@@ -4,7 +4,7 @@ import { useSession } from '../../app/SessionContext'
 import { ConfirmDialog } from '../../components/ui/ConfirmDialog'
 import { Pager } from '../../components/ui/Pager'
 import { Notice } from '../../components/ui/Notice'
-import { Button, EmptyState, ErrorState, Loading, PageTitle, Panel, Pill } from '../../components/ui/primitives'
+import { Button, EmptyState, ErrorState, Loading, PageTitle, Pill } from '../../components/ui/primitives'
 import { Toolbar } from '../../components/ui/Toolbar'
 import { api } from '../../lib/api'
 import { PERMISSIONS, ROLE_LABEL, can } from '../../lib/permissions'
@@ -160,11 +160,7 @@ export function UsersPage() {
 
   return (
     <>
-      <PageTitle kicker="User management" title="Account control">
-        <p className="font-mono text-[10px] uppercase tracking-[.14em] text-[#636d66]">
-          Search · view · status control · role map
-        </p>
-      </PageTitle>
+      <PageTitle kicker="User management" title="Account control" />
 
       <Toolbar>
         <input
@@ -277,7 +273,7 @@ export function UsersPage() {
               <div className="flex items-start justify-between">
                 <p className="eyebrow">Account record</p>
                 <button onClick={() => setSelectedId(null)} className="text-sm text-[#636d66]" aria-label="Close account record">
-                  ×
+                  Close
                 </button>
               </div>
               <h2 className="mt-4 break-all font-serif text-2xl leading-tight">{selected.email}</h2>
@@ -383,7 +379,7 @@ export function UsersPage() {
                     )}
                     {canBan && selected.status !== 'Terminated' && (
                       <Button variant="danger" className="mt-4 w-full" disabled={acting} onClick={() => setBanTarget(selected)}>
-                        Permanently ban <span aria-hidden="true">→</span>
+                        Permanently ban
                       </Button>
                     )}
                   </div>
@@ -411,10 +407,6 @@ export function UsersPage() {
           )}
         </aside>
       </div>
-
-      {!canSuspend && (
-        <p className="mt-4 text-xs text-[#656b66]">Role assignment and permanent bans are not available to this operator role.</p>
-      )}
 
       {pending && (
         <ConfirmDialog

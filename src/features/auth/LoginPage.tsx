@@ -72,14 +72,8 @@ export function LoginPage() {
             Operator access
           </span>
           <h1 className="kz-serif-xl mt-5" style={{ color: '#173e32' }}>
-            Welcome back.
-            <br />
-            <em>Make a difference.</em>
+            Operator sign in
           </h1>
-          <p className="mt-5 max-w-md text-sm leading-6 text-[#7a847e]">
-            A safer marketplace starts with the people who care for it. Sign in to your
-            workspace.
-          </p>
 
           <form
             id="login-form"
@@ -127,16 +121,13 @@ export function LoginPage() {
             </Field>
             <button type="submit" className="kz-cta w-full justify-between" disabled={submitting}>
               {submitting ? 'Authenticating…' : 'Authenticate'}
-              <span aria-hidden="true">→</span>
             </button>
           </form>
           <p className="mt-8 max-w-md text-xs leading-5 text-[#7a847e]">
-            Demo operators are seeded by the server seed script (viewer@, moderator@,
-            superadmin@kaziforce.local). Passwords are printed by <span className="mono">npm run seed</span>{' '}
-            and are for local use only.
+            Demo operators are seeded by the server; passwords are in the seed output.
           </p>
           <Link to="/" className="mt-6 inline-block text-xs text-[#7a847e] underline">
-            ← Back to overview
+            Back to overview
           </Link>
         </div>
 
@@ -146,21 +137,6 @@ export function LoginPage() {
             alt="Digital professionals collaborating in a sunlit studio"
           />
           <div className="kz-hero-story-overlay" />
-          <span className="kz-kicker">
-            <span />
-            The people behind the platform
-          </span>
-          <div className="kz-hero-story-copy">
-            <h2>
-              A safer marketplace
-              <br />
-              starts with <em>you.</em>
-            </h2>
-            <p>
-              Human decisions. Lasting accountability.
-              <br />A stronger digital workforce for Africa.
-            </p>
-          </div>
         </div>
       </div>
     </div>

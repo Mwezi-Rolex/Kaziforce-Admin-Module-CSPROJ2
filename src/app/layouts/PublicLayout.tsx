@@ -26,7 +26,7 @@ export function PublicLayout() {
       </main>
       <footer className="border-t border-[#e3e8e1] bg-[#fcfdf8] px-8 py-6">
         <p className="font-mono text-[10px] uppercase tracking-[.12em] text-[#666c66]">
-          Kaziforce · admin &amp; moderation module · capstone build
+          Kaziforce · admin and moderation module
         </p>
       </footer>
     </div>

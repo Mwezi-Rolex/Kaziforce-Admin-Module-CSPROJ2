@@ -76,7 +76,7 @@ export function AuditPage() {
       <PageTitle kicker="Immutable record" title="Audit log explorer">
         {canExport ? (
           <a className="primary-button" href={exportHref} download>
-            Export CSV <span aria-hidden="true">↓</span>
+            Export CSV
           </a>
         ) : (
           <p className="max-w-xs text-right font-mono text-[10px] uppercase leading-4 tracking-[.1em] text-[#666c66]">
@@ -97,7 +97,6 @@ export function AuditPage() {
         <input
           value={actor}
           onChange={(e) => setActor(e.target.value)}
-          placeholder="Filter by actor / operator ID"
           aria-label="Filter by actor or operator ID"
         />
         <select value={action} onChange={(e) => setAction(e.target.value)} aria-label="Filter by action type">

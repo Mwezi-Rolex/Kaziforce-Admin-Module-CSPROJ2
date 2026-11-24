@@ -177,11 +177,6 @@ table { width:100%; border-collapse:collapse; text-align:left; } th { background
 .kz-hero-story { position: relative; overflow: hidden; background: var(--kz-forest, #103e32); }
 .kz-hero-story img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 100% center; filter: saturate(.65); }
 .kz-hero-story-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(16,62,50,.38) 0%, rgba(16,62,50,.62) 100%); }
-.kz-hero-story-copy { position: absolute; left: clamp(24px, 3.4vw, 44px); right: clamp(24px, 3.4vw, 44px); bottom: clamp(24px, 3.4vw, 44px); }
-.kz-hero-story-copy h2 { font-family: 'Newsreader', Georgia, serif; font-weight: 400; font-size: clamp(34px, 3.4vw, 52px); line-height: .98; letter-spacing: -1.2px; color: #fffef1; }
-.kz-hero-story-copy h2 em { font-style: italic; }
-.kz-hero-story-copy p { margin-top: 14px; font-size: 13px; line-height: 1.6; color: #e7efe2; }
-.kz-hero-story .kz-kicker { position: absolute; top: 28px; left: clamp(24px, 3.4vw, 44px); color: #fffef1; }
 
 .kz-cta {
   display: inline-flex; align-items: center; gap: 10px;
@@ -219,8 +214,7 @@ table { width:100%; border-collapse:collapse; text-align:left; } th { background
 .kz-story-band img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(.65); }
 .kz-story-band-overlay { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(16,62,50,.72) 0%, rgba(16,62,50,.28) 100%); }
 .kz-story-band-copy { position: relative; padding: clamp(40px, 6vw, 88px) clamp(24px, 4vw, 64px); max-width: 640px; }
-.kz-story-band-copy h2 { font-family: 'Newsreader', Georgia, serif; font-weight: 400; font-size: clamp(30px, 3.4vw, 48px); line-height: 1.02; letter-spacing: -1px; color: #fffef1; }
-.kz-story-band-copy p { margin-top: 14px; font-size: 13px; line-height: 1.65; color: #e7efe2; }
+.kz-story-band-copy p { font-size: 15px; line-height: 1.65; color: #e7efe2; }
 
 .kz-people { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2vw, 24px); }
 .kz-person { position: relative; border-radius: 10px; overflow: hidden; background: #103e32; }
@@ -279,8 +273,6 @@ table { width:100%; border-collapse:collapse; text-align:left; } th { background
 }
 .kz-rail-brand-name { font-family: 'Newsreader', Georgia, serif; font-size: 24px; color: #fffef1; letter-spacing: .2px; }
 .kz-rail-brand-sub { font-family: 'DM Mono', monospace; font-size: 8.5px; letter-spacing: 1.6px; text-transform: uppercase; color: #9db8a5; }
-.kz-rail-status { display: flex; align-items: center; gap: 8px; margin: 26px 0 0; padding: 10px 12px; font-size: 12px; color: #cfe0d4; border-top: 1px solid rgba(255,254,241,.14); }
-.kz-rail-status-dot { width: 6px; height: 6px; border-radius: 999px; background: #d1f77b; }
 .kz-rail-label { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 1.6px; text-transform: uppercase; color: #8fac9c; margin: 18px 0 8px; padding-left: 12px; }
 .kz-rail-nav { display: flex; flex-direction: column; gap: 4px; }
 .kz-rail-item {
@@ -289,24 +281,14 @@ table { width:100%; border-collapse:collapse; text-align:left; } th { background
 }
 .kz-rail-item:hover { background: rgba(209,247,123,.08); color: #fffef1; }
 .kz-rail-active, .kz-rail-item.kz-rail-active:hover { background: #d1f77b; color: #103e32; font-weight: 600; }
-.kz-rail-glyph { width: 18px; text-align: center; opacity: .9; }
 .kz-rail-badge { margin-left: auto; }
 .kz-rail-foot { margin-top: auto; padding: 18px 12px 0; }
-.kz-rail-trust { font-family: 'Newsreader', Georgia, serif; font-size: 17px; line-height: 1.25; color: #fffef1; }
-.kz-rail-trust em { font-style: italic; color: #d1f77b; }
-.kz-rail-rule { border: 0; border-top: 1px solid rgba(255,254,241,.14); margin: 14px 0 10px; }
-.kz-rail-copy { font-size: 11px; line-height: 1.55; color: #9db8a5; }
-.kz-rail-session { margin-top: 14px; border: 1px solid rgba(255,254,241,.16); border-radius: 8px; padding: 10px 12px; }
-.kz-rail-session-label { display: flex; align-items: center; gap: 6px; font-family: 'DM Mono', monospace; font-size: 8.5px; letter-spacing: 1.2px; text-transform: uppercase; color: #9db8a5; }
-.kz-rail-demo { border: 1px solid rgba(209,247,123,.5); color: #d1f77b; border-radius: 999px; padding: 1px 7px; }
-.kz-rail-session-role { margin-top: 6px; font-size: 13px; color: #fffef1; }
-.kz-rail-session-note { margin-top: 3px; font-size: 10.5px; color: #8fac9c; }
-.kz-rail-operator { display: flex; align-items: center; gap: 10px; margin-top: 16px; border-top: 1px solid rgba(255,254,241,.14); padding-top: 14px; }
+.kz-rail-operator { display: flex; align-items: center; gap: 10px; border-top: 1px solid rgba(255,254,241,.14); padding-top: 14px; }
 .kz-rail-avatar { width: 34px; height: 34px; border-radius: 999px; background: rgba(209,247,123,.16); color: #d1f77b; display: grid; place-items: center; font-size: 12px; font-weight: 600; }
 .kz-rail-operator-meta { min-width: 0; flex: 1; }
 .kz-rail-operator-name { font-size: 13px; color: #fffef1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .kz-rail-operator-role { font-size: 11px; color: #9db8a5; }
-.kz-rail-signout { border: 0; background: transparent; color: #cfe0d4; font-size: 15px; cursor: pointer; padding: 4px 6px; border-radius: 6px; }
+.kz-rail-signout { flex-shrink: 0; border: 0; background: transparent; color: #cfe0d4; font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: .8px; text-transform: uppercase; cursor: pointer; padding: 5px 7px; border-radius: 6px; }
 .kz-rail-signout:hover { background: rgba(209,247,123,.1); color: #d1f77b; }
 
 /* ---- Main / header / footer ------------------------------------------------ */
@@ -318,12 +300,9 @@ table { width:100%; border-collapse:collapse; text-align:left; } th { background
   background: rgba(252,253,248,.94); border-bottom: 1px solid #e3e8e1; backdrop-filter: blur(6px);
 }
 .kz-breadcrumb { display: flex; align-items: center; gap: 10px; font-size: 13px; color: #7a847e; }
-.kz-breadcrumb-glyph { color: #739055; }
 .kz-breadcrumb-sep { color: #b5c0ba; }
 .kz-breadcrumb [aria-current="page"] { color: #173e32; }
 .kz-header-meta { display: flex; align-items: center; gap: 12px; }
-.kz-header-note { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; color: #7a847e; }
-.kz-header-note-dot { width: 6px; height: 6px; border-radius: 999px; background: #739055; }
 .kz-role-chip { display: inline-flex; align-items: center; gap: 7px; border: 1px solid #d8e4d2; background: #f3f8ee; border-radius: 999px; padding: 5px 12px; font-size: 12px; color: #44663b; }
 .kz-header-settings {
   display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
@@ -333,11 +312,9 @@ table { width:100%; border-collapse:collapse; text-align:left; } th { background
 .kz-header-settings:hover, .kz-header-settings-active { border-color: #103e32; color: #103e32; }
 .kz-content { flex: 1; padding: clamp(24px, 3.4vw, 44px) clamp(20px, 3.4vw, 48px) clamp(32px, 4vw, 56px); }
 .kz-console-footer {
-  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  display: flex; align-items: center; justify-content: flex-end; gap: 16px;
   border-top: 1px solid #e3e8e1; padding: 18px clamp(20px, 3.4vw, 48px); background: #fcfdf8;
 }
-.kz-console-footer-left { font-size: 12px; color: #44663b; display: flex; align-items: center; gap: 8px; }
-.kz-serif-lg-inline { font-family: 'Newsreader', Georgia, serif; font-style: italic; font-size: 14px; }
 .kz-console-footer-right { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 1.2px; text-transform: uppercase; color: #7a847e; }
 
 /* ---- Page head ------------------------------------------------------------- */
@@ -432,19 +409,11 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
 .kz-dash-hero { position: relative; overflow: hidden; border-radius: 12px; background: #103e32; margin-top: 18px; min-height: 300px; display: flex; align-items: stretch; }
 .kz-dash-hero img { position: absolute; inset: 0 0 0 auto; width: 58%; height: 100%; object-fit: cover; filter: saturate(.75); }
 .kz-dash-hero-overlay { position: absolute; inset: 0; background: linear-gradient(90deg, #103e32 0%, #103e32 46%, rgba(16,62,50,.55) 72%, rgba(16,62,50,.25) 100%); }
-.kz-dash-hero-copy { position: relative; padding: clamp(28px, 3.4vw, 48px); max-width: 560px; display: flex; flex-direction: column; align-items: flex-start; }
-.kz-dash-hero-title { font-family: 'Newsreader', Georgia, serif; font-weight: 400; font-size: clamp(30px, 3.2vw, 46px); line-height: 1.0; letter-spacing: -1px; color: #fffef1; margin-top: 14px; }
-.kz-dash-hero-title em { font-style: italic; color: #d1f77b; }
-.kz-dash-hero-copy > p { margin-top: 12px; font-size: 13px; line-height: 1.6; color: #d7e4d2; }
-.kz-dash-hero-copy .kz-cta { margin-top: 20px; }
-.kz-dash-hero-caption { position: absolute; right: 18px; bottom: 12px; font-family: 'DM Mono', monospace; font-size: 8.5px; letter-spacing: 1.4px; color: rgba(255,254,241,.75); }
+.kz-dash-hero-copy { position: relative; padding: clamp(28px, 3.4vw, 48px); max-width: 560px; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; }
 .kz-control-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(14px, 1.6vw, 24px); }
 .kz-control-card { display: block; border: 1px solid #e3e8e1; background: #fff; border-radius: 10px; padding: 20px; text-decoration: none; transition: border-color .16s ease, transform .16s ease; }
 .kz-control-card:hover { border-color: #103e32; transform: translateY(-2px); }
-.kz-control-glyph { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: #eef5e6; color: #44663b; font-size: 16px; }
-.kz-control-arrow { color: #b5c0ba; }
-.kz-control-card h3 { margin-top: 26px; font-family: 'Newsreader', Georgia, serif; font-weight: 400; font-size: 20px; color: #173e32; }
-.kz-control-card p { margin-top: 8px; font-size: 12px; line-height: 1.6; color: #7a847e; }
+.kz-control-card h3 { font-family: 'Newsreader', Georgia, serif; font-weight: 400; font-size: 20px; color: #173e32; }
 .kz-control-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; font-size: 12px; color: #103e32; font-weight: 500; }
 .kz-dash-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(14px, 1.6vw, 24px); }
 .kz-dash-cell { min-height: 320px; }

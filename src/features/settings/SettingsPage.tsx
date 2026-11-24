@@ -65,11 +65,7 @@ export function SettingsPage() {
 
   return (
     <>
-      <PageTitle kicker={canManage ? 'Super Admin only' : 'Read-only view'} title="System settings">
-        <p className="font-mono text-[10px] uppercase tracking-[.14em] text-[#636d66]">
-          Configuration changes are audited
-        </p>
-      </PageTitle>
+      <PageTitle kicker={canManage ? 'Super Admin only' : 'Read-only view'} title="System settings" />
 
       {error && (
         <div className="mb-4">
@@ -160,9 +156,7 @@ export function SettingsPage() {
       <Panel className="mt-5 max-w-3xl">
         <p className="eyebrow">About these keys</p>
         <p className="mt-3 text-sm leading-6 text-[#656d66]">
-          The source documentation establishes a key/value interface and feature toggles but does not name
-          individual keys or toggles. The keys shown are labelled <span className="mono">sample.*</span> and are
-          demonstration configuration, not real platform settings. See <span className="mono">docs/OPEN_QUESTIONS.md</span> OQ-2.
+          Keys are prefixed <span className="mono">sample.*</span> because the source documents name none (OQ-2).
         </p>
         {!canManage && (
           <p className="mt-3 text-sm leading-6 text-[#656d66]">

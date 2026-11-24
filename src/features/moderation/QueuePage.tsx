@@ -225,14 +225,13 @@ export function QueuePage() {
             className={`lane-tab ${lane === 'escalated' ? 'lane-active' : ''}`}
             aria-pressed={lane === 'escalated'}
           >
-            Escalation review <span aria-hidden="true">·</span>
+            Escalation review
           </button>
         </div>
       )}
       {lane === 'escalated' && (
         <div className="escalation-note" role="note">
-          Super Admin review lane · An escalated item may be overruled to approved, or upheld with a permanent account ban, as
-          specified in the activity diagram.
+          Super Admin review lane · An escalated item may be overruled to approved, or upheld with a permanent account ban.
         </div>
       )}
 
@@ -245,7 +244,7 @@ export function QueuePage() {
         </select>
         {lane === 'queue' && (
           <select value={status} onChange={(e) => setStatus(e.target.value as 'All' | FlagStatus)} aria-label="Filter by flag status">
-            <option value="All">All flag_status values</option>
+            <option value="All">All statuses</option>
             <option value="Pending">Pending</option>
             <option value="Approved">Approved</option>
             <option value="Rejected">Rejected</option>

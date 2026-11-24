@@ -1,23 +1,17 @@
 import { Link } from 'react-router-dom'
-import { BrandMark } from '../../components/ui/primitives'
 
-// Public landing (CON-WEB-001, restyled to the image-heavy Figma Make design —
-// CS Project II v3). Photography: Pexels, credited in public/images/CREDITS.md.
-// No fabricated claims: the facts band states what the console actually does.
+// Public landing (CON-WEB-001; D-104 removes the taglines and the closing
+// brand block from the image-heavy design — the facts, the three steps and
+// the tier permissions carry the page). Photography: Pexels, credited in
+// public/images/CREDITS.md.
 export function LandingPage() {
   return (
     <div className="kz-public">
-      {/* ---- Hero: copy + full-bleed story photo -------------------------- */}
+      {/* ---- Hero: title + product description beside the full-bleed photo - */}
       <section className="kz-hero">
         <div className="kz-hero-copy">
-          <span className="kz-kicker">
-            <span />
-            Admin &amp; moderation module
-          </span>
-          <h1 className="kz-serif-xl mt-6" style={{ color: '#173e32' }}>
-            A fairer marketplace.
-            <br />
-            <em>A stronger workforce.</em>
+          <h1 className="kz-serif-xl" style={{ color: '#173e32' }}>
+            Admin and moderation module
           </h1>
           <p className="mt-6 max-w-md text-sm leading-6 text-[#7a847e]">
             The governance layer of the digital workforce marketplace: role-based operator
@@ -25,7 +19,7 @@ export function LandingPage() {
           </p>
           <div className="mt-9 flex flex-wrap items-center gap-3">
             <Link to="/login" className="kz-cta">
-              Enter your workspace <span aria-hidden="true">→</span>
+              Enter your workspace
             </Link>
             <a href="#how-it-works" className="kz-cta ghost">
               See how it works
@@ -38,35 +32,13 @@ export function LandingPage() {
             alt="Digital professionals collaborating in a sunlit studio"
           />
           <div className="kz-hero-story-overlay" />
-          <span className="kz-kicker">
-            <span />
-            The people behind the platform
-          </span>
-          <div className="kz-hero-story-copy">
-            <h2>
-              Good work starts
-              <br />
-              with <em>trust.</em>
-            </h2>
-            <p>
-              Every thoughtful review. Every fair decision.
-              <br />A stronger digital workforce for Africa.
-            </p>
-          </div>
         </div>
       </section>
 
       {/* ---- Facts: what the console actually does ------------------------ */}
       <section className="kz-band">
         <div className="kz-band-inner">
-          <span className="kz-band-label">
-            <span />
-            At a glance
-          </span>
-          <h2 className="kz-h2 mt-4 max-w-xl">
-            Governance you can <em>check,</em> not just trust.
-          </h2>
-          <dl className="kz-facts mt-10">
+          <dl className="kz-facts">
             {[
               ['3 permission tiers', 'Viewer, Moderator and Super Admin — enforced on every request, before any handler runs.'],
               ['Every action recorded', 'Sign-ins, decisions, sanctions and configuration changes are written to an append-only ledger.'],
@@ -88,9 +60,6 @@ export function LandingPage() {
             <span />
             How Kaziforce works
           </span>
-          <h2 className="kz-h2 mt-4 max-w-2xl">
-            From report to record, <em>one considered path.</em>
-          </h2>
           <div className="kz-steps mt-10">
             {[
               {
@@ -132,15 +101,6 @@ export function LandingPage() {
             <img src="/images/workforce-trust.jpg" alt="" loading="lazy" />
             <div className="kz-story-band-overlay" />
             <div className="kz-story-band-copy">
-              <span className="kz-kicker">
-                <span />
-                Human decisions. Lasting accountability.
-              </span>
-              <h2 className="mt-4">
-                Trust is the product.
-                <br />
-                The ledger is <em>the proof.</em>
-              </h2>
               <p>
                 Moderators review with full context. Super Admins escalate with care. Nothing is
                 decided by the model, and nothing disappears from the record.
@@ -157,9 +117,6 @@ export function LandingPage() {
             <span />
             Operator tiers
           </span>
-          <h2 className="kz-h2 mt-4 max-w-2xl">
-            Three levels of authority, <em>one record.</em>
-          </h2>
           <div className="kz-people mt-10">
             {[
               {
@@ -187,9 +144,6 @@ export function LandingPage() {
               </figure>
             ))}
           </div>
-          <p className="mt-4 text-xs text-[#7a847e]">
-            Portraits are illustrative (Pexels); the demo operators are seeded separately.
-          </p>
         </div>
       </section>
 
@@ -197,24 +151,10 @@ export function LandingPage() {
       <section className="kz-band">
         <div className="kz-band-inner">
           <div className="kz-cta-band">
-            <div>
-              <h2>
-                Ready to see governance <em>that holds?</em>
-              </h2>
-              <p>Sign in with a demo operator, or bring the marketplace reports.</p>
-            </div>
+            <p>Sign in with a demo operator.</p>
             <Link to="/login" className="kz-cta lime">
-              Operator sign in <span aria-hidden="true">→</span>
+              Operator sign in
             </Link>
-          </div>
-          <div className="mt-10 flex items-center gap-3">
-            <BrandMark />
-            <div>
-              <p className="font-serif text-lg leading-none">Kaziforce</p>
-              <p className="mt-1 font-mono text-[9px] uppercase tracking-[.18em] text-[#646d66]">
-                Governance console
-              </p>
-            </div>
           </div>
         </div>
       </section>

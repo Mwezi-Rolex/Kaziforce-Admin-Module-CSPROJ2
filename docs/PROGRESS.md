@@ -342,3 +342,15 @@ Not started (only if the user asks).
 **Next:** prompt 2 removes the A–E items and re-flows `.kz-rail-foot` / `.kz-console-footer`; prompt 2 should follow the F list before deleting anything.
 
 **Blockers:** none. Note for reproduction: the local 5433 cluster was stopped at session start; server tests were run after starting it (`pg_ctl -D server/.pgdata -o "-p 5433" -w start`).
+
+---
+
+## Slop removal pass (2026-11-24, branch chore/declutter-pamojaview)
+
+**Done:** `docs/SLOP_AUDIT.md` applied (D-104). 73 audit rows removed or rewritten, 35 kept (the F list plus four intentional keeps), 0 deferred; the Figma export is overridden by user decision. Landing hero keeps a heading by promoting the kicker; sign-out and record-close are text; breadcrumb separator is `/`; nav and card glyphs, emoji and arrows are gone. CSS with no remaining reference was deleted. `PlaceholderScreen.tsx` deleted (no route). New `tests/no-glyphs.test.tsx` guards the shell and dashboard. `docs/BROWSER_CHECKLIST.md`'s dependency kept the header role chip and the rewritten login hint.
+
+**Commands run (2026-11-24):** `pnpm typecheck` exit 0; `pnpm test` **16 passed / 16** (15 before the new test); `pnpm build` ok (index JS 359.30 kB / 111.34 kB gzip, down from 364.07 / 112.37); `cd server; npm test` **133 passed / 133**. Browser probe over the running dev stack at 1440/1024/390: `overflowX 0`, no glyph match in `document.body.innerText`, `Sign out` text, `Close` 41.7×24, dashboard CTA 48 px inside the hero, footer `justify-content: flex-end`.
+
+**Next:** a person views landing/login/dashboard once (screenshots in `%TEMP%\slop-shots` were probe-only); then the remaining prompts in `docs/prompts/declutter-rebrand-and-final-doc.md`.
+
+**Blockers:** none.

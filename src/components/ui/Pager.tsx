@@ -15,13 +15,13 @@ export function Pager({ page, size, total, onPage }: PagerProps) {
   return (
     <nav className="mt-4 flex items-center gap-3" aria-label="Pagination">
       <button type="button" className="minor-button" disabled={page <= 1} onClick={() => onPage(page - 1)}>
-        ← Previous
+        Previous
       </button>
       <span className="font-mono text-[10px] uppercase tracking-wider text-[#636d66]">
         Page {page} of {pages} · {total} total
       </span>
       <button type="button" className="minor-button" disabled={page >= pages} onClick={() => onPage(page + 1)}>
-        Next →
+        Next
       </button>
     </nav>
   )

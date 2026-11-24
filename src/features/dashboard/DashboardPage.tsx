@@ -29,67 +29,45 @@ export function DashboardPage() {
 
   return (
     <div className="kz-dashboard">
-      <p className="eyebrow">Your daily overview</p>
-      <div className="mt-2 flex items-end justify-between gap-4">
+      <div className="flex items-end justify-between gap-4">
         <h1>
           Welcome back, <em className="kz-serif-em">{firstName}.</em>
         </h1>
-        <span className="kz-date-chip">
-          <span aria-hidden="true">🗓</span> {today}
-        </span>
+        <span className="kz-date-chip">{today}</span>
       </div>
-      <p className="kz-sub">A clear view of your workspace. A considered approach to every decision.</p>
 
       {/* Hero band */}
       <div className="kz-dash-hero">
         <img src="/images/workforce-collab.jpg" alt="" loading="lazy" />
         <div className="kz-dash-hero-overlay" />
         <div className="kz-dash-hero-copy">
-          <span className="kz-kicker">
-            <span />
-            People first. Always.
-          </span>
-          <h2 className="kz-dash-hero-title">
-            Good work starts
-            <br />
-            with <em>trust.</em>
-          </h2>
-          <p>Creating a safer, fairer marketplace for Africa's digital workforce.</p>
           <Link to="/console/audit" className="kz-cta lime">
-            Explore the audit trail <span aria-hidden="true">→</span>
+            Explore the audit trail
           </Link>
         </div>
-        <span className="kz-dash-hero-caption">BUILT AROUND REAL PEOPLE</span>
       </div>
 
       {/* Control centre cards */}
       <div className="mt-10 flex items-baseline justify-between gap-4">
         <h2 className="text-lg font-medium">Your control centre</h2>
-        <p className="text-xs text-[#7a847e]">Purposeful tools. Clear responsibilities.</p>
       </div>
       <div className="kz-control-cards mt-4">
         {[
           {
             to: '/console/users',
-            glyph: '◎',
             title: 'People & permissions',
-            desc: 'Review account history and manage access with care.',
             link: 'User Control Centre',
             show: can(user?.permissions, PERMISSIONS.usersView),
           },
           {
             to: '/console/queue',
-            glyph: '≡',
             title: 'Decisions that matter',
-            desc: 'Review flagged content. Keep human judgment at the centre.',
             link: 'Moderation Queue',
             show: can(user?.permissions, PERMISSIONS.auditView),
           },
           {
             to: '/console/audit',
-            glyph: '◫',
             title: 'A record you can trust',
-            desc: 'Follow every operator action through a read-only audit trail.',
             link: 'Audit Explorer',
             show: can(user?.permissions, PERMISSIONS.auditView),
           },
@@ -97,19 +75,8 @@ export function DashboardPage() {
           .filter((c) => c.show)
           .map((c) => (
             <Link key={c.to} to={c.to} className="kz-control-card">
-              <div className="flex items-start justify-between">
-                <span className="kz-control-glyph" aria-hidden="true">
-                  {c.glyph}
-                </span>
-                <span aria-hidden="true" className="kz-control-arrow">
-                  ↗
-                </span>
-              </div>
               <h3>{c.title}</h3>
-              <p>{c.desc}</p>
-              <span className="kz-control-link">
-                {c.link} <span aria-hidden="true">→</span>
-              </span>
+              <span className="kz-control-link">{c.link}</span>
             </Link>
           ))}
       </div>
@@ -202,8 +169,7 @@ export function DashboardPage() {
             </>
           ) : null}
           <p className="kz-analytics-foot">
-            <span aria-hidden="true">◉</span> Live counts · computed from the database · no derived or projected
-            figures
+            Live counts · computed from the database · no derived or projected figures
           </p>
         </div>
 
@@ -211,7 +177,6 @@ export function DashboardPage() {
           <div className="flex items-center justify-between border-b border-[#e3e8e1] px-6 py-4">
             <div>
               <h3 className="text-sm font-medium">Recent audit activity</h3>
-              <p className="mt-1 text-xs text-[#7a847e]">A traceable record of operator decisions.</p>
             </div>
             <Link to="/console/audit" className="text-xs text-[#103e32] underline underline-offset-2">
               View all
@@ -238,7 +203,7 @@ export function DashboardPage() {
             </ul>
           )}
           <p className="flex items-center gap-2 border-t border-[#e3e8e1] px-6 py-3 font-mono text-[9px] uppercase tracking-[1.2px] text-[#7a847e]">
-            <span aria-hidden="true">🔒</span> Read-only record · INSERT-only audit model
+            Read-only record · INSERT-only audit model
           </p>
         </div>
       </div>
