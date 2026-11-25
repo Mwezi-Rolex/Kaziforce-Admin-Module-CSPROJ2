@@ -6,7 +6,10 @@
 #   powershell -ExecutionPolicy Bypass -File deploy\package-bundle.ps1 `
 #       -Domain pamojaview.spaincentral.cloudapp.azure.com
 #
-# Run it from the repository root on Node 22 (npx -y node@22 is used here).
+# Run it from the repository root, in your own PowerShell window (see
+# docs/REDEPLOY_PAMOJAVIEW.md, "Where each command runs"). It uses whichever
+# Node is first on PATH; Vite 8 prefers 20.19+ or 22.12+, and the laptop's
+# default 20.15.1 built it with a warning on 24 November.
 param(
   [Parameter(Mandatory = $true)][string]$Domain,
   [string]$SshUser = 'azureuser',
