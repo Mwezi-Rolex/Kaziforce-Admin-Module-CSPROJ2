@@ -297,3 +297,46 @@ panels. The production account e-mails are the same `@kaziforce.local` addresses
 unless you changed them (`CAPTURE_*_EMAIL` overrides exist). The screenshots land
 in `docs/draft/screenshots/` and replace the local-stack ones, so commit them or
 copy the old ones aside first if you want to keep both.
+
+## 9. Troubleshooting and the fallback
+
+### What went wrong on the first attempt (24 November, from the laptop)
+
+| What you saw | What it meant | What to do |
+|---|---|---|
+| `package-bundle.ps1` stopped with "CRLF found in deploy/azure-vm-install.sh inside the archive" | **A fault in the check, not in the archive.** The old check piped `tar` output through PowerShell, which rejoins lines with CRLF, so it always failed. A byte-level read of the same archive showed 0 carriage returns in all five files. The check is fixed in the commit "fix(deploy): byte-level CRLF check". | In the **computer terminal**, run only the last command of section 1 again. The tests already passed (typecheck, Vitest 16 of 16, Jest 133 of 133). If the message ever returns after the fix, treat it as real. |
+| `scp`: "Connection timed out" on port 22 | The new name resolves to `158.158.162.247` and ports 80 and 443 answer, so the VM is running. Port 22 gets no answer: the firewall allows SSH from one IP address only, and your laptop's public IP has most likely changed. | Section 2.2 (Browser), then the 2.1 test again. |
+| Browser warning on `https://pamojaview...` | **Expected until step 4.6.** The site still serves the old certificate, issued to `kaziforce-demo...`, which no longer matches the address. | Finish section 4. |
+| `https://kaziforce-demo...` does not load | **Expected.** The DNS label was changed, so the old name no longer exists. | Nothing, or see the fallback below. |
+
+### Other symptoms
+
+| Symptom | Likely cause | What to do |
+|---|---|---|
+| `scp` or `ssh`: "Could not resolve hostname" | The label is not changed yet, or the name has a typo | 2.3 and 2.4 |
+| Timeout, and ports 80 and 443 also fail | The VM is stopped (nightly auto-shutdown) | Portal > the VM > **Start**; wait two minutes; recheck the IP in case it changed |
+| "Permission denied (publickey)" | Wrong key file or user name | Check the path `$env:USERPROFILE\.ssh\kaziforce-vm-key.pem` exists and the user is `azureuser` |
+| "UNPROTECTED PRIVATE KEY FILE" | Windows OpenSSH wants the key readable by you alone | In the **computer terminal**: `icacls "$env:USERPROFILE\.ssh\kaziforce-vm-key.pem" /inheritance:r /grant:r "$($env:USERNAME):R"` |
+| `nginx -t` fails in section 4 | A mistyped edit in `/etc/nginx/sites-available/kaziforce` | Stop. Do not reload. Paste the error back |
+| `certbot` fails to issue a certificate | Port 80 blocked, or the name not resolving from the internet yet | Check 2.4, check the NSG allows port 80, wait five minutes, retry |
+
+### Fallback if SSH cannot be fixed before the panel
+
+The panel runs 23 to 27 November and the address is already changed, so a visitor
+to `https://pamojaview...` sees a certificate warning right now. Pick one:
+
+1. **Put the old address back (Browser).** Portal > the public IP > **Configuration**
+   > **DNS name label** = `kaziforce-demo` > Save. The old certificate matches
+   again and the previous build serves normally, with the old design. Redeploy
+   after the panel. Azure releases a label as soon as it is changed, so another
+   customer could in theory take `kaziforce-demo` in the gap. That is unlikely
+   but not impossible, and it is **U** until you save it.
+2. **Demo from the laptop.** In the **computer terminal**, from the project folder,
+   run `npm run dev:all` and open `http://localhost:8443`. This shows the new
+   design with the seeded demo data, needs PostgreSQL running (`docs/HANDOVER.md`
+   section 6), and does not depend on Azure. The model service shows "Suggestion
+   unavailable" if its Python environment is not running, which is a designed
+   fail-safe, not a fault.
+
+Either choice leaves the redeploy for a quieter time: do sections 2.1, 2.2, 3, 4
+and 5 once SSH works.

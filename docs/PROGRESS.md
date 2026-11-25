@@ -417,3 +417,9 @@ Not started (only if the user asks).
 **Done:** ten screenshots and five wireframes recaptured for the new design (register rewritten by `capture-screenshots.mjs`); redeploy runbook `docs/REDEPLOY_PAMOJAVIEW.md` and `deploy/package-bundle.ps1` written (D-113); Markdown chapter 5 draft and `HANDOVER.md` updated; `docs/draft/PamojaView - Final Documentation v2.docx` built, with the pipeline saved in `docs/draft/word-build/` (D-114).
 **Next:** (1) owner opens the v2 file in Word, selects all, presses F9, saves; (2) owner runs `docs/REDEPLOY_PAMOJAVIEW.md` outside a panel session and pastes the output back; (3) recapture from the deployed site per runbook section 8.
 **Blockers:** the redeploy and the Azure rename need the owner's Azure and SSH access; page count and TOC numbers need Word or LibreOffice.
+
+---
+## Redeploy attempt, first run by the owner (2026-11-24, branch feat/visual-upgrade)
+**Done:** owner ran typecheck, Vitest (16/16), Jest (133/133) and the packaging script from their own terminal. The script's CRLF check failed on a correct archive; the cause was the check (PowerShell rejoins piped lines with CRLF), fixed to a byte-level read (0 carriage returns in all five deploy files). scp timed out on port 22. Read-only probes from the laptop: the DNS label is already pamojaview (resolves to 158.158.162.247, old name gone), ports 80 and 443 open, port 22 no answer, the site serves the old certificate (CN=kaziforce-demo, expires 2027-02-19).
+**Next:** owner opens SSH in the Azure firewall for the current public IP (runbook 2.2), reruns the last command of section 1, then sections 3 to 5; or uses the section 9 fallback before the panel.
+**Blockers:** SSH to the VM; the new address shows a certificate warning until step 4.6.
