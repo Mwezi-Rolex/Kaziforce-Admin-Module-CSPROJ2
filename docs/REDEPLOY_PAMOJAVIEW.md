@@ -3,8 +3,11 @@
 Written 24 November 2026, updated the same day with where to run each step. This
 is a runbook for the owner to run. The agent that wrote it cannot reach Azure or
 the VM (`AGENTS.md`: no cloud provisioning, no credentials), so **nothing in
-sections 2 to 8 has been run**. Every result below that comes from the VM is
-marked **U** until you paste the output back.
+sections 2 to 8 has been run by the agent**. The only things observed were
+read-only probes from the laptop on 24 November: DNS lookups, TCP connects to
+ports 22, 80 and 443, and the certificate the site presents (section 9). Every
+result that comes from inside the VM is marked **U** until you paste the output
+back.
 
 ## Where each command runs
 
