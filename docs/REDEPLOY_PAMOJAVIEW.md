@@ -39,7 +39,8 @@ not run sections 3 to 8.
 | Section | What | Run in |
 |---|---|---|
 | 1 | Test and build the bundles | Computer terminal (or Kiro terminal, if you ask the agent to do it) |
-| 2 | Change the DNS name label | Browser (Azure portal), then a check in the computer terminal |
+| 2 | Check SSH reaches the VM, then change the DNS name label | Computer terminal (SSH test), Browser (firewall and label) |
+| 9 | Troubleshooting and the fallback | Browser and computer terminal |
 | 3 | Upload, then open the SSH session | Computer terminal |
 | 4 | Install and move Nginx and the certificate | VM (over SSH) |
 | 5 | Smoke test and checks | VM (over SSH), then Browser |
@@ -97,24 +98,71 @@ The script refuses to run with uncommitted changes in `src`, `server` or
 the archive have no CRLF (the D-101 failure), and prints both SHA-256 values.
 Keep those values for step 4.1.
 
-## 2. Change the address (Option A)
+## 2. Check SSH, then change the address (Option A)
 
-**Run in: Browser** for steps 1 to 3, then **Computer terminal** for step 4.
+**Do 2.1 before 2.3.** Changing the address first, then finding out SSH is
+blocked, leaves the site on a name whose certificate does not match until you get
+in. That is exactly what happened on the first attempt (see the status note).
+
+> **Status from the first attempt, read from the laptop:** the DNS label was
+> already changed (`pamojaview.spaincentral.cloudapp.azure.com` resolves to
+> `158.158.162.247`; the old `kaziforce-demo...` name no longer exists). Ports 80
+> and 443 answer, but the site still serves the **old certificate**
+> (`CN=kaziforce-demo...`, expires 2027-02-19), so browsers warn on the new name.
+> Port 22 does not answer, so `scp` timed out. If that is still true, skip 2.3 and
+> 2.4, do 2.1 and 2.2, then go on to section 3. If you cannot get SSH working
+> before the panel, use the fallback in section 9.
+
+### 2.1 Can you reach the VM over SSH?
+
+**Run in: Computer terminal.**
+
+```powershell
+Test-NetConnection 158.158.162.247 -Port 22
+```
+
+`TcpTestSucceeded : True` means SSH is open; go to 2.3 (or section 3 if the label
+is already changed). `False` means something blocks port 22; do 2.2.
+
+### 2.2 Let your current IP address through the firewall
+
+**Run in: Browser.** The network security group allows port 22 from one IP
+address only, and your laptop's public IP changes when you change network
+(home, hotspot, campus). A timeout, not an error message, is the usual sign.
+
+1. Find your current public IP: in the Azure portal rule editor, **Source** =
+   **My IP address** fills it in for you. Or search the web for "what is my IP".
+2. Azure portal > the VM > **Networking** > **Network settings** > the inbound
+   rule for port 22 > **Source** = **IP Addresses** > paste your current IP > Save.
+3. Wait about a minute. **Computer terminal:** run the 2.1 command again.
+   It should say `True`.
+
+If it is still `False`, open the VM's **Overview** page in the portal. A status of
+**Stopped (deallocated)** means the nightly auto-shutdown ran (recommended for
+23:00 Nairobi time). Press **Start**, wait two minutes, and retry 2.1. Check
+`158.158.162.247` again afterwards: a dynamic IP can change on restart.
+
+### 2.3 Change the DNS label (skip if already done)
+
+**Run in: Browser.**
 
 1. Azure portal > the VM > **Networking** > the public IP > **Configuration**.
 2. Set **DNS name label** to `pamojaview`. Save.
 3. Confirm the full name reads `pamojaview.spaincentral.cloudapp.azure.com` and
    the IP address is unchanged (`158.158.162.247` before the change). If the IP
    is dynamic and changed, note the new one.
-4. **Computer terminal:**
 
-   ```powershell
-   nslookup pamojaview.spaincentral.cloudapp.azure.com
-   ```
+### 2.4 Check the new name resolves
 
-   It should return that IP. Wait a few minutes and retry if it does not.
+**Run in: Computer terminal.**
 
-The NSG rules stay as they are (22 from your IP, 80 and 443 from anywhere).
+```powershell
+nslookup pamojaview.spaincentral.cloudapp.azure.com
+```
+
+It should return that IP. Wait a few minutes and retry if it does not.
+
+The other NSG rules stay as they are (80 and 443 from anywhere).
 
 ## 3. Upload and open the SSH session
 
