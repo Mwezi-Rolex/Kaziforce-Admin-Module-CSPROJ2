@@ -423,3 +423,13 @@ Not started (only if the user asks).
 **Done:** owner ran typecheck, Vitest (16/16), Jest (133/133) and the packaging script from their own terminal. The script's CRLF check failed on a correct archive; the cause was the check (PowerShell rejoins piped lines with CRLF), fixed to a byte-level read (0 carriage returns in all five deploy files). scp timed out on port 22. Read-only probes from the laptop: the DNS label is already pamojaview (resolves to 158.158.162.247, old name gone), ports 80 and 443 open, port 22 no answer, the site serves the old certificate (CN=kaziforce-demo, expires 2027-02-19).
 **Next:** owner opens SSH in the Azure firewall for the current public IP (runbook 2.2), reruns the last command of section 1, then sections 3 to 5; or uses the section 9 fallback before the panel.
 **Blockers:** SSH to the VM; the new address shows a certificate warning until step 4.6.
+
+---
+
+## Local cluster wedge after a killed pg_ctl (2026-11-25)
+
+**Done:** the 5433 cluster had a stale `postmaster.pid` (PID 30316 gone) with orphaned children, so TCP connected but every login timed out; `npm test` failed 106/133 after ~110 minutes of wait. Removed the orphans and the stale pid, restarted the cluster (automatic recovery replayed the WAL), and re-ran both suites: server 133/133, frontend 16/16. Data intact (27 flags) and the `kaziforce_test` schema still present.
+
+**Next:** start the cluster detached so a killed tool cannot take the postmaster with it — `Start-Process "C:\Program Files\PostgreSQL\18\bin\postgres.exe" -ArgumentList '-D','server\.pgdata','-p','5433' -WindowStyle Hidden` (PowerShell), rather than a backgrounded `pg_ctl`.
+
+**Blockers:** none.
