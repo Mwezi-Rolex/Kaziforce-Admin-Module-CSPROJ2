@@ -463,3 +463,9 @@ Not started (only if the user asks).
 **Next:** start the cluster detached so a killed tool cannot take the postmaster with it — `Start-Process "C:\Program Files\PostgreSQL\18\bin\postgres.exe" -ArgumentList '-D','server\.pgdata','-p','5433' -WindowStyle Hidden` (PowerShell), rather than a backgrounded `pg_ctl`.
 
 **Blockers:** none.
+
+---
+## Final deliverables (2026-11-27, tabs 4–6)
+**Done:** owner supplied the research-writing tabs. Built `docs/draft/PamojaView - Final Documentation v3.docx` (Chapter 5 restructured to Tab 6, unnumbered AI declaration, Appendices A–D, 27 November figures and test counts), `docs/draft/PamojaView - Final Defense.pptx` (five Tab 5 slides with speaker notes), and `docs/draft/defense-script.md` (3-minute slide script, 12-minute demo and evidence-led Q&A). Both Office files pass the docx skill's schema validator; the Word file has 24 figures, 12 tables and the v3 build scripts are saved in `docs/draft/word-build/` and `docs/draft/presentation-build/`. Logged as D-120/D-121.
+**Next:** the student refreshes the Word table of contents and lists (F9), renders the final PDF, attaches the Turnitin report as Appendix D, obtains both approvals, and rehearses with the demo accounts. Rotate the exposed operator passwords after the panel (D-119).
+**Blockers:** LibreOffice and the Turnitin report are not available here, so no page count, rendered inspection or final PDF is claimed; approvals and submission are owner actions.
