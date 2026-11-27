@@ -36,7 +36,7 @@ $src = Join-Path $out 'pamojaview-src.tgz'
 git archive --format=tar.gz -o $src HEAD
 Write-Host '3/4 Package dist/'
 $dist = Join-Path $out 'pamojaview-dist.tgz'
-tar -czf $dist -C "$root\dist" .
+tar --force-local -czf $dist -C "$root\dist" .
 
 Write-Host '4/4 Verify no CRLF in the shell and config files inside the archive'
 # Check the bytes of the extracted files. Piping tar's output through PowerShell
@@ -46,7 +46,7 @@ $probe = Join-Path $out 'crlf-check'
 if (Test-Path $probe) { Remove-Item $probe -Recurse -Force }
 New-Item -ItemType Directory $probe | Out-Null
 $files = 'deploy/azure-vm-install.sh', 'deploy/smoke-test.sh', 'deploy/systemd/kaziforce-api.service', 'deploy/nginx/kaziforce.conf', 'deploy/sql/02_grants.sql'
-& tar -xzf $src -C $probe @files
+& tar --force-local -xzf $src -C $probe @files
 foreach ($p in $files) {
   $bytes = [IO.File]::ReadAllBytes((Join-Path $probe ($p -replace '/', '\')))
   if ($bytes -contains 13) { throw "CRLF found in $p inside the archive. Stop and fix .gitattributes." }
