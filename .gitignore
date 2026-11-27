@@ -24,3 +24,6 @@ deploy-out/
 
 # Local postgres stdout/stderr redirects
 server/pg-*.log
+
+# Kiro agent skill corpus (duplicate of .zcode/skills, 49MB)
+.kiro/
