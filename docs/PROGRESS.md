@@ -449,6 +449,12 @@ Not started (only if the user asks).
 **Blockers:** none from the agent; screenshots and browser sign-in remain owner actions.
 
 ---
+## Deployed-site screenshots and report evidence (2026-11-27)
+**Done:** owner ran `capture-screenshots.mjs` from the deployed address; ten PNGs and the SHA-256 register were rewritten with 27 November timestamps (Chrome 158), and Chapter 5's figure evidence note, capture paragraph, deployment section and two defect rows were updated to name the deployed origin. The operator passwords appeared in the chat transcript; D-119 records the exposure without values and defers rotation until after the panel.
+**Next:** owner hard-refreshes and signs in as each tier, then rotates the three operator passwords (D-119). Agent updates the Word report's figure list/captions from the new register when the owner asks.
+**Blockers:** password rotation is owner-only and deliberately deferred until the panel ends; the Word document is not edited by the agent.
+
+---
 
 ## Local cluster wedge after a killed pg_ctl (2026-11-25)
 

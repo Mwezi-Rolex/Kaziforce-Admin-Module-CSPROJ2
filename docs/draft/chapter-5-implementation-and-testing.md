@@ -57,10 +57,13 @@ reconciliation of the three copies is in `docs/FINAL_RECONCILIATION.md`.
 | 4.9 | Wireframe: moderation queue with page head, bulk bar and model-suggestion column | `wireframes/wf-4-9-queue.png` |
 | 4.10 | Wireframe: audit explorer with page head, filters, read-only table and export control | `wireframes/wf-4-10-audit.png` |
 
-All ten screenshots were recaptured from the running application on 24 November
-2026, after the visual upgrade (D-112), with `docs/draft/evidence/capture-screenshots.mjs`; the per-file route,
-role, time, size and SHA-256 are in `docs/draft/evidence/o-screenshot-register.json`.
-None is taken from the design export or the hosted adaptation. The five
+All ten screenshots were captured from the deployed site at
+`https://pamojaview.spaincentral.cloudapp.azure.com` on 27 November 2026, after
+the redeploy (D-117), with `docs/draft/evidence/capture-screenshots.mjs`; the
+per-file route, role, time, size and SHA-256 are in
+`docs/draft/evidence/o-screenshot-register.json`. The earlier 24 November local
+captures were replaced. None is taken from the design export or the hosted
+adaptation. The five
 wireframes (Figures 4.6 to 4.10) are drawn, also on 24 November, from the implemented layouts by
 `docs/draft/evidence/build-wireframes.mjs`; they are low-fidelity schematics,
 not exports from the design tool, and they omit the role switcher that the
@@ -147,12 +150,17 @@ Nginx with a Let's Encrypt certificate, at
 `docs/DEPLOY.md`, then certbot, then the smoke test, and pasted the output
 back (Appendix 5; evidence track D). Planning had named the East US region;
 the student subscription's region policy refused it, so an allowed region was
-used (D-071). Deployment followed the 20 November submission. The current build
-and the PamojaView address are packaged for redeployment by
-`docs/REDEPLOY_PAMOJAVIEW.md` and `deploy/package-bundle.ps1`; that redeployment
-and a smoke test of it are not yet recorded, so the 13-pass result below
-describes the 21 November build. Response time, load and uptime on the server
-are not measured.
+used (D-071). Deployment followed the 20 November submission. On 27 November
+the same VM was redeployed to the PamojaView address,
+`https://pamojaview.spaincentral.cloudapp.azure.com`, with the current build.
+The operator followed `docs/REDEPLOY_PAMOJAVIEW.md`, refreshed the port-22 rule
+for the current public IP, issued a certificate for the new name (valid to
+25 February 2027), removed the old name and its certificate, and reported a
+smoke-test result of **13 passed, 0 failed, 0 skipped** (D-117). The security
+headers, edge rate limits and JSON access log were then merged into the
+certbot-managed Nginx file and verified on the live origin (D-118). The 13-pass
+result below therefore describes the 27 November build at the PamojaView
+address. Response time, load and uptime on the server are not measured.
 
 ## 5.3 System Implementation
 
@@ -559,8 +567,8 @@ later commits and post-date the frozen test evidence.
 | Defect | How it was found | Status |
 |---|---|---|
 | The CSV export writes `createdAt` with literal quote marks around the timestamp, because a date object is serialised as JSON before CSV escaping | Reading the exported CSV in the live check (O-15) | Fixed after the freeze (commits `5670566`, `d4ff42b`, DISCREPANCIES row 18) |
-| At a 1440-pixel viewport the User Control Centre stacked the account table and record panel in one narrow column and clipped the Role column | Screenshot capture of 20 November (earlier Figure 5.2) | Fixed in the restyle (D-083, D-097); the 24 November capture shows the Role column in full |
-| At a 1440-pixel viewport the Actions column of the moderation queue table is clipped at the right edge ("Escalat…", "Read-o…") | Screenshot capture of 24 November (Figure 5.3) | Fixed on 24 November (D-109); the new capture shows the full Actions column |
+| At a 1440-pixel viewport the User Control Centre stacked the account table and record panel in one narrow column and clipped the Role column | Screenshot capture of 20 November (earlier Figure 5.2) | Fixed in the restyle (D-083, D-097); the 27 November capture from the deployed site shows the Role column in full |
+| At a 1440-pixel viewport the Actions column of the moderation queue table is clipped at the right edge ("Escalat…", "Read-o…") | Screenshot capture of 24 November (Figure 5.3) | Fixed on 24 November (D-109); the 27 November capture from the deployed site shows the full Actions column |
 
 Every Jest run also ends with the warning "Jest did not exit one second after
 the test run has completed". The runs exit with code 0; the open handle was not
@@ -583,10 +591,11 @@ design's single 1000 px breakpoint, so the navigation rail narrows and multi-col
 panels stack on tablet-width viewports. The compiled stylesheet was inspected to
 confirm these rules survive the build.
 
-The ten screenshots were captured on 24 November 2026 with headless Google
-Chrome 158 driven by `capture-screenshots.mjs` at a 1440 px wide viewport
-(Appendix 3). That run rendered every screen and recorded the layout state after the fixes
-above, but it was a capture, not a browser test:
+The ten screenshots were captured on 27 November 2026 from the deployed
+PamojaView address with headless Google Chrome 158 driven by
+`capture-screenshots.mjs` at a 1440 px wide viewport (Appendix 3). That run
+rendered every screen on the live origin and recorded the layout state after the
+fixes above, but it was a capture, not a browser test:
 it did not follow the checklist and is not reported as a Chrome result.
 
 **Not yet verified.** Manual checks in Chrome, Firefox and Edge, including the
