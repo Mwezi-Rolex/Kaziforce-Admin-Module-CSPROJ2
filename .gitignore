@@ -21,3 +21,6 @@ server/.pgdata*
 
 # Redeploy bundles written by deploy/package-bundle.ps1
 deploy-out/
+
+# Local postgres stdout/stderr redirects
+server/pg-*.log
