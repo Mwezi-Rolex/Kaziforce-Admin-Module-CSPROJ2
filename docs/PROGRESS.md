@@ -443,6 +443,12 @@ Not started (only if the user asks).
 **Blockers:** none from the agent. The local 5433 cluster was recovered on 25 November (commit `4679830`); the entry below records server 133/133 and frontend 16/16 after the restart.
 
 ---
+## Live Nginx merge (2026-11-27)
+**Done:** a long heredoc paste was mangled by the terminal; the SSH session was aborted and the config restored from the pre-merge backup before any reload. The merged config was prepared locally, validated (134 lines, balanced braces, LF) and uploaded with `scp`. `nginx -t` passed; `nginx -T` shows both `limit_req_zone` tables, the JSON log format and the header includes; the API response now carries all five security headers and the access log emits JSON with `corr_id`/`latency_s`. Logged as D-118; runbook §10 updated.
+**Next:** owner runs the §8 screenshot capture from the deployed address (the access log already shows HeadlessChrome activity, so confirm whether that was the capture), signs in as each tier after a hard refresh, then the agent updates the evidence register and Chapter 5 figure captions.
+**Blockers:** none from the agent; screenshots and browser sign-in remain owner actions.
+
+---
 
 ## Local cluster wedge after a killed pg_ctl (2026-11-25)
 

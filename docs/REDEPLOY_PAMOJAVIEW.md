@@ -386,6 +386,13 @@ and pasted the output back. The result is verified from that output (D-117):
   `curl -sI https://pamojaview.spaincentral.cloudapp.azure.com/` returns 200,
   and `certbot certificates` lists only the pamojaview certificate.
 
-Still outstanding: the manual merge of the security-header include and
-`limit_req` rules (`docs/OPERATIONS.md` §Abuse), the browser sign-in check, and
-the §8 screenshots from the deployed address if the report needs them.
+The manual merge of the security-header include and `limit_req` rules
+(`docs/OPERATIONS.md` §Abuse) was applied on 27 November. Because the terminal
+mangled a long heredoc paste, the config was prepared and checked locally (134
+lines, balanced braces, LF endings) and uploaded with `scp` instead of pasted;
+the backup is `/etc/nginx/sites-available/kaziforce.bak-20261127`. `nginx -t`
+passed, `nginx -T` shows both `limit_req_zone` tables, the JSON log format and
+six header includes, `curl -sI` on `/api/v1/health` returns all five security
+headers, and the access log now emits JSON lines with `corr_id` and `latency_s`.
+Recorded as D-118. Still outstanding: the browser sign-in check and the §8
+screenshots from the deployed address if the report needs them.
