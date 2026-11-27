@@ -425,6 +425,24 @@ Not started (only if the user asks).
 **Blockers:** SSH to the VM; the new address shows a certificate warning until step 4.6.
 
 ---
+## Redeploy runbook corrections (2026-11-27)
+**Done:** owner supplied the certbot contact address and reported the second SSH block (public IP now `196.96.11.100`, NSG port-22 rule still on the old IP). `docs/REDEPLOY_PAMOJAVIEW.md` updated: status note for 27 November with the owner's VM-health probes and portal fix, section 2.2 names the current IP, and section 4.6 carries the literal certbot command with the contact address and the new domain. Logged as D-115.
+**Next:** owner applies the portal rule change, reruns the section 2.1 test and the two section 3 commands, then sections 4–6; paste back 4.1, 4.4 (last 30 lines of `~/install.log`), 4.6 and section 5.
+**Blockers:** Azure portal and SSH remain owner-only; the agent cannot apply the NSG rule or run the VM steps.
+
+---
+## VM install observed (2026-11-27)
+**Done:** owner pasted §4.1–4.4 output. Bundles unpacked, hostname set, installer completed 11/11 with migrations idempotent and audit grants correct; loopback API and model checks OK. `API through Nginx` and the SPA check failed (exit 1) because the certbot-managed config still names the old domain — expected until §4.5/§4.6. Runbook §4 now states this explicitly; logged as D-116.
+**Next:** owner verifies the two SHA-256 values against the laptop output, then runs §4.5–4.7 (certbot with the new domain and contact email) and §5 smoke test. Paste back 4.6 and all of §5.
+**Blockers:** none from the agent; VM steps remain owner-only.
+
+---
+## Redeploy verified (2026-11-27)
+**Done:** owner pasted §4.5–§5 output. New domain added to Nginx, certificate issued for `pamojaview.spaincentral.cloudapp.azure.com` (expires 2027-02-25), old certificate deleted, both `nginx -t` checks passed, smoke test **13 passed / 0 failed / 0 skipped**, both services active, HTTPS `curl -sI` 200, only the pamojaview certificate listed. Logged as D-117 and added a verified-outcome note to the redeploy runbook.
+**Next:** owner hard-refreshes the live site and confirms sign-in and the dashboard; optional manual merge of the security-header include and `limit_req` rules (`docs/OPERATIONS.md`), and `certbot renew --dry-run`. Screenshots from the deployed site per §8 if the report needs them.
+**Blockers:** none from the agent. The local 5433 cluster was recovered on 25 November (commit `4679830`); the entry below records server 133/133 and frontend 16/16 after the restart.
+
+---
 
 ## Local cluster wedge after a killed pg_ctl (2026-11-25)
 

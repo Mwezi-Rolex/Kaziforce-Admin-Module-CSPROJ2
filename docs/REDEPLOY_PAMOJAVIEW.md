@@ -116,6 +116,18 @@ in. That is exactly what happened on the first attempt (see the status note).
 > 2.4, do 2.1 and 2.2, then go on to section 3. If you cannot get SSH working
 > before the panel, use the fallback in section 9.
 
+> **Status update, 27 November (owner):** SSH is blocked again because the
+> laptop's public IP changed to **196.96.11.100** while the inbound port-22 rule
+> is still scoped to the old address. The VM itself is healthy: `http://` on the
+> new name returns 404 and `https://158.158.162.247` with the old `Host` header
+> returns 200, so Nginx is serving and only the NSG rule and the not-yet-set
+> `server_name` stand in the way. Fix: VM `kaziforce-vm` > **Networking** > inbound
+> rule for port 22 > **Source** = **My IP address** (becomes `196.96.11.100/32`)
+> then **Save**, then rerun 2.1 and the two commands in section 3. Until 4.6 issues
+> the certificate for `pamojaview.spaincentral.cloudapp.azure.com`, that address
+> shows a name-mismatch warning; the installer's own checks use the loopback
+> `Host` header and are unaffected.
+
 ### 2.1 Can you reach the VM over SSH?
 
 **Run in: Computer terminal.**
@@ -135,6 +147,8 @@ address only, and your laptop's public IP changes when you change network
 
 1. Find your current public IP: in the Azure portal rule editor, **Source** =
    **My IP address** fills it in for you. Or search the web for "what is my IP".
+   On 27 November the current address is `196.96.11.100` and the rule still holds
+   the previous one; select **My IP address** to replace it.
 2. Azure portal > the VM > **Networking** > **Network settings** > the inbound
    rule for port 22 > **Source** = **IP Addresses** > paste your current IP > Save.
 3. Wait about a minute. **Computer terminal:** run the 2.1 command again.
@@ -207,6 +221,12 @@ sudo DOMAIN=pamojaview.spaincentral.cloudapp.azure.com bash ~/kaziforce-bundle/d
 
 The installer leaves the existing Nginx file alone when certbot has edited it
 (it prints a note). That file still names the old address, so move it by hand.
+**Expected on this path:** the installer's final `API through Nginx` and
+`SPA through Nginx` checks fail and it exits 1, while `API on loopback` and
+`model service loopback` are OK. The checks send `Host: pamojaview…`, but
+certbot's port-80 block still belongs to the old name and answers 404 — the
+same 404 seen in the laptop probe. This is not a service fault: §4.5 and §4.6
+fix the name, and the §5 smoke test over HTTPS is the real gate.
 Still **VM (over SSH)**:
 
 ```bash
@@ -217,7 +237,7 @@ sudo sed -i "s/server_name ${OLD};/server_name ${OLD} ${NEW};/" /etc/nginx/sites
 sudo nginx -t && sudo systemctl reload nginx
 
 # 4.6 Certificate for the new name; certbot rewrites the HTTPS block
-sudo certbot --nginx -d ${NEW} --redirect --agree-tos -m <your-email>
+sudo certbot --nginx -d pamojaview.spaincentral.cloudapp.azure.com --redirect --agree-tos -m samuel.mwesigwa@strathmore.edu
 
 # 4.7 Drop the old name and its certificate once the new one answers
 sudo sed -i "s/server_name ${OLD} ${NEW};/server_name ${NEW};/" /etc/nginx/sites-available/kaziforce
@@ -225,7 +245,11 @@ sudo nginx -t && sudo systemctl reload nginx
 sudo certbot delete --cert-name ${OLD}
 ```
 
-Replace `<your-email>` in 4.6 with your own address before you press Enter.
+The `-m` address in 4.6 is the **Let's Encrypt contact** for expiry and renewal
+notices: `samuel.mwesigwa@strathmore.edu` (owner decision, 27 November). It is
+not an Azure login and is not used for DNS validation. The `-d` name is
+`pamojaview.spaincentral.cloudapp.azure.com` — never the old `kaziforce-demo...`
+name.
 
 If `nginx -t` fails at any step, stop. Do not reload. Paste the error back.
 The merge of the security-header include and the edge rate limits
@@ -343,3 +367,25 @@ to `https://pamojaview...` sees a certificate warning right now. Pick one:
 
 Either choice leaves the redeploy for a quieter time: do sections 2.1, 2.2, 3, 4
 and 5 once SSH works.
+
+## 10. Verified outcome (27 November)
+
+The owner ran sections 1–5 after the NSG rule was refreshed to `196.96.11.100/32`
+and pasted the output back. The result is verified from that output (D-117):
+
+- Installer reached 11/11; migrations 001–010 were already applied, the audit-log
+  grants were re-checked (`select=t`, `insert=t`, update/delete/truncate=`f`), and
+  the existing secrets and seed were kept.
+- The installer's `API through Nginx` check failed and it exited 1 before §4.5/§4.6
+  ran, as described in section 4. Both loopback checks were OK.
+- §4.5 added `pamojaview.spaincentral.cloudapp.azure.com` to `server_name`;
+  `nginx -t` passed before and after.
+- certbot issued a certificate for the new name (expires 2027-02-25) and deployed
+  it through Nginx; the old `kaziforce-demo` certificate was deleted.
+- Smoke test: **13 passed, 0 failed, 0 skipped**. Both services are active,
+  `curl -sI https://pamojaview.spaincentral.cloudapp.azure.com/` returns 200,
+  and `certbot certificates` lists only the pamojaview certificate.
+
+Still outstanding: the manual merge of the security-header include and
+`limit_req` rules (`docs/OPERATIONS.md` §Abuse), the browser sign-in check, and
+the §8 screenshots from the deployed address if the report needs them.
