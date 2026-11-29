@@ -11,6 +11,8 @@ directory and served with the console.
 | `workforce-review.jpg` | https://www.pexels.com/photo/3184325/ | fauxels |
 | `workforce-hands.jpg` | https://www.pexels.com/photo/3184418/ | fauxels |
 | `workforce-trust.jpg` | https://www.pexels.com/photo/3184465/ | fauxels |
+| `moderation-queue.jpg` | https://www.pexels.com/photo/17714156/ | Walls.io |
+| `system-settings.jpg` | https://www.pexels.com/photo/9875112/ | Alena Sharkova |
 | `operator-portrait-1.jpg` | https://www.pexels.com/photo/2379004/ | Italo Melo Valare |
 | `operator-portrait-2.jpg` | https://www.pexels.com/photo/774909/ | Pixabay |
 | `operator-portrait-3.jpg` | https://www.pexels.com/photo/4342352/ | Gustavo Fring |

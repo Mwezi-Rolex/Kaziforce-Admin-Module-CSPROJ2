@@ -475,3 +475,9 @@ Not started (only if the user asks).
 **Done:** removed the five permission chips from the console-area cards on the landing page and the unused `.pv-chip` CSS, at the owner's request. Logged as D-122. Build, type check and frontend tests re-run and passing.
 **Next:** none outstanding on this change; redeploy when the owner next wants the live site refreshed.
 **Blockers:** none.
+
+---
+## Landing card photographs (2026-11-29)
+**Done:** added Pexels photographs to the Moderation Queue and System Settings cards so all five console-area cards are photographic; removed the now-dead `.pv-area.lime` CSS. Credits added to `public/images/CREDITS.md` and the direction doc updated. Logged as D-123. Type check, build and frontend tests re-run and passing.
+**Next:** redeploy when the owner next wants the live site refreshed.
+**Blockers:** none.

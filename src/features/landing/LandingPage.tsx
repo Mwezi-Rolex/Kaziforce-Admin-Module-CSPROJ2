@@ -142,7 +142,7 @@ export function LandingPage() {
         </div>
       </section>
 
-      {/* ---- Console areas: photo, solid and lime cards ------------------- */}
+      {/* ---- Console areas: five photographic cards ----------------------- */}
       <section className="pv-section" id="areas" aria-labelledby="areas-title">
         <div className="pv-wrap">
           <div className="pv-sechead">
@@ -160,7 +160,8 @@ export function LandingPage() {
               <h3>User Control Centre</h3>
               <p>Search accounts and open a record. Moderators suspend; Super Admins ban and assign roles.</p>
             </article>
-            <article className="pv-area s2">
+            <article className="pv-area s2 photo">
+              <img src="/images/moderation-queue.jpg" alt="" width={1920} height={1280} loading="lazy" decoding="async" />
               <h3>Moderation Queue</h3>
               <p>Severity-ranked flags, a bulk bar and a Super Admin escalation lane. Every decision asks for confirmation.</p>
             </article>
@@ -169,7 +170,8 @@ export function LandingPage() {
               <h3>Audit Explorer</h3>
               <p>Filter the record by date, actor and action. Moderators and Super Admins export it as CSV.</p>
             </article>
-            <article className="pv-area s2 lime">
+            <article className="pv-area s2 photo">
+              <img src="/images/system-settings.jpg" alt="" width={1920} height={1280} loading="lazy" decoding="async" />
               <h3>System Settings</h3>
               <p>Configuration keys and feature toggles. Every change is written to the audit log.</p>
             </article>

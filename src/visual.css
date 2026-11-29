@@ -93,8 +93,6 @@ h1, h2, h3 { text-wrap: balance; }
 .pv-area.photo:hover > img { transform: scale(1.03); }
 .pv-area h3 { font-family: 'Newsreader', Georgia, serif; font-weight: 400; font-size: clamp(24px, 2.2vw, 32px); line-height: 1.1; }
 .pv-area p { font-size: 14px; line-height: 1.6; color: #e3eddd; max-width: 46ch; }
-.pv-area.lime { background: #d1f77b; color: #103e32; }
-.pv-area.lime p { color: #274a3c; }
 
 /* ---- Landing: operator tiers ---------------------------------------------- */
 .pv-tiers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
