@@ -511,3 +511,9 @@ Not started (only if the user asks).
 **Done:** fixed the "Sort by predicted severity" checkbox inheriting the 140px text-input width (checkbox now 14px, sits next to its label); confirmed the model service, API and suggestions endpoint all healthy — suggestions return available:true (the "Suggestion unavailable" screenshot was captured while the service was down). Frontend typecheck + build + 16/16 tests pass.
 **Next:** none; owner reloads the queue to see suggestions and the tightened control.
 **Blockers:** none.
+
+---
+## Account record opens as an overlay card (2026-11-29)
+**Done:** the User Control Centre record now opens as a floating card in front of the list (owner reference screenshot), replacing the always-present side band. Escape closes it, opening focuses the card and scrolls it into view (deep rows and the ?focus= deep link included), and the suspend/ban confirmation renders above the card (z-20 card, z-50 dialog). Narrow screens fall back to the stacked layout. Verified in the live console with browser automation: card overlays the list, Escape closes, confirmation layers correctly, no state change on cancel. Logged as D-130.
+**Next:** none.
+**Blockers:** none.

@@ -464,10 +464,17 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
 }
 
 /* ---- Users: full-width table + horizontal record band (RESTYLE_GUIDE §5.3) - */
-.account-record { display: grid; grid-template-columns: 1fr; gap: 20px; }
+.account-record { display: grid; grid-template-columns: 1fr; gap: 20px; position: relative; }
 .account-band {
   border: 1px solid #e3e8e1; background: #fff; border-radius: 10px;
   padding: 22px clamp(18px, 2.4vw, 32px) 26px;
+  /* Floating record card (owner request, D-130): the record opens in FRONT of
+     the list instead of below it. Anchored to .account-record so it covers the
+     first rows like the reference screenshot; above the sticky table header
+     (z-index 1) and below the confirm dialog (.modal-backdrop, z-index 50). */
+  position: absolute; top: 44px; left: 12px; z-index: 20;
+  width: min(880px, calc(100% - 24px));
+  box-shadow: 0 18px 40px rgba(23, 62, 50, .16), 0 3px 10px rgba(23, 62, 50, .10);
 }
 .record-band { display: grid; grid-template-columns: minmax(280px, .9fr) minmax(340px, 1.1fr); border-top: 1px solid #e3e8e1; }
 .record-band-col { padding: 18px 20px 8px; }
@@ -478,4 +485,5 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
 @media (max-width: 900px) {
   .record-band { grid-template-columns: 1fr; }
   .record-band-col + .record-band-col { border-left: 0; border-top: 1px solid #e3e8e1; }
+  .account-band { position: static; width: 100%; box-shadow: none; }
 }

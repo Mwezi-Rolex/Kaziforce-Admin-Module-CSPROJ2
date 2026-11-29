@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type ChangeEvent } from 'react'
+import { useEffect, useMemo, useRef, useState, type ChangeEvent } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { useSession } from '../../app/SessionContext'
 import { ConfirmDialog } from '../../components/ui/ConfirmDialog'
@@ -199,6 +199,26 @@ export function UsersPage() {
     })
 
   const selected = detail.data
+  const cardRef = useRef<HTMLElement | null>(null)
+
+  // Floating record card (D-130): Escape closes it, and opening it (including
+  // the ?focus= deep link from the moderation queue) scrolls it into view so a
+  // record opened from a deep row cannot appear off-screen.
+  useEffect(() => {
+    if (!selectedId) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSelectedId(null)
+    }
+    window.addEventListener('keydown', onKey)
+    const raf = requestAnimationFrame(() => {
+      cardRef.current?.focus({ preventScroll: true })
+      cardRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+    })
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      cancelAnimationFrame(raf)
+    }
+  }, [selectedId])
 
   return (
     <>
@@ -315,12 +335,20 @@ export function UsersPage() {
           )}
         </div>
 
-        <aside className="account-band">
-          {detail.loading ? (
-            <Loading label="Loading account record…" />
-          ) : detail.error ? (
-            <ErrorState message={detail.error} />
-          ) : selected ? (
+        {selectedId && (
+          <aside
+            ref={cardRef}
+            role="dialog"
+            aria-modal="false"
+            aria-label="Account record"
+            tabIndex={-1}
+            className="account-band outline-none"
+          >
+            {detail.loading ? (
+              <Loading label="Loading account record…" />
+            ) : detail.error ? (
+              <ErrorState message={detail.error} />
+            ) : selected ? (
             <>
               <div className="flex items-start justify-between">
                 <p className="eyebrow">Account record</p>
@@ -449,16 +477,9 @@ export function UsersPage() {
                 )}
               </div>
             </>
-          ) : (
-            <div className="flex h-full min-h-[300px] flex-col justify-between">
-              <div>
-                <p className="eyebrow">Account record</p>
-                <h2 className="mt-4 font-serif text-2xl leading-tight">Select an account to view its authorized controls.</h2>
-              </div>
-              <p className="font-mono text-[10px] uppercase tracking-[.1em] text-[#646d66]">No create, delete, or arbitrary update controls</p>
-            </div>
-          )}
+          ) : null}
         </aside>
+        )}
       </div>
 
       {pending && (
