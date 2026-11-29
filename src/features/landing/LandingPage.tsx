@@ -231,8 +231,11 @@ export function LandingPage() {
       <section className="pv-close" aria-labelledby="close-title">
         <div className="pv-close-inner">
           <div>
-            <h2 id="close-title">Sign in with a demo operator</h2>
-            <p className="lead">Demo operators are seeded by the server. Your tier decides what each screen lets you do.</p>
+            <h2 id="close-title">Sign in with a simulated operator</h2>
+            <p className="lead">
+              Simulated operator accounts are provisioned by the server. Your tier decides what each screen lets you
+              do.
+            </p>
           </div>
           <Link to="/login" className="kz-cta lime">
             Operator sign in
