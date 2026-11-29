@@ -487,3 +487,9 @@ Not started (only if the user asks).
 **Done:** renamed the three seeded settings keys to `moderation.queue_threshold`, `auth.session_timeout_minutes` and `moderation.suggestions_enabled` (toggle default now `true`), removed the "sample.*" disclaimer from the settings page, updated the seed to drop old `sample.*` rows on re-seed, and updated the server settings tests to the renamed keys. Logged as D-124 (supersedes the labelling part of OQ-2). Frontend typecheck and 16/16 tests pass; server suite re-run.
 **Next:** re-seed the local database so the renamed keys appear, then redeploy when the owner wants the live site refreshed.
 **Blockers:** none.
+
+---
+## Model notebook, LaTeX formulas and v4.docx equations (2026-11-29)
+**Done:** built `ml/PamojaView_Model_Development.ipynb` (11 figures, one per development stage, parity-checked against `ml/reports/metrics.json` — all eight pairs match), wrote the eight equations in LaTeX (`docs/draft/ml-formulas.tex`, rendered to 300-dpi images) and inserted Equations 5.1–5.8 plus figure placeholders 5.11–5.17 and List of Figures entries into `PamojaView - Final Documentation v4.docx` (backup beside it). Logged as D-127.
+**Next:** the owner runs the notebook in Google Colab, captures the figures, pastes them over the placeholders, refreshes fields and visually checks the equation pages in Word.
+**Blockers:** LibreOffice is not available here, so no rendered-page check was performed; the Colab run and screenshot capture are owner actions.

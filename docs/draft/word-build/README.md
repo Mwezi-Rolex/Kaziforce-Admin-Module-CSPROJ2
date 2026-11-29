@@ -10,6 +10,8 @@ saves it in the repository so it survives a clean-up of the temp folder.
 | `content-front.mjs`, `content-ch1-2.mjs`, `content-ch3-4.mjs`, `content-ch5.mjs`, `content-tail.mjs` | The report text, as blocks (`h2`, `p`, `fig`, `table`, `pl` for list entries) |
 | `patch_footers.py` | Sets roman page numbers on the front matter and arabic on the body (PAGE field switches), strips empty `pgNumType` |
 | `apply-visual-edits.mjs`, `apply-list-fix.mjs` | One-off edits made on 24 November 2026 for the visual upgrade (D-112, D-113). Already applied; they stop with an error if run again |
+| `render_formulas.py` | Renders the equation blocks in `docs/draft/ml-formulas.tex` (the single source) to `docs/draft/ml-figures/eq-5-*.png` at 300 dpi (D-126). Run with any Python that has matplotlib |
+| `insert_ml_section.py` | One-off insert of Equations 5.1–5.8, the Figure 5.11–5.17 placeholders and their List of Figures entries into v4.docx, via the docx skill's Document library (D-126). Already applied; rerunning would duplicate them |
 | `make_gantt.py`, `package.json` | Gantt chart image and the two dependencies (`docx`, `image-size`) |
 
 ## The media folder is not in the repository

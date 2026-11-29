@@ -1,0 +1,47 @@
+% PamojaView model-development formulas (D-126)
+% LaTeX source for every equation typeset in the machine-learning section of
+% the final documentation. Word can typeset these directly: Insert > Equation,
+% switch the equation editor to {}LaTeX, and paste each body verbatim.
+% The rendered images live in docs/draft/ml-figures/eq-5-*.png (matplotlib
+% mathtext, Computer Modern, 300 dpi) for insertion where equation objects are
+% not practical. Numbering follows the report's Chapter 5 sequence.
+%
+% Metrics discipline (AGENTS.md): every symbol below is defined in the text;
+% the numbers they are applied to come from ml/reports/metrics.json, produced
+% by ml/evaluate.py, and measure fit to the synthetic data generator only.
+
+% ---- Equation 5.1: multinomial logistic regression -------------------------
+% Model component — the probability the Logistic Regression assigns to class k.
+P(y = k \mid x) = \frac{\exp(\beta_k^{\top} x)}{\sum_{j=1}^{K} \exp(\beta_j^{\top} x)}
+% where x is the feature vector, K the number of classes (3 for severity,
+% 3 for suggested action), and beta_k the learned coefficient vector of class k.
+
+% ---- Equation 5.2: Random Forest majority voting ---------------------------
+% Model component — 300 trees vote; the most-voted class becomes the suggestion.
+\hat{y} = \mathrm{mode}\{T_1(x), T_2(x), \ldots, T_{300}(x)\}
+% where T_i(x) is the class predicted by the i-th tree.
+
+% ---- Equation 5.3: accuracy -------------------------------------------------
+Accuracy = \frac{TP + TN}{TP + TN + FP + FN}
+
+% ---- Equation 5.4: precision ------------------------------------------------
+Precision = \frac{TP}{TP + FP}
+
+% ---- Equation 5.5: recall ---------------------------------------------------
+Recall = \frac{TP}{TP + FN}
+
+% ---- Equation 5.6: F1-score -------------------------------------------------
+F1 = 2 \times \frac{Precision \times Recall}{Precision + Recall}
+
+% ---- Equation 5.7: macro-averaged F1 ---------------------------------------
+MacroF1 = \frac{1}{K} \sum_{k=1}^{K} F1_k
+% where K is the number of classes; macro-averaging weights every class equally,
+% so the rare classes count as much as the frequent ones.
+
+% ---- Equation 5.8: Isolation Forest anomaly score ---------------------------
+% Part B — the score each operator activity window receives.
+s(x, n) = 2^{-\frac{E[h(x)]}{c(n)}}
+% where h(x) is the path length of x in a tree of the isolation forest, E[h(x)]
+% its average over the forest, and c(n) the average path length of unsuccessful
+% searches in a binary tree of n samples. Scores near 1 are isolated (anomalous);
+% windows above the contamination cut are surfaced to a Super Admin for review.

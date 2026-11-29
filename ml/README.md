@@ -128,3 +128,19 @@ works normally and shows **"Suggestion unavailable"**. When a moderator acts, th
 audit entry records the model version, the suggested action/severity/confidence,
 and whether the moderator followed or overrode it — so real decisions can become
 labelled data later.
+
+## Model-development notebook (D-126)
+
+`PamojaView_Model_Development.ipynb` reproduces the whole development process
+with a titled figure for every stage: pipeline diagram, label balance, split
+discipline, Random Forest suggestion structure, baseline comparison, confusion
+matrices, ROC and precision–recall curves, feature importances, and the Part B
+anomaly views. It imports the real `ml/` modules (same seed, same code paths),
+and a parity cell recomputes every metric live and asserts equality with
+`ml/reports/metrics.json`.
+
+Run it in **Google Colab** (upload or clone the project folder, then Run all) —
+all randomness is fixed, so Colab reproduces the same figures and metrics. The
+notebook is built by `build_notebook.py` (edit that file, rerun it, then
+execute with nbconvert — the builder syntax-checks every cell). Regenerate the
+source: `ml/.venv/Scripts/python.exe ml/build_notebook.py`.
