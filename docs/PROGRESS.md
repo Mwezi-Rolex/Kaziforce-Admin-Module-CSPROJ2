@@ -565,3 +565,9 @@ Not started (only if the user asks).
 **Done:** operator tier cards on the landing page now hold their permissions as prose inside an inner rounded glass panel (the how-this-works card pattern, D-136 direction) instead of loose bullet lists; panel CSS swapped for the old bullet rules. Verified live on the landing page. Frontend 16/16, typecheck + build clean.
 **Next:** none.
 **Blockers:** none.
+
+---
+## Production refresh deployed and verified (2026-11-29)
+**Done:** full deploy to the Azure site — new bundles uploaded (hashes verified), installer exit 0 with migration 010_user_profiles applied, exposed operator passwords rotated (D-119 closed), production seed re-run (gmail accounts, avatars, 45 flags, renamed settings), services restarted, smoke test 13/0 on HTTPS. Every change from D-122 to D-136 is now live. Logged as D-137.
+**Next:** the student stores a copy of /root/kaziforce-operator-passwords.txt outside the VM and rehearses with the new credentials; documentation screenshots can now be recaptured against the refreshed site.
+**Blockers:** none.
