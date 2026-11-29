@@ -541,3 +541,9 @@ Not started (only if the user asks).
 **Done:** warning-triangle flag chips, iconed radio decision dropdown with a Change confirmation button, "Suggestion only" eyebrow removed, why-explanation added to the expanded model-suggestion block, rounder card styling. Verified live (select Reject + Change applied and audited). Frontend 16/16, typecheck + build clean. Logged as D-133.
 **Next:** none.
 **Blockers:** none.
+
+---
+## Dropdown Confirm opens the two-step dialog (2026-11-29)
+**Done:** renamed the dropdown's Change button to Confirm and restored the two-step confirmation dialog on the dropdown path (D-134); the direct-apply shortcut was removed. Verified live end-to-end: dropdown → Reject → Confirm → step 1 → Continue → finalize → audit toast. Frontend 16/16, typecheck + build clean.
+**Next:** none.
+**Blockers:** none.

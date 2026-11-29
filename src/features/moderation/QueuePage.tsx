@@ -263,15 +263,12 @@ export function QueuePage() {
     })
   }
 
-  // The decision dropdown's own two-step (D-133): pick an option, then press
-  // Change. The Change press is the confirmation on this path — the second
-  // dialog is not shown here, while bulk actions keep it.
-  const applyDecision = (id: string, decision: 'approve' | 'reject' | 'escalate') => {
-    void run(async () => {
-      await api(`/api/v1/moderation/flags/${id}/decision`, { method: 'POST', body: JSON.stringify({ decision }) })
-
-      return `${DECISION_INFO[decision].title} recorded for ${caseCode(id)}. Immutable audit event created.`
-    }, 'Decision failed')
+  // The decision dropdown's path (D-133/D-134): pick an option, press Confirm —
+  // that opens the same two-step confirmation dialog every decision uses, so
+  // the audit-note dialog is never skipped regardless of entry point.
+  const confirmFromMenu = (id: string, decision: 'approve' | 'reject' | 'escalate') => {
+    setMenuFor(null)
+    decide(id, decision)
   }
 
   const bulk = (decision: 'approve' | 'reject' | 'escalate') => {
@@ -540,13 +537,9 @@ export function QueuePage() {
                             <button
                               className="decision-change"
                               disabled={acting || (menuChoice === 'escalate' && !canEscalate)}
-                              onClick={() => {
-                                const choice = menuChoice
-                                setMenuFor(null)
-                                applyDecision(f.id, choice)
-                              }}
+                              onClick={() => confirmFromMenu(f.id, menuChoice)}
                             >
-                              Change
+                              Confirm
                             </button>
                           </div>
                         )}
