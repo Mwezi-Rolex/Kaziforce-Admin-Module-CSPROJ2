@@ -505,3 +505,9 @@ Not started (only if the user asks).
 **Done:** synced the References section of `PamojaView - Final Documentation v4.docx` with the rebuilt list (D-126): inserted the nine substituted entries in alphabetical order and replaced the outdated closing note, copying entry paragraphs verbatim from the rebuilt v3 so both documents match exactly (30 paragraphs each, verified identical by key diff). Tool: `word-build/sync_references_v4.py`. Logged as D-129. Postcheck 0 errors.
 **Next:** the student refreshes fields (F9) and checks the References pages in Word; the eighteen `[reference needed]` citations still await confirmation per the updated references.md Section C.
 **Blockers:** LibreOffice render still unavailable; owner review required.
+
+---
+## Queue sort-checkbox spacing and model reactivation (2026-11-29)
+**Done:** fixed the "Sort by predicted severity" checkbox inheriting the 140px text-input width (checkbox now 14px, sits next to its label); confirmed the model service, API and suggestions endpoint all healthy — suggestions return available:true (the "Suggestion unavailable" screenshot was captured while the service was down). Frontend typecheck + build + 16/16 tests pass.
+**Next:** none; owner reloads the queue to see suggestions and the tightened control.
+**Blockers:** none.
