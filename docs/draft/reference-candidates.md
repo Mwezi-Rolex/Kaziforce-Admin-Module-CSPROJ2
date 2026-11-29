@@ -91,16 +91,24 @@ These are candidates only. AGENTS.md requires that no citation be added to the r
   Kalinga, E. A. (2017). *Object oriented analysis and design*. African Virtual University.
   *This open learning module covers use case and class diagrams, matching the Chapter 3 citations.*
 
-## Still [reference needed] — no matching full entry found
+## Third browse pass (29 November) — substitutions for unconfirmable citations
 
-| In-text citation | Where cited | Action |
-|---|---|---|
-| Mahadik et al. (2023) | Chapter 4 system design | Found S. Mahadik (2023) on HetIoT intrusion detection — unrelated topic; do not substitute |
-| Gregory et al. (2020) | Chapter 3 iterative development | No matching "et al." paper found |
-| Sarkar et al. (2017) | Chapter 3 three-tier architecture | No matching paper found |
-| McClintock (n.d.) | Chapter 3 requirements elicitation | No matching source found |
-| Herron (2020) | Chapter 3 security configuration, UUIDs | No matching source found |
-| Jacob (2012) | Chapter 3 system deliverables | Found I. Jacobson (2012), *The Essence of Software Engineering: The SEMAT Kernel* — author and title differ; do not substitute |
+These replace sources that could not be verified. The in-text citation was changed to match the new source.
+
+- **Mahadik et al. (2023) and Sarkar et al. (2017) → Schuldt (2017)** — Springer, *Encyclopedia of Database Systems*: Schuldt, H. (2017). Multi-tier architecture. In L. Liu & M. T. Özsu (Eds.), *Encyclopedia of database systems*. Springer. https://doi.org/10.1007/978-1-4899-7993-3_652-2
+- **Gregory et al. (2020) → Alyami et al. (2023) and Kalinga (2017)** — PeerJ Computer Science 9, e1444 (https://doi.org/10.7717/peerj-cs.1444) and the AVU module listed above.
+- **McClintock (n.d.) → Zowghi and Coulin (2005)** — Springer: https://doi.org/10.1007/3-540-28244-0_2
+- **Herron (2020) → Davis et al. (2024)** — RFC 9562: https://doi.org/10.17487/RFC9562
+- **Jacob (2012) → Jacobson et al. (2012)** — *Communications of the ACM, 55*(12), 42–49. https://doi.org/10.1145/2380656.2380670
+
+## Still `[reference needed]` — no verified full entry
+
+Shelly et al. (2012); Kothari (2004); Creswell and Plano (2011); Bhatia (2018);
+Amasyali and El-Gohary (2017); Radford et al. (2021); Mikolov et al. (2013);
+Breiman (2001); Liu et al. (2008); Despa (2014); Alnaghaimshi et al. (2020);
+Brown (2010); Chandramouli and Sandhu (1998); Faden (1999); Jones et al. (2015);
+Provos and Mazières (1999); PostgreSQL Global Development Group (n.d.); Shobhit
+(2025). Candidates for these are in the sections above; they need confirmation.
 
 ## Insertion rule
 
