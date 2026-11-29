@@ -469,3 +469,9 @@ Not started (only if the user asks).
 **Done:** owner supplied the research-writing tabs. Built `docs/draft/PamojaView - Final Documentation v3.docx` (Chapter 5 restructured to Tab 6, unnumbered AI declaration, Appendices A–D, 27 November figures and test counts), `docs/draft/PamojaView - Final Defense.pptx` (five Tab 5 slides with speaker notes), and `docs/draft/defense-script.md` (3-minute slide script, 12-minute demo and evidence-led Q&A). Both Office files pass the docx skill's schema validator; the Word file has 24 figures, 12 tables and the v3 build scripts are saved in `docs/draft/word-build/` and `docs/draft/presentation-build/`. Logged as D-120/D-121.
 **Next:** the student refreshes the Word table of contents and lists (F9), renders the final PDF, attaches the Turnitin report as Appendix D, obtains both approvals, and rehearses with the demo accounts. Rotate the exposed operator passwords after the panel (D-119).
 **Blockers:** LibreOffice and the Turnitin report are not available here, so no page count, rendered inspection or final PDF is claimed; approvals and submission are owner actions.
+
+---
+## Landing chip removal (2026-11-29)
+**Done:** removed the five permission chips from the console-area cards on the landing page and the unused `.pv-chip` CSS, at the owner's request. Logged as D-122. Build, type check and frontend tests re-run and passing.
+**Next:** none outstanding on this change; redeploy when the owner next wants the live site refreshed.
+**Blockers:** none.

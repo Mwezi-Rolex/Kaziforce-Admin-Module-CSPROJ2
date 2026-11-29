@@ -154,29 +154,24 @@ export function LandingPage() {
               <img src="/images/workforce-collab.jpg" alt="" width={1920} height={1280} loading="lazy" decoding="async" />
               <h3>Dashboard Analytics</h3>
               <p>Live counts of accounts, queue, decisions and audit events, with a 14-day trend.</p>
-              <span className="pv-chip">All tiers</span>
             </article>
             <article className="pv-area s3 photo">
               <img src="/images/workforce-hands.jpg" alt="" width={1920} height={1280} loading="lazy" decoding="async" />
               <h3>User Control Centre</h3>
               <p>Search accounts and open a record. Moderators suspend; Super Admins ban and assign roles.</p>
-              <span className="pv-chip">View: all tiers</span>
             </article>
             <article className="pv-area s2">
               <h3>Moderation Queue</h3>
               <p>Severity-ranked flags, a bulk bar and a Super Admin escalation lane. Every decision asks for confirmation.</p>
-              <span className="pv-chip">Decide: Moderator, Super Admin</span>
             </article>
             <article className="pv-area s2 photo">
               <img src="/images/workforce-trust.jpg" alt="" width={1920} height={1280} loading="lazy" decoding="async" />
               <h3>Audit Explorer</h3>
               <p>Filter the record by date, actor and action. Moderators and Super Admins export it as CSV.</p>
-              <span className="pv-chip">Read: all tiers</span>
             </article>
             <article className="pv-area s2 lime">
               <h3>System Settings</h3>
               <p>Configuration keys and feature toggles. Every change is written to the audit log.</p>
-              <span className="pv-chip">Super Admin only</span>
             </article>
           </div>
         </div>
