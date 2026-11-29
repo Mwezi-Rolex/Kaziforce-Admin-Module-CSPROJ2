@@ -517,3 +517,9 @@ Not started (only if the user asks).
 **Done:** the User Control Centre record now opens as a floating card in front of the list (owner reference screenshot), replacing the always-present side band. Escape closes it, opening focuses the card and scrolls it into view (deep rows and the ?focus= deep link included), and the suspend/ban confirmation renders above the card (z-20 card, z-50 dialog). Narrow screens fall back to the stacked layout. Verified in the live console with browser automation: card overlays the list, Escape closes, confirmation layers correctly, no state change on cancel. Logged as D-130.
 **Next:** none.
 **Blockers:** none.
+
+---
+## Defense deck rebuilt in the green minimalist template (2026-11-29)
+**Done:** built `PamojaView - Final Defense (Green Minimalist).pptx` from the owner-supplied template: 6 pages (cover, problem, objectives, architecture, demonstration, thank-you) with the defense content within text budgets and the D-121 speaker notes carried over. Logged as D-131. Verified: no leftover placeholders, notes on all slides, file reopens.
+**Next:** the student previews the deck in PowerPoint (LibreOffice render unavailable here) and rehearses with defense-script.md.
+**Blockers:** LibreOffice render unavailable; PowerPoint preview is an owner action.
