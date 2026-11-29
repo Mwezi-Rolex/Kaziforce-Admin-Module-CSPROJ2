@@ -139,9 +139,6 @@ export function LoginPage() {
               {submitting ? 'Authenticating…' : 'Authenticate'}
             </button>
           </form>
-          <p className="mt-8 max-w-md text-xs leading-5 text-[#7a847e]">
-            Demo operators are seeded by the server; passwords are in the seed output.
-          </p>
           <Link to="/" className="mt-6 inline-block text-xs text-[#7a847e] underline">
             Back to overview
           </Link>
@@ -153,13 +150,6 @@ export function LoginPage() {
             alt="Digital professionals collaborating in a sunlit studio"
           />
           <div className="kz-hero-story-overlay" />
-          <div className="pv-glass pv-story-card">
-            <h2>Every action is recorded</h2>
-            <p>
-              Sign-ins, decisions and configuration changes are written to an append-only audit log. Your role is read
-              from the signed session on every request.
-            </p>
-          </div>
         </div>
       </div>
     </div>

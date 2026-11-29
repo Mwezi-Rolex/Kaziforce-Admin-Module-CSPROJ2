@@ -529,3 +529,9 @@ Not started (only if the user asks).
 **Done:** rebuilt the queue from a table into case cards per the owner's reference screenshots: case codes (PV-XXXX) hide the UUIDs, severity chips, explained target content (server now returns the owner), split Approve dropdown with Reject/Escalate + explanations, Details expansion with the report, model-suggestion and decision blocks, "Checking model…" loading state for suggestions. Verified live (Moderator session) and server 133/133, frontend 16/16, build clean. Logged as D-132.
 **Next:** redeploy when the owner wants the live site refreshed; recapture the queue figure in the documentation (it shows the old table).
 **Blockers:** none.
+
+---
+## Sign-in page cleaned (2026-11-29)
+**Done:** removed the "Demo operators are seeded by the server…" statement and the "Every action is recorded" glass card from the sign-in page at the owner's request; the photo panel stays. Verified live (both strings absent) and frontend typecheck + 16/16 tests + build pass.
+**Next:** none.
+**Blockers:** none.
