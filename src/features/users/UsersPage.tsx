@@ -26,6 +26,31 @@ const STATUS_TONE: Record<AccountStatus, 'active' | 'suspended' | 'neutral'> = {
   Terminated: 'suspended',
 }
 
+// Profile picture with an initials fallback for accounts without one. The image
+// is decorative (the e-mail beside it carries the identity), so alt is empty.
+function Avatar({ account, size }: { account: Account; size: 'sm' | 'lg' }) {
+  const dims = size === 'lg' ? 'h-16 w-16 text-lg' : 'h-8 w-8 text-[10px]'
+  const initials = account.email.slice(0, 2).toUpperCase()
+  if (!account.avatarUrl) {
+    return (
+      <span aria-hidden="true" className={`inline-flex shrink-0 items-center justify-center rounded-full bg-[#dfe7d6] font-medium text-[#173e32] ${dims}`}>
+        {initials}
+      </span>
+    )
+  }
+  return (
+    <img
+      src={account.avatarUrl}
+      alt=""
+      width={size === 'lg' ? 64 : 32}
+      height={size === 'lg' ? 64 : 32}
+      loading="lazy"
+      decoding="async"
+      className={`inline-block shrink-0 rounded-full object-cover ${dims}`}
+    />
+  )
+}
+
 // User Control Centre (CON-USR-001…006). No create/delete controls (CON-USR-002).
 export function UsersPage() {
   const { user } = useSession()
@@ -248,7 +273,12 @@ export function UsersPage() {
                           View
                         </Button>
                       </td>
-                      <td className="font-medium">{u.email}</td>
+                      <td>
+                        <span className="flex items-center gap-2">
+                          <Avatar account={u} size="sm" />
+                          <span className="font-medium">{u.email}</span>
+                        </span>
+                      </td>
                       <td className="mono">{u.id.slice(0, 8)}…</td>
                       <td>{ROLE_LABEL[u.role]}</td>
                       <td>
@@ -298,7 +328,10 @@ export function UsersPage() {
                   Close
                 </button>
               </div>
-              <h2 className="mt-4 break-all font-serif text-2xl leading-tight">{selected.email}</h2>
+              <div className="mt-4 flex items-center gap-3">
+                <Avatar account={selected} size="lg" />
+                <h2 className="break-all font-serif text-2xl leading-tight">{selected.email}</h2>
+              </div>
               <div className="record-band">
               <div className="record-band-col">
               <p className="kz-band-label"><span /> Account details</p>

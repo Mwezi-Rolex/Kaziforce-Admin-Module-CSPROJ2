@@ -493,3 +493,9 @@ Not started (only if the user asks).
 **Done:** built `ml/PamojaView_Model_Development.ipynb` (11 figures, one per development stage, parity-checked against `ml/reports/metrics.json` — all eight pairs match), wrote the eight equations in LaTeX (`docs/draft/ml-formulas.tex`, rendered to 300-dpi images) and inserted Equations 5.1–5.8 plus figure placeholders 5.11–5.17 and List of Figures entries into `PamojaView - Final Documentation v4.docx` (backup beside it). Logged as D-127.
 **Next:** the owner runs the notebook in Google Colab, captures the figures, pastes them over the placeholders, refreshes fields and visually checks the equation pages in Word.
 **Blockers:** LibreOffice is not available here, so no rendered-page check was performed; the Colab run and screenshot capture are owner actions.
+
+---
+## Gmail demo accounts, avatars, richer demo activity (2026-11-29)
+**Done:** five seeded operators on gmail.com (two new: Tunde, Aisha), all 14 platform accounts on gmail.com, profile pictures on every demo account (migration 010: avatar_url + is_demo_account; User Control Centre table and record panel show avatars with an initials fallback), flags 27 → 45, seeded audit rows 60 → 120 across the five operators, legacy demo rows cleaned by the new marker, docs and deploy scripts updated. Logged as D-128. Server 133/133, frontend 16/16, build clean, live API smoke passed.
+**Next:** redeploy when the owner wants the live site refreshed (production re-seed stays deferred with the password rotation per D-119); recapture screenshots that show the old accounts if desired.
+**Blockers:** none.

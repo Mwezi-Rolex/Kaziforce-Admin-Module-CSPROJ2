@@ -24,7 +24,7 @@ const d = hasDb ? describe : describe.skip
 let pool: Pool
 
 let app: Express
-const VIEWER = { email: 'viewer@kaziforce.local', password: 'ViewerDemo!2026' }
+const VIEWER = { email: 'viewer.pamoja@gmail.com', password: 'ViewerDemo!2026' }
 
 async function clearLock(email: string) {
   await pool.query(`UPDATE users SET locked_until = NULL, failed_login_attempts = 0 WHERE lower(email) = lower($1)`, [email])
@@ -184,14 +184,14 @@ d('rule 6 — a Super Admin can unlock; lower roles cannot', () => {
   }
 
   it('denies a Viewer with 403', async () => {
-    const cookie = await loginAs('viewer@kaziforce.local', 'ViewerDemo!2026')
+    const cookie = await loginAs('viewer.pamoja@gmail.com', 'ViewerDemo!2026')
     const { rows } = await pool.query(`SELECT id FROM users WHERE lower(email) = lower($1)`, [VIEWER.email])
     const res = await request(app).post(`/api/v1/users/${rows[0].id}/unlock`).set('Cookie', cookie).expect(403)
     expect(res.body.error.code).toBe('AUTHZ-001')
   })
 
   it('denies a Moderator with 403', async () => {
-    const cookie = await loginAs('moderator@kaziforce.local', 'ModeratorDemo!2026')
+    const cookie = await loginAs('moderator.pamoja@gmail.com', 'ModeratorDemo!2026')
     const { rows } = await pool.query(`SELECT id FROM users WHERE lower(email) = lower($1)`, [VIEWER.email])
     await request(app).post(`/api/v1/users/${rows[0].id}/unlock`).set('Cookie', cookie).expect(403)
   })
@@ -201,7 +201,7 @@ d('rule 6 — a Super Admin can unlock; lower roles cannot', () => {
     await failLogin(VIEWER.email, MAX_FAILED_ATTEMPTS)
     expect((await lockState(VIEWER.email)).lockedUntil).not.toBeNull()
 
-    const admin = await loginAs('superadmin@kaziforce.local', 'SuperDemo!2026')
+    const admin = await loginAs('superadmin.pamoja@gmail.com', 'SuperDemo!2026')
     const { rows } = await pool.query(`SELECT id FROM users WHERE lower(email) = lower($1)`, [VIEWER.email])
     const res = await request(app)
       .post(`/api/v1/users/${rows[0].id}/unlock`)
@@ -216,7 +216,7 @@ d('rule 6 — a Super Admin can unlock; lower roles cannot', () => {
   })
 
   it('returns 404 for an unknown account id', async () => {
-    const admin = await loginAs('superadmin@kaziforce.local', 'SuperDemo!2026')
+    const admin = await loginAs('superadmin.pamoja@gmail.com', 'SuperDemo!2026')
     await request(app)
       .post('/api/v1/users/00000000-0000-0000-0000-000000000000/unlock')
       .set('Cookie', admin)
@@ -258,7 +258,7 @@ d('rule 7 — only lock and unlock are audited, not each failed attempt', () => 
   it('writes an Account Unlocked event on unlock', async () => {
     const admin = await request(app)
       .post('/api/v1/auth/login')
-      .send({ email: 'superadmin@kaziforce.local', password: 'SuperDemo!2026' })
+      .send({ email: 'superadmin.pamoja@gmail.com', password: 'SuperDemo!2026' })
       .expect(200)
     const cookie = admin.headers['set-cookie'][0]
     const { rows } = await pool.query(`SELECT id FROM users WHERE lower(email) = lower($1)`, [VIEWER.email])

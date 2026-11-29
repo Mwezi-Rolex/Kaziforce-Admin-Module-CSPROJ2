@@ -148,7 +148,7 @@ unattended upgrades. Check `systemctl status kaziforce-backup.timer` and
 - Run everything: `API_PORT=3100 MODEL_PORT=8100 PORT=8543 API_ORIGIN=http://localhost:3100 npm run dev:all`
   (frontend 8543, API 3100, model 8100). Plain `npm run dev:all` uses 3000, 8443
   and 8000.
-- Demo sign-ins (local only): `viewer@`, `moderator@`, `superadmin@kaziforce.local`.
+- Demo sign-ins (local only): `viewer@`, `moderator@`, `superadmin.pamoja@gmail.com`.
   The passwords are printed by `npm run seed` and listed in `server/src/seed/seed.ts`.
   They are refused in production.
 - Python: `ml/.venv`, `requirements.txt` pinned. Models in `ml/models/` are

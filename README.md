@@ -183,9 +183,14 @@ Open `http://localhost:8443`. Sign in with a seeded operator (printed by
 
 | Role | Email | Password |
 |---|---|---|
-| Viewer | `viewer@kaziforce.local` | `ViewerDemo!2026` |
-| Moderator | `moderator@kaziforce.local` | `ModeratorDemo!2026` |
-| Super Admin | `superadmin@kaziforce.local` | `SuperDemo!2026` |
+| Viewer | `viewer.pamoja@gmail.com` | `ViewerDemo!2026` |
+| Moderator | `moderator.pamoja@gmail.com` | `ModeratorDemo!2026` |
+| Super Admin | `superadmin.pamoja@gmail.com` | `SuperDemo!2026` |
+| Moderator (2nd) | `moderator2.pamoja@gmail.com` | `ModeratorDemo!2026` |
+| Viewer (2nd) | `viewer2.pamoja@gmail.com` | `ViewerDemo!2026` |
+
+Every seeded account carries a profile picture (Pexels portraits, credited in
+`public/images/CREDITS.md`); accounts without a picture fall back to initials.
 
 **The model service is optional.** Stop it and the console keeps working; flag
 suggestions read "Suggestion unavailable". That fail-safe is intentional and

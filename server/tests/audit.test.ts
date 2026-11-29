@@ -56,7 +56,7 @@ d('GET /api/v1/audit (audit.view — all tiers)', () => {
   })
 
   it('lets a Viewer read the log', async () => {
-    const cookie = await loginAs('viewer@kaziforce.local', 'ViewerDemo!2026')
+    const cookie = await loginAs('viewer.pamoja@gmail.com', 'ViewerDemo!2026')
     const res = await request(app).get('/api/v1/audit').set('Cookie', cookie).expect(200)
     expect(res.body.success).toBe(true)
     expect(Array.isArray(res.body.data)).toBe(true)
@@ -65,7 +65,7 @@ d('GET /api/v1/audit (audit.view — all tiers)', () => {
   })
 
   it('filters by actor and action type', async () => {
-    const cookie = await loginAs('moderator@kaziforce.local', 'ModeratorDemo!2026')
+    const cookie = await loginAs('moderator.pamoja@gmail.com', 'ModeratorDemo!2026')
     const res = await request(app)
       .get('/api/v1/audit?actor=superadmin&action=Operator%20Login')
       .set('Cookie', cookie)
@@ -76,14 +76,14 @@ d('GET /api/v1/audit (audit.view — all tiers)', () => {
   })
 
   it('rejects a malformed date filter with 422', async () => {
-    const cookie = await loginAs('viewer@kaziforce.local', 'ViewerDemo!2026')
+    const cookie = await loginAs('viewer.pamoja@gmail.com', 'ViewerDemo!2026')
     await request(app).get('/api/v1/audit?from=17-09-2026').set('Cookie', cookie).expect(422)
   })
 })
 
 d('GET /api/v1/audit/export.csv (audit.export — Moderator+ only, CON-AUD-003)', () => {
   it('DENIES a Viewer with 403 (BRIEF override of Ch5 all-operator export)', async () => {
-    const cookie = await loginAs('viewer@kaziforce.local', 'ViewerDemo!2026')
+    const cookie = await loginAs('viewer.pamoja@gmail.com', 'ViewerDemo!2026')
     const res = await request(app).get('/api/v1/audit/export.csv').set('Cookie', cookie).expect(403)
     expect(res.body.error.code).toBe('AUTHZ-001')
     expect(res.body.error.message).toContain('audit.export')
@@ -94,7 +94,7 @@ d('GET /api/v1/audit/export.csv (audit.export — Moderator+ only, CON-AUD-003)'
   })
 
   it('ALLOWS a Moderator and returns a CSV attachment', async () => {
-    const cookie = await loginAs('moderator@kaziforce.local', 'ModeratorDemo!2026')
+    const cookie = await loginAs('moderator.pamoja@gmail.com', 'ModeratorDemo!2026')
     const res = await request(app).get('/api/v1/audit/export.csv').set('Cookie', cookie).expect(200)
     expect(res.headers['content-type']).toContain('text/csv')
     expect(res.headers['content-disposition']).toContain('attachment')
@@ -105,12 +105,12 @@ d('GET /api/v1/audit/export.csv (audit.export — Moderator+ only, CON-AUD-003)'
   })
 
   it('ALLOWS a Super Admin', async () => {
-    const cookie = await loginAs('superadmin@kaziforce.local', 'SuperDemo!2026')
+    const cookie = await loginAs('superadmin.pamoja@gmail.com', 'SuperDemo!2026')
     await request(app).get('/api/v1/audit/export.csv').set('Cookie', cookie).expect(200)
   })
 
   it('writes createdAt as a clean ISO cell with no quote marks (DISCREPANCIES row 18)', async () => {
-    const cookie = await loginAs('moderator@kaziforce.local', 'ModeratorDemo!2026')
+    const cookie = await loginAs('moderator.pamoja@gmail.com', 'ModeratorDemo!2026')
     const res = await request(app).get('/api/v1/audit/export.csv').set('Cookie', cookie).expect(200)
     // The old defect (JSON.stringify on a Date) wrapped every createdAt in
     // triple-quote sequences. An ISO timestamp carries no CSV-special
@@ -126,7 +126,7 @@ d('GET /api/v1/audit/export.csv (audit.export — Moderator+ only, CON-AUD-003)'
        VALUES (NULL, $1, 'audit_probe', NULL, 'Success', $2, '{}')`,
       [probe, '=-HYPERLINK("https://evil.example")'],
     )
-    const cookie = await loginAs('moderator@kaziforce.local', 'ModeratorDemo!2026')
+    const cookie = await loginAs('moderator.pamoja@gmail.com', 'ModeratorDemo!2026')
     const res = await request(app)
       .get(`/api/v1/audit/export.csv?action=${encodeURIComponent(probe)}`)
       .set('Cookie', cookie)
@@ -143,7 +143,7 @@ d('GET /api/v1/audit/export.csv (audit.export — Moderator+ only, CON-AUD-003)'
 
 d('authorization denials are audited (SEC-AUD-002)', () => {
   it('records an Authorization Denied event when a Viewer attempts the CSV export', async () => {
-    const cookie = await loginAs('viewer@kaziforce.local', 'ViewerDemo!2026')
+    const cookie = await loginAs('viewer.pamoja@gmail.com', 'ViewerDemo!2026')
     const before = await pool.query(
       `SELECT count(*)::int AS n FROM audit_log WHERE action_type = 'Authorization Denied'`,
     )
@@ -176,7 +176,7 @@ d('audit provenance: outcome, source address and correlation id', () => {
   it('records outcome Success, the source address and a correlation id on login', async () => {
     const res = await request(app)
       .post('/api/v1/auth/login')
-      .send({ email: 'viewer@kaziforce.local', password: 'ViewerDemo!2026' })
+      .send({ email: 'viewer.pamoja@gmail.com', password: 'ViewerDemo!2026' })
       .expect(200)
     const correlationId = res.headers['x-correlation-id']
     expect(typeof correlationId).toBe('string')
@@ -196,7 +196,7 @@ d('audit provenance: outcome, source address and correlation id', () => {
     const res = await request(app)
       .post('/api/v1/auth/login')
       .set('x-correlation-id', supplied)
-      .send({ email: 'viewer@kaziforce.local', password: 'ViewerDemo!2026' })
+      .send({ email: 'viewer.pamoja@gmail.com', password: 'ViewerDemo!2026' })
       .expect(200)
     expect(res.headers['x-correlation-id']).toBe(supplied)
     const { rows } = await pool.query(
@@ -207,7 +207,7 @@ d('audit provenance: outcome, source address and correlation id', () => {
   })
 
   it('records outcome Blocked on an authorization denial', async () => {
-    const cookie = await loginAs('viewer@kaziforce.local', 'ViewerDemo!2026')
+    const cookie = await loginAs('viewer.pamoja@gmail.com', 'ViewerDemo!2026')
     await request(app).get('/api/v1/audit/export.csv').set('Cookie', cookie).expect(403)
     const { rows } = await pool.query(
       `SELECT outcome FROM audit_log WHERE action_type = 'Authorization Denied' ORDER BY created_at DESC LIMIT 1`,
@@ -216,7 +216,7 @@ d('audit provenance: outcome, source address and correlation id', () => {
   })
 
   it('filters the log by outcome', async () => {
-    const cookie = await loginAs('moderator@kaziforce.local', 'ModeratorDemo!2026')
+    const cookie = await loginAs('moderator.pamoja@gmail.com', 'ModeratorDemo!2026')
     const res = await request(app)
       .get('/api/v1/audit?outcome=Blocked')
       .set('Cookie', cookie)
@@ -227,7 +227,7 @@ d('audit provenance: outcome, source address and correlation id', () => {
   })
 
   it('rejects an unknown outcome filter with 422', async () => {
-    const cookie = await loginAs('viewer@kaziforce.local', 'ViewerDemo!2026')
+    const cookie = await loginAs('viewer.pamoja@gmail.com', 'ViewerDemo!2026')
     await request(app).get('/api/v1/audit?outcome=Maybe').set('Cookie', cookie).expect(422)
   })
 })

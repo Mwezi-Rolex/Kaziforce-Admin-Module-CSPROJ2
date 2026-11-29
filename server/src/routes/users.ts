@@ -27,7 +27,7 @@ usersRouter.use(requireAuth)
 
 const accountSelect = `
   SELECT u.id, u.email, u.full_name AS "fullName", u.status, u.is_operator AS "isOperator",
-         u.created_at AS "createdAt", u.locked_until AS "lockedUntil",
+         u.created_at AS "createdAt", u.locked_until AS "lockedUntil", u.avatar_url AS "avatarUrl",
          u.failed_login_attempts AS "failedAttempts", COALESCE(r.name, 'viewer') AS role
   FROM users u
   LEFT JOIN user_roles ur ON ur.user_id = u.id

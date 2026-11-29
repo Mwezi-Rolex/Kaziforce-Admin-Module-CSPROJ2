@@ -35,7 +35,7 @@ afterAll(async () => {
 })
 
 async function loginSuperAdmin(): Promise<string> {
-  const res = await request(app).post('/api/v1/auth/login').send({ email: 'superadmin@kaziforce.local', password: 'SuperDemo!2026' }).expect(200)
+  const res = await request(app).post('/api/v1/auth/login').send({ email: 'superadmin.pamoja@gmail.com', password: 'SuperDemo!2026' }).expect(200)
   return res.headers['set-cookie'][0]
 }
 

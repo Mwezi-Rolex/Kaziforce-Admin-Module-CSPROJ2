@@ -43,7 +43,7 @@ d('GET /api/v1/analytics/dashboard', () => {
   })
 
   it('serves a complete, well-typed payload to a Viewer', async () => {
-    const cookie = await loginAs('viewer@kaziforce.local', 'ViewerDemo!2026')
+    const cookie = await loginAs('viewer.pamoja@gmail.com', 'ViewerDemo!2026')
     const res = await request(app).get('/api/v1/analytics/dashboard').set('Cookie', cookie).expect(200)
     expect(res.body.success).toBe(true)
     const data = res.body.data
@@ -69,7 +69,7 @@ d('GET /api/v1/analytics/dashboard', () => {
   })
 
   it('reports aggregates that match direct SQL counts over the same tables', async () => {
-    const cookie = await loginAs('moderator@kaziforce.local', 'ModeratorDemo!2026')
+    const cookie = await loginAs('moderator.pamoja@gmail.com', 'ModeratorDemo!2026')
     // Login itself appends an Operator Login row to the ledger, so the SQL
     // ground truth is measured after the login, immediately around the GET.
     const res = await request(app).get('/api/v1/analytics/dashboard').set('Cookie', cookie).expect(200)

@@ -14,7 +14,7 @@ import { createPool, hasDb as envHasDb } from './helpers/db'
 const hasDb = envHasDb
 const d = hasDb ? describe : describe.skip
 
-const EMAIL = 'viewer@kaziforce.local'
+const EMAIL = 'viewer.pamoja@gmail.com'
 
 let pool: Pool
 let app: Express

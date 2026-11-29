@@ -84,31 +84,39 @@ function resolveOperatorPasswords(isProduction: boolean): Record<string, string>
   return resolved
 }
 
+// Demo operators (D-128: gmail addresses at the owner's request; every account
+// carries a profile picture). The original three keep the same demo passwords,
+// which are a development convenience and are REFUSED in production: with
+// NODE_ENV=production the passwords must come from the environment and must not
+// be any of the demo values, and they are never printed.
 const OPERATORS = [
-  { email: 'viewer@kaziforce.local', name: 'Vera Operator (Demo)', role: ROLE_NAMES[0] },
-  { email: 'moderator@kaziforce.local', name: 'Marta Moderator (Demo)', role: ROLE_NAMES[1] },
-  { email: 'superadmin@kaziforce.local', name: 'Sasha Super Admin (Demo)', role: ROLE_NAMES[2] },
+  { email: 'viewer.pamoja@gmail.com', name: 'Vera Operator (Demo)', role: ROLE_NAMES[0], avatarUrl: '/images/operator-portrait-2.jpg' },
+  { email: 'moderator.pamoja@gmail.com', name: 'Marta Moderator (Demo)', role: ROLE_NAMES[1], avatarUrl: '/images/operator-portrait-1.jpg' },
+  { email: 'superadmin.pamoja@gmail.com', name: 'Sasha Super Admin (Demo)', role: ROLE_NAMES[2], avatarUrl: '/images/operator-portrait-3.jpg' },
+  { email: 'moderator2.pamoja@gmail.com', name: 'Tunde Adewale (Demo)', role: ROLE_NAMES[1], avatarUrl: '/images/avatars/pexels-1222271.jpg' },
+  { email: 'viewer2.pamoja@gmail.com', name: 'Aisha Bello (Demo)', role: ROLE_NAMES[0], avatarUrl: '/images/avatars/pexels-774095.jpg' },
 ]
 
-// Sample platform accounts (SAMPLE DATA). Invented names on example.com, fixed
-// order, no randomness: every run produces the same rows. Statuses cover the
-// account axis (active, suspended, terminated) so the record panel and the
-// status filter have something real to show.
+// Sample platform accounts (SAMPLE DATA). Invented names on gmail.com (D-128),
+// fixed order, no randomness: every run produces the same rows. Statuses cover
+// the account axis (active, suspended, terminated) so the record panel and the
+// status filter have something real to show, and each account has a profile
+// picture under public/images/avatars/ (credited in CREDITS.md).
 const SAMPLE_USERS = [
-  { email: 'adwoa.mensah@example.com', name: 'Adwoa Mensah', role: 'viewer', status: ACCOUNT_STATUS.Active },
-  { email: 'isaac.njeri@example.com', name: 'Isaac Njeri', role: 'moderator', status: ACCOUNT_STATUS.Suspended },
-  { email: 'zainab.okafor@example.com', name: 'Zainab Okafor', role: 'viewer', status: ACCOUNT_STATUS.Active },
-  { email: 'moses.kato@example.com', name: 'Moses Kato', role: 'viewer', status: ACCOUNT_STATUS.Active },
-  { email: 'lerato.dlamini@example.com', name: 'Lerato Dlamini', role: 'viewer', status: ACCOUNT_STATUS.Active },
-  { email: 'chinedu.eze@example.com', name: 'Chinedu Eze', role: 'viewer', status: ACCOUNT_STATUS.Active },
-  { email: 'fatoumata.diallo@example.com', name: 'Fatoumata Diallo', role: 'moderator', status: ACCOUNT_STATUS.Suspended },
-  { email: 'aleksandra.wisniewska-kowalczyk@example.com', name: 'Aleksandra Wiśniewska-Kowalczyk', role: 'viewer', status: ACCOUNT_STATUS.Active },
-  { email: 'nguyen.thi.minh.anh@example.com', name: 'Nguyễn Thị Minh Anh', role: 'viewer', status: ACCOUNT_STATUS.Active },
-  { email: 'kwame.boateng@example.com', name: 'Kwame Boateng', role: 'viewer', status: ACCOUNT_STATUS.Terminated },
-  { email: 'thandiwe.ncube@example.com', name: 'Thandiwe Ncube', role: 'viewer', status: ACCOUNT_STATUS.Active },
-  { email: 'yusuf.abdallah@example.com', name: 'Yusuf Abdallah', role: 'viewer', status: ACCOUNT_STATUS.Active },
-  { email: 'amara.nwosu@example.com', name: 'Amara Nwosu', role: 'viewer', status: ACCOUNT_STATUS.Active },
-  { email: 'sipho.mokoena@example.com', name: 'Sipho Mokoena', role: 'viewer', status: ACCOUNT_STATUS.Active },
+  { email: 'adwoa.mensah@gmail.com', name: 'Adwoa Mensah', role: 'viewer', status: ACCOUNT_STATUS.Active, avatarUrl: '/images/avatars/pexels-415829.jpg' },
+  { email: 'isaac.njeri@gmail.com', name: 'Isaac Njeri', role: 'moderator', status: ACCOUNT_STATUS.Suspended, avatarUrl: '/images/avatars/pexels-1043471.jpg' },
+  { email: 'zainab.okafor@gmail.com', name: 'Zainab Okafor', role: 'viewer', status: ACCOUNT_STATUS.Active, avatarUrl: '/images/avatars/pexels-1130626.jpg' },
+  { email: 'moses.kato@gmail.com', name: 'Moses Kato', role: 'viewer', status: ACCOUNT_STATUS.Active, avatarUrl: '/images/avatars/pexels-614810.jpg' },
+  { email: 'lerato.dlamini@gmail.com', name: 'Lerato Dlamini', role: 'viewer', status: ACCOUNT_STATUS.Active, avatarUrl: '/images/avatars/pexels-733872.jpg' },
+  { email: 'chinedu.eze@gmail.com', name: 'Chinedu Eze', role: 'viewer', status: ACCOUNT_STATUS.Active, avatarUrl: '/images/avatars/pexels-1681010.jpg' },
+  { email: 'fatoumata.diallo@gmail.com', name: 'Fatoumata Diallo', role: 'moderator', status: ACCOUNT_STATUS.Suspended, avatarUrl: '/images/avatars/pexels-712513.jpg' },
+  { email: 'aleksandra.wisniewska-kowalczyk@gmail.com', name: 'Aleksandra Wiśniewska-Kowalczyk', role: 'viewer', status: ACCOUNT_STATUS.Active, avatarUrl: '/images/avatars/pexels-762020.jpg' },
+  { email: 'nguyen.thi.minh.anh@gmail.com', name: 'Nguyễn Thị Minh Anh', role: 'viewer', status: ACCOUNT_STATUS.Active, avatarUrl: '/images/avatars/pexels-1239291.jpg' },
+  { email: 'kwame.boateng@gmail.com', name: 'Kwame Boateng', role: 'viewer', status: ACCOUNT_STATUS.Terminated, avatarUrl: '/images/avatars/pexels-874158.jpg' },
+  { email: 'thandiwe.ncube@gmail.com', name: 'Thandiwe Ncube', role: 'viewer', status: ACCOUNT_STATUS.Active, avatarUrl: '/images/avatars/pexels-1587009.jpg' },
+  { email: 'yusuf.abdallah@gmail.com', name: 'Yusuf Abdallah', role: 'viewer', status: ACCOUNT_STATUS.Active, avatarUrl: '/images/avatars/pexels-91227.jpg' },
+  { email: 'amara.nwosu@gmail.com', name: 'Amara Nwosu', role: 'viewer', status: ACCOUNT_STATUS.Active, avatarUrl: '/images/avatars/pexels-1181686.jpg' },
+  { email: 'sipho.mokoena@gmail.com', name: 'Sipho Mokoena', role: 'viewer', status: ACCOUNT_STATUS.Active, avatarUrl: '/images/avatars/pexels-220453.jpg' },
 ]
 
 // Worst-case profile (SEED_PROFILE=worst): values from the break-ui catalogue —
@@ -123,14 +131,15 @@ const WORST_USERS = [
 
 const CONTENT_TYPES = ['Gig listing', 'Review', 'Portfolio submission'] as const
 
-// 27 flags: 14 Pending, 6 Approved, 4 Rejected, 3 Escalated. The queue lane holds
-// 24 of them, more than the 20-row page, so the pager and bulk bar are reachable;
-// the three escalated rows make Overrule / Uphold-and-ban visible.
+// 45 flags: 24 Pending, 10 Approved, 7 Rejected, 4 Escalated (D-128 — a richer
+// demo than the original 27). The queue lane holds 24 of them, more than the
+// 20-row page, so the pager and bulk bar are reachable; the four escalated rows
+// make Overrule / Uphold-and-ban visible.
 const FLAG_PLAN = [
-  ...Array.from({ length: 14 }, (_, i) => ({ status: 'Pending', i })),
-  ...Array.from({ length: 6 }, (_, i) => ({ status: 'Approved', i: i + 14 })),
-  ...Array.from({ length: 4 }, (_, i) => ({ status: 'Rejected', i: i + 20 })),
-  ...Array.from({ length: 3 }, (_, i) => ({ status: 'Escalated', i: i + 24 })),
+  ...Array.from({ length: 24 }, (_, i) => ({ status: 'Pending', i })),
+  ...Array.from({ length: 10 }, (_, i) => ({ status: 'Approved', i: i + 24 })),
+  ...Array.from({ length: 7 }, (_, i) => ({ status: 'Rejected', i: i + 34 })),
+  ...Array.from({ length: 4 }, (_, i) => ({ status: 'Escalated', i: i + 41 })),
 ]
 
 const SEVERITIES = ['High', 'Medium', 'Low'] as const
@@ -196,18 +205,28 @@ async function main() {
       }
     }
 
-    const upsertUser = async (email: string, name: string, role: string, status: string, passwordHash: string | null, isOperator: boolean) => {
+    const upsertUser = async (
+      email: string,
+      name: string,
+      role: string,
+      status: string,
+      passwordHash: string | null,
+      isOperator: boolean,
+      avatarUrl: string | null = null,
+    ) => {
       const { rows } = await conn.query(
-        `INSERT INTO users (email, password_hash, full_name, status, is_operator)
-         VALUES (lower($1), $2, $3, $4, $5)
+        `INSERT INTO users (email, password_hash, full_name, status, is_operator, avatar_url, is_demo_account)
+         VALUES (lower($1), $2, $3, $4, $5, $6, true)
          ON CONFLICT (lower(email)) DO UPDATE
            SET password_hash = EXCLUDED.password_hash,
                full_name = EXCLUDED.full_name,
                status = EXCLUDED.status,
                is_operator = EXCLUDED.is_operator,
+               avatar_url = EXCLUDED.avatar_url,
+               is_demo_account = true,
                is_deleted = false
          RETURNING id`,
-        [email, passwordHash, name, status, isOperator],
+        [email, passwordHash, name, status, isOperator, avatarUrl],
       )
       await conn.query(
         `INSERT INTO user_roles (user_id, role_id) VALUES ($1, $2)
@@ -225,13 +244,35 @@ async function main() {
 
     const isProduction = process.env.NODE_ENV === 'production'
     const passwords = resolveOperatorPasswords(isProduction)
+
+    // Legacy demo data (pre-010 seeds used kaziforce.local and example.com
+    // addresses) is removed first, so a re-seed converges on the gmail accounts
+    // instead of keeping two sets (D-128). Order matters: seeded audit rows go
+    // first because they reference the old actor; then the content those users
+    // owned; then the rows. The old operator accounts are SOFT-deleted, not
+    // hard-deleted: real audit rows may still reference them and the ledger is
+    // append-only, while example.com is a reserved documentation domain that no
+    // real user can ever own, so those rows are safe to hard-delete.
+    await conn.query(`DELETE FROM audit_log WHERE metadata->>'seed' = 'true'`)
+    await conn.query(
+      `DELETE FROM flags WHERE content_item_id IN (
+         SELECT id FROM content_items WHERE owner_id IN (
+           SELECT id FROM users WHERE lower(email) LIKE '%@example.com' OR lower(email) LIKE '%@kaziforce.local'))`,
+    )
+    await conn.query(
+      `DELETE FROM content_items WHERE owner_id IN (
+         SELECT id FROM users WHERE lower(email) LIKE '%@example.com' OR lower(email) LIKE '%@kaziforce.local')`,
+    )
+    await conn.query(`DELETE FROM users WHERE lower(email) LIKE '%@example.com'`)
+    await conn.query(`UPDATE users SET is_deleted = true WHERE lower(email) LIKE '%@kaziforce.local' AND is_deleted = false`)
+
     const operatorIds: Record<string, string> = {}
     for (const op of OPERATORS) {
       const hash = await bcrypt.hash(passwords[op.role], 12)
-      operatorIds[op.role] = await upsertUser(op.email, op.name, op.role, ACCOUNT_STATUS.Active, hash, true)
+      operatorIds[op.email] = await upsertUser(op.email, op.name, op.role, ACCOUNT_STATUS.Active, hash, true, op.avatarUrl)
     }
     for (const u of SAMPLE_USERS) {
-      await upsertUser(u.email, u.name, u.role, u.status, null, false) // platform accounts never sign in here
+      await upsertUser(u.email, u.name, u.role, u.status, null, false, u.avatarUrl) // platform accounts never sign in here
     }
 
     // SEED_PROFILE=worst adds the break-ui worst-case rows on top of the demo
@@ -247,32 +288,26 @@ async function main() {
     }
 
     // Sample content + flags (SAMPLE DATA) — replace prior sample rows so the
-    // seed is idempotent. Seeded audit rows are deleted first (the ledger is
-    // INSERT-only for the app role, but the seed runs as the table owner).
+    // seed is idempotent. Demo content is recognised by the is_demo_account
+    // marker on the owning user (D-128), not by an email-domain pattern, so a
+    // re-seed can never sweep up a real account.
     await conn.query(
       `DELETE FROM flags WHERE content_item_id IN (
-         SELECT id FROM content_items WHERE owner_id IN (SELECT id FROM users WHERE email LIKE '%@example.com'))`,
+         SELECT id FROM content_items WHERE owner_id IN (SELECT id FROM users WHERE is_demo_account))`,
     )
-    await conn.query(`DELETE FROM content_items WHERE owner_id IN (SELECT id FROM users WHERE email LIKE '%@example.com')`)
-    await conn.query(`DELETE FROM audit_log WHERE metadata->>'seed' = 'true'`)
-
-    // Returning to the demo profile drops the worst-case population too, so the
-    // two profiles are exclusive rather than additive across runs.
-    if (profile === 'demo') {
-      await conn.query(`DELETE FROM users WHERE lower(email) LIKE 'person.%@example.com' OR lower(email) = ANY($1)`, [
-        WORST_USERS.map((u) => u.email.toLowerCase()),
-      ])
-    }
+    await conn.query(`DELETE FROM content_items WHERE owner_id IN (SELECT id FROM users WHERE is_demo_account)`)
 
     const userIds = await conn.query<{ id: string; email: string }>(
-      `SELECT id, email FROM users WHERE lower(email) LIKE '%@example.com' AND lower(email) <> $1`,
+      `SELECT id, email FROM users WHERE is_demo_account AND lower(email) <> $1`,
       [SEED_ACTOR.email],
     )
     const byEmail = new Map(userIds.rows.map((r) => [r.email.toLowerCase(), r.id]))
     const ownerIds = SAMPLE_USERS.map((u) => byEmail.get(u.email.toLowerCase())!)
-    // Reporters rotate across five accounts so record-panel counts differ.
-    const reporterFor = (i: number) => ownerIds[2 + (i % 5)]
-    const moderatorId = operatorIds.moderator
+    // Reporters rotate across eight accounts so record-panel counts differ.
+    const reporterFor = (i: number) => ownerIds[2 + (i % 8)]
+    // Decisions rotate across both Moderators so the audit trail shows two
+    // operators acting (D-128).
+    const moderatorIds = OPERATORS.filter((o) => o.role === ROLE_NAMES[1]).map((o) => operatorIds[o.email])
     const now = Date.now()
     const flagIds: string[] = []
 
@@ -308,7 +343,7 @@ async function main() {
           reason,
           category,
           createdAt,
-          decided ? moderatorId : null,
+          decided ? moderatorIds[i % moderatorIds.length] : null,
           decided ? new Date(createdAt.getTime() + 3_600_000) : null,
         ],
       )
@@ -352,34 +387,43 @@ async function main() {
       )
     }
 
-    // Seeded audit history (SAMPLE DATA). The actor is a dedicated user
-    // (seed@example.com) and every row also carries metadata.seed = true, so no
-    // seeded event can be mistaken for a real operator action (D-107).
-    const seedActorId = await upsertUser(SEED_ACTOR.email, SEED_ACTOR.name, 'viewer', ACCOUNT_STATUS.Active, null, true)
-    const actions = [
-      'Operator Login',
-      'Content Approved',
-      'Content Rejected',
-      'Content Escalated',
-      'User Suspended',
-      'Role Assigned',
-      'Configuration Updated',
-      'Flag Overruled',
-      'Escalation Upheld',
-      'Authorization Denied',
-    ]
-    const targetUsers = ownerIds
-    for (let i = 0; i < 60; i += 1) {
+    // Seeded audit history (SAMPLE DATA, D-128 — 120 rows across all five
+    // operators so the audit explorer shows a realistic, varied trail). Every
+    // row carries metadata.seed = true, so no seeded event can be mistaken for
+    // a real operator action (D-107), and the action types are restricted to
+    // what each role can actually do: a Viewer never appears changing settings.
+    // The synthetic audit actor is a real user row so the ledger's FK holds;
+    // no events are attributed to it any more (operator actors above).
+    await upsertUser(SEED_ACTOR.email, SEED_ACTOR.name, 'viewer', ACCOUNT_STATUS.Active, null, true)
+    const ACTIONS_BY_ROLE: Record<string, string[]> = {
+      [ROLE_NAMES[0]]: ['Operator Login', 'Authorization Denied'],
+      [ROLE_NAMES[1]]: ['Operator Login', 'Content Approved', 'Content Rejected', 'Content Escalated', 'User Suspended'],
+      [ROLE_NAMES[2]]: [
+        'Operator Login',
+        'Content Approved',
+        'Content Escalated',
+        'Role Assigned',
+        'Configuration Updated',
+        'Flag Overruled',
+        'Escalation Upheld',
+        'Account Terminated',
+      ],
+    }
+    const USER_TARGET_ACTIONS = new Set(['User Suspended', 'Account Terminated', 'Role Assigned'])
+    for (let i = 0; i < 120; i += 1) {
+      const op = OPERATORS[i % OPERATORS.length]
+      const pool = ACTIONS_BY_ROLE[op.role]
+      const action = pool[(i * 3) % pool.length]
+      const isUserTarget = USER_TARGET_ACTIONS.has(action)
       const outcome = i % 13 === 0 ? 'Failure' : i % 9 === 0 ? 'Blocked' : 'Success'
-      const isUserTarget = i % 4 === 0
       await conn.query(
         `INSERT INTO audit_log (operator_id, action_type, target_entity_type, target_entity_id, metadata, created_at, actor_ip, outcome, correlation_id)
          VALUES ($1, $2, $3, $4, $5::jsonb, $6, '127.0.0.1', $7, $8)`,
         [
-          seedActorId,
-          actions[i % actions.length],
+          operatorIds[op.email],
+          action,
           isUserTarget ? 'platform_user' : 'flag',
-          isUserTarget ? targetUsers[i % targetUsers.length] : flagIds[i % flagIds.length],
+          isUserTarget ? ownerIds[(i * 5) % ownerIds.length] : flagIds[i % flagIds.length],
           JSON.stringify({ seed: true, note: `Seeded history row ${i + 1}` }),
           new Date(now - ((i * 5) % 336) * 3_600_000),
           outcome,

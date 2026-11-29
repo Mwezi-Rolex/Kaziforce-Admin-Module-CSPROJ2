@@ -121,11 +121,11 @@ EOF
   umask 077
   cat > "$PASSF" <<EOF
 # Kaziforce operator sign-in for https://${DOMAIN}  (root-only file; do not paste anywhere)
-VIEWER_EMAIL=viewer@kaziforce.local
+VIEWER_EMAIL=viewer.pamoja@gmail.com
 VIEWER_PASSWORD=${SEED_V}
-MODERATOR_EMAIL=moderator@kaziforce.local
+MODERATOR_EMAIL=moderator.pamoja@gmail.com
 MODERATOR_PASSWORD=${SEED_M}
-SUPERADMIN_EMAIL=superadmin@kaziforce.local
+SUPERADMIN_EMAIL=superadmin.pamoja@gmail.com
 SUPERADMIN_PASSWORD=${SEED_S}
 EOF
   chmod 0600 "$PASSF"

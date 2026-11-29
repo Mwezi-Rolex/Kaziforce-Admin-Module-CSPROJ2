@@ -30,7 +30,7 @@ beforeAll(async () => {
   // sample platform accounts, so restore them to Active for a clean re-run.
   await pool.query(
     `UPDATE users SET status = 'Active'
-     WHERE email IN ('adwoa.mensah@example.com', 'zainab.okafor@example.com', 'moses.kato@example.com')`,
+     WHERE email IN ('adwoa.mensah@gmail.com', 'zainab.okafor@gmail.com', 'moses.kato@gmail.com')`,
   )
 })
 
@@ -40,7 +40,7 @@ afterAll(async () => {
   await pool.query(`DELETE FROM flags WHERE reason LIKE 'race probe%'`)
   await pool.query(
     `DELETE FROM content_items WHERE id NOT IN (SELECT content_item_id FROM flags)
-       AND owner_id IN (SELECT id FROM users WHERE email LIKE '%@example.com')
+       AND owner_id IN (SELECT id FROM users WHERE is_demo_account)
        AND created_at > now() - interval '1 hour'`,
   )
   await pool.end()
@@ -54,7 +54,7 @@ async function loginAs(email: string, password: string): Promise<string> {
 /** Insert a fresh Pending flag owned by a sample platform account. */
 async function insertProbeFlag(reason: string, ownerEmail: string): Promise<{ flagId: string; ownerId: string }> {
   const owner = await pool.query<{ id: string }>(`SELECT id FROM users WHERE email = $1`, [ownerEmail])
-  const reporter = await pool.query<{ id: string }>(`SELECT id FROM users WHERE email = 'zainab.okafor@example.com'`)
+  const reporter = await pool.query<{ id: string }>(`SELECT id FROM users WHERE email = 'zainab.okafor@gmail.com'`)
   const content = await pool.query<{ id: string }>(
     `INSERT INTO content_items (content_type, owner_id) VALUES ('Gig listing', $1) RETURNING id`,
     [owner.rows[0].id],
@@ -77,8 +77,8 @@ async function auditCount(actionType: string, flagId: string): Promise<number> {
 
 d('BUG-2: concurrent decisions on one Pending flag', () => {
   it('applies exactly one decision and writes exactly one audit event', async () => {
-    const cookie = await loginAs('moderator@kaziforce.local', 'ModeratorDemo!2026')
-    const { flagId } = await insertProbeFlag('race probe concurrent-decision', 'adwoa.mensah@example.com')
+    const cookie = await loginAs('moderator.pamoja@gmail.com', 'ModeratorDemo!2026')
+    const { flagId } = await insertProbeFlag('race probe concurrent-decision', 'adwoa.mensah@gmail.com')
 
     // Deterministic interleaving: hold a row lock on the flag so every
     // concurrent decision's read of Pending completes before ANY of them can
@@ -118,9 +118,9 @@ d('BUG-2: concurrent decisions on one Pending flag', () => {
 
 d('BUG-7: uphold resolves the flag and closes the lane item', () => {
   it('uphold sets the flag to Rejected, stamps the decider, and clears it from the escalation lane', async () => {
-    const moderator = await loginAs('moderator@kaziforce.local', 'ModeratorDemo!2026')
-    const admin = await loginAs('superadmin@kaziforce.local', 'SuperDemo!2026')
-    const { flagId, ownerId } = await insertProbeFlag('race probe uphold-resolves', 'moses.kato@example.com')
+    const moderator = await loginAs('moderator.pamoja@gmail.com', 'ModeratorDemo!2026')
+    const admin = await loginAs('superadmin.pamoja@gmail.com', 'SuperDemo!2026')
+    const { flagId, ownerId } = await insertProbeFlag('race probe uphold-resolves', 'moses.kato@gmail.com')
     await request(app).post(`/api/v1/moderation/flags/${flagId}/decision`).set('Cookie', moderator).send({ decision: 'escalate' }).expect(200)
 
     const bansBefore = await auditCount('Account Terminated', ownerId)
@@ -144,9 +144,9 @@ d('BUG-7: uphold resolves the flag and closes the lane item', () => {
   })
 
   it('refuses an overrule after uphold with 409 (the owner stays banned, the flag stays resolved)', async () => {
-    const moderator = await loginAs('moderator@kaziforce.local', 'ModeratorDemo!2026')
-    const admin = await loginAs('superadmin@kaziforce.local', 'SuperDemo!2026')
-    const { flagId, ownerId } = await insertProbeFlag('race probe overrule-after-uphold', 'moses.kato@example.com')
+    const moderator = await loginAs('moderator.pamoja@gmail.com', 'ModeratorDemo!2026')
+    const admin = await loginAs('superadmin.pamoja@gmail.com', 'SuperDemo!2026')
+    const { flagId, ownerId } = await insertProbeFlag('race probe overrule-after-uphold', 'moses.kato@gmail.com')
     await request(app).post(`/api/v1/moderation/flags/${flagId}/decision`).set('Cookie', moderator).send({ decision: 'escalate' }).expect(200)
     await request(app).post(`/api/v1/moderation/flags/${flagId}/escalation`).set('Cookie', admin).send({ resolution: 'uphold' }).expect(200)
 
@@ -161,12 +161,12 @@ d('BUG-7: uphold resolves the flag and closes the lane item', () => {
   })
 
   it('reports the ban honestly when a second uphold targets an already-terminated owner', async () => {
-    const moderator = await loginAs('moderator@kaziforce.local', 'ModeratorDemo!2026')
-    const admin = await loginAs('superadmin@kaziforce.local', 'SuperDemo!2026')
+    const moderator = await loginAs('moderator.pamoja@gmail.com', 'ModeratorDemo!2026')
+    const admin = await loginAs('superadmin.pamoja@gmail.com', 'SuperDemo!2026')
     // Two escalated flags over content owned by the SAME account (adwoa, so the
     // assertion is independent of moses's state in the other tests).
-    const a = await insertProbeFlag('race probe uphold-shared-owner-a', 'adwoa.mensah@example.com')
-    const b = await insertProbeFlag('race probe uphold-shared-owner-b', 'adwoa.mensah@example.com')
+    const a = await insertProbeFlag('race probe uphold-shared-owner-a', 'adwoa.mensah@gmail.com')
+    const b = await insertProbeFlag('race probe uphold-shared-owner-b', 'adwoa.mensah@gmail.com')
     for (const { flagId } of [a, b]) {
       await request(app).post(`/api/v1/moderation/flags/${flagId}/decision`).set('Cookie', moderator).send({ decision: 'escalate' }).expect(200)
     }
@@ -184,9 +184,9 @@ d('BUG-7: uphold resolves the flag and closes the lane item', () => {
 
 d('BUG-2 (escalation form): concurrent escalation resolutions', () => {
   it('concurrent overrules apply exactly one resolution and write exactly one audit event', async () => {
-    const moderator = await loginAs('moderator@kaziforce.local', 'ModeratorDemo!2026')
-    const admin = await loginAs('superadmin@kaziforce.local', 'SuperDemo!2026')
-    const { flagId } = await insertProbeFlag('race probe concurrent-overrule', 'adwoa.mensah@example.com')
+    const moderator = await loginAs('moderator.pamoja@gmail.com', 'ModeratorDemo!2026')
+    const admin = await loginAs('superadmin.pamoja@gmail.com', 'SuperDemo!2026')
+    const { flagId } = await insertProbeFlag('race probe concurrent-overrule', 'adwoa.mensah@gmail.com')
     await request(app).post(`/api/v1/moderation/flags/${flagId}/decision`).set('Cookie', moderator).send({ decision: 'escalate' }).expect(200)
 
     const [r1, r2] = await Promise.all([
@@ -201,11 +201,11 @@ d('BUG-2 (escalation form): concurrent escalation resolutions', () => {
   })
 
   it('concurrent upholds ban the shared owner exactly once', async () => {
-    const moderator = await loginAs('moderator@kaziforce.local', 'ModeratorDemo!2026')
-    const admin = await loginAs('superadmin@kaziforce.local', 'SuperDemo!2026')
+    const moderator = await loginAs('moderator.pamoja@gmail.com', 'ModeratorDemo!2026')
+    const admin = await loginAs('superadmin.pamoja@gmail.com', 'SuperDemo!2026')
     // zainab: a distinct owner so the delta is not polluted by the other tests.
-    const a = await insertProbeFlag('race probe concurrent-uphold-a', 'zainab.okafor@example.com')
-    const b = await insertProbeFlag('race probe concurrent-uphold-b', 'zainab.okafor@example.com')
+    const a = await insertProbeFlag('race probe concurrent-uphold-a', 'zainab.okafor@gmail.com')
+    const b = await insertProbeFlag('race probe concurrent-uphold-b', 'zainab.okafor@gmail.com')
     for (const { flagId } of [a, b]) {
       await request(app).post(`/api/v1/moderation/flags/${flagId}/decision`).set('Cookie', moderator).send({ decision: 'escalate' }).expect(200)
     }

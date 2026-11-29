@@ -41,7 +41,7 @@ d('GET /api/v1/settings', () => {
   })
 
   it('lets a Viewer read active configuration (FR-ADM-031)', async () => {
-    const cookie = await loginAs('viewer@kaziforce.local', 'ViewerDemo!2026')
+    const cookie = await loginAs('viewer.pamoja@gmail.com', 'ViewerDemo!2026')
     const res = await request(app).get('/api/v1/settings').set('Cookie', cookie).expect(200)
     expect(res.body.success).toBe(true)
     expect(res.body.data.length).toBeGreaterThan(0)
@@ -52,7 +52,7 @@ d('GET /api/v1/settings', () => {
 
 d('PUT /api/v1/settings/:key (settings.manage — Super Admin only)', () => {
   it('DENIES a Viewer with 403', async () => {
-    const cookie = await loginAs('viewer@kaziforce.local', 'ViewerDemo!2026')
+    const cookie = await loginAs('viewer.pamoja@gmail.com', 'ViewerDemo!2026')
     const res = await request(app)
       .put('/api/v1/settings/moderation.queue_threshold')
       .set('Cookie', cookie)
@@ -62,7 +62,7 @@ d('PUT /api/v1/settings/:key (settings.manage — Super Admin only)', () => {
   })
 
   it('DENIES a Moderator with 403', async () => {
-    const cookie = await loginAs('moderator@kaziforce.local', 'ModeratorDemo!2026')
+    const cookie = await loginAs('moderator.pamoja@gmail.com', 'ModeratorDemo!2026')
     const res = await request(app)
       .put('/api/v1/settings/moderation.queue_threshold')
       .set('Cookie', cookie)
@@ -72,7 +72,7 @@ d('PUT /api/v1/settings/:key (settings.manage — Super Admin only)', () => {
   })
 
   it('ALLOWS a Super Admin and writes an audit event (FR-ADM-034, SEC-AUD-005)', async () => {
-    const cookie = await loginAs('superadmin@kaziforce.local', 'SuperDemo!2026')
+    const cookie = await loginAs('superadmin.pamoja@gmail.com', 'SuperDemo!2026')
     const res = await request(app)
       .put('/api/v1/settings/moderation.queue_threshold')
       .set('Cookie', cookie)
@@ -87,12 +87,12 @@ d('PUT /api/v1/settings/:key (settings.manage — Super Admin only)', () => {
   })
 
   it('rejects a malformed key with 422', async () => {
-    const cookie = await loginAs('superadmin@kaziforce.local', 'SuperDemo!2026')
+    const cookie = await loginAs('superadmin.pamoja@gmail.com', 'SuperDemo!2026')
     await request(app).put('/api/v1/settings/BAD%20KEY!').set('Cookie', cookie).send({ value: 'x' }).expect(422)
   })
 
   it('returns 404 for an unknown key', async () => {
-    const cookie = await loginAs('superadmin@kaziforce.local', 'SuperDemo!2026')
+    const cookie = await loginAs('superadmin.pamoja@gmail.com', 'SuperDemo!2026')
     const res = await request(app)
       .put('/api/v1/settings/moderation.does.not.exist')
       .set('Cookie', cookie)
@@ -104,7 +104,7 @@ d('PUT /api/v1/settings/:key (settings.manage — Super Admin only)', () => {
 
 d('POST /api/v1/settings/:key/toggle (feature flags, FR-ADM-026/029)', () => {
   it('DENIES a Moderator with 403', async () => {
-    const cookie = await loginAs('moderator@kaziforce.local', 'ModeratorDemo!2026')
+    const cookie = await loginAs('moderator.pamoja@gmail.com', 'ModeratorDemo!2026')
     await request(app)
       .post('/api/v1/settings/moderation.suggestions_enabled/toggle')
       .set('Cookie', cookie)
@@ -113,7 +113,7 @@ d('POST /api/v1/settings/:key/toggle (feature flags, FR-ADM-026/029)', () => {
   })
 
   it('ALLOWS a Super Admin to enable, audited, and to roll back without redeploy (FR-ADM-029)', async () => {
-    const cookie = await loginAs('superadmin@kaziforce.local', 'SuperDemo!2026')
+    const cookie = await loginAs('superadmin.pamoja@gmail.com', 'SuperDemo!2026')
     const on = await request(app)
       .post('/api/v1/settings/moderation.suggestions_enabled/toggle')
       .set('Cookie', cookie)
@@ -136,7 +136,7 @@ d('POST /api/v1/settings/:key/toggle (feature flags, FR-ADM-026/029)', () => {
   })
 
   it('refuses toggling a non-toggle key (409)', async () => {
-    const cookie = await loginAs('superadmin@kaziforce.local', 'SuperDemo!2026')
+    const cookie = await loginAs('superadmin.pamoja@gmail.com', 'SuperDemo!2026')
     const res = await request(app)
       .post('/api/v1/settings/auth.session_timeout_minutes/toggle')
       .set('Cookie', cookie)
@@ -146,7 +146,7 @@ d('POST /api/v1/settings/:key/toggle (feature flags, FR-ADM-026/029)', () => {
   })
 
   it('rejects a non-boolean body with 422', async () => {
-    const cookie = await loginAs('superadmin@kaziforce.local', 'SuperDemo!2026')
+    const cookie = await loginAs('superadmin.pamoja@gmail.com', 'SuperDemo!2026')
     await request(app)
       .post('/api/v1/settings/moderation.suggestions_enabled/toggle')
       .set('Cookie', cookie)

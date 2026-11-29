@@ -27,16 +27,16 @@ beforeAll(async () => {
   // of the expected 200 (observed once on test/behaviour).
   await pool.query(
     `UPDATE users SET status = 'Active'
-     WHERE email IN ('adwoa.mensah@example.com', 'zainab.okafor@example.com', 'moses.kato@example.com')`,
+     WHERE email IN ('adwoa.mensah@gmail.com', 'zainab.okafor@gmail.com', 'moses.kato@gmail.com')`,
   )
   await pool.query(
     `DELETE FROM user_roles
-     WHERE user_id IN (SELECT id FROM users WHERE email IN ('adwoa.mensah@example.com', 'moses.kato@example.com', 'zainab.okafor@example.com'))`,
+     WHERE user_id IN (SELECT id FROM users WHERE email IN ('adwoa.mensah@gmail.com', 'moses.kato@gmail.com', 'zainab.okafor@gmail.com'))`,
   )
   await pool.query(
     `INSERT INTO user_roles (user_id, role_id)
      SELECT u.id, r.id FROM users u, roles r
-     WHERE u.email IN ('adwoa.mensah@example.com', 'moses.kato@example.com', 'zainab.okafor@example.com') AND r.name = 'viewer'`,
+     WHERE u.email IN ('adwoa.mensah@gmail.com', 'moses.kato@gmail.com', 'zainab.okafor@gmail.com') AND r.name = 'viewer'`,
   )
 })
 afterAll(async () => {
@@ -55,7 +55,7 @@ d('GET /api/v1/users', () => {
   })
 
   it('lists accounts for a Viewer (users.view) with envelope + meta', async () => {
-    const cookie = await loginAs('viewer@kaziforce.local', 'ViewerDemo!2026')
+    const cookie = await loginAs('viewer.pamoja@gmail.com', 'ViewerDemo!2026')
     const res = await request(app).get('/api/v1/users').set('Cookie', cookie).expect(200)
     expect(res.body.success).toBe(true)
     expect(Array.isArray(res.body.data)).toBe(true)
@@ -63,22 +63,22 @@ d('GET /api/v1/users', () => {
   })
 
   it('supports search and status filters', async () => {
-    const cookie = await loginAs('viewer@kaziforce.local', 'ViewerDemo!2026')
+    const cookie = await loginAs('viewer.pamoja@gmail.com', 'ViewerDemo!2026')
     const res = await request(app)
       .get('/api/v1/users?query=adwoa&status=Active')
       .set('Cookie', cookie)
       .expect(200)
     expect(res.body.data).toHaveLength(1)
-    expect(res.body.data[0].email).toBe('adwoa.mensah@example.com')
+    expect(res.body.data[0].email).toBe('adwoa.mensah@gmail.com')
   })
 
   it('rejects an invalid status filter with 422', async () => {
-    const cookie = await loginAs('viewer@kaziforce.local', 'ViewerDemo!2026')
+    const cookie = await loginAs('viewer.pamoja@gmail.com', 'ViewerDemo!2026')
     await request(app).get('/api/v1/users?status=Bogus').set('Cookie', cookie).expect(422)
   })
 
   it('returns the account record with flags and content (users.view)', async () => {
-    const cookie = await loginAs('viewer@kaziforce.local', 'ViewerDemo!2026')
+    const cookie = await loginAs('viewer.pamoja@gmail.com', 'ViewerDemo!2026')
     const list = await request(app).get('/api/v1/users?query=zainab').set('Cookie', cookie).expect(200)
     const id = list.body.data[0].id
     const detail = await request(app).get(`/api/v1/users/${id}`).set('Cookie', cookie).expect(200)
@@ -89,7 +89,7 @@ d('GET /api/v1/users', () => {
 
 d('suspend (users.suspend)', () => {
   it('denies a Viewer with 403', async () => {
-    const cookie = await loginAs('viewer@kaziforce.local', 'ViewerDemo!2026')
+    const cookie = await loginAs('viewer.pamoja@gmail.com', 'ViewerDemo!2026')
     const list = await request(app).get('/api/v1/users?query=adwoa').set('Cookie', cookie).expect(200)
     const res = await request(app)
       .post(`/api/v1/users/${list.body.data[0].id}/suspend`)
@@ -99,7 +99,7 @@ d('suspend (users.suspend)', () => {
   })
 
   it('lets a Moderator suspend a platform account and writes an audit event', async () => {
-    const cookie = await loginAs('moderator@kaziforce.local', 'ModeratorDemo!2026')
+    const cookie = await loginAs('moderator.pamoja@gmail.com', 'ModeratorDemo!2026')
     const list = await request(app).get('/api/v1/users?query=zainab').set('Cookie', cookie).expect(200)
     const id = list.body.data[0].id
     const res = await request(app).post(`/api/v1/users/${id}/suspend`).set('Cookie', cookie).expect(200)
@@ -112,7 +112,7 @@ d('suspend (users.suspend)', () => {
   })
 
   it('returns 409 when the account is already suspended', async () => {
-    const cookie = await loginAs('moderator@kaziforce.local', 'ModeratorDemo!2026')
+    const cookie = await loginAs('moderator.pamoja@gmail.com', 'ModeratorDemo!2026')
     const list = await request(app).get('/api/v1/users?query=zainab').set('Cookie', cookie).expect(200)
     const res = await request(app)
       .post(`/api/v1/users/${list.body.data[0].id}/suspend`)
@@ -122,8 +122,8 @@ d('suspend (users.suspend)', () => {
   })
 
   it('denies a Moderator suspending an operator account (403, Ch5 "non-admin users")', async () => {
-    const cookie = await loginAs('moderator@kaziforce.local', 'ModeratorDemo!2026')
-    const list = await request(app).get('/api/v1/users?query=viewer@kaziforce.local').set('Cookie', cookie).expect(200)
+    const cookie = await loginAs('moderator.pamoja@gmail.com', 'ModeratorDemo!2026')
+    const list = await request(app).get('/api/v1/users?query=viewer.pamoja@gmail.com').set('Cookie', cookie).expect(200)
     const res = await request(app)
       .post(`/api/v1/users/${list.body.data[0].id}/suspend`)
       .set('Cookie', cookie)
@@ -134,7 +134,7 @@ d('suspend (users.suspend)', () => {
 
 d('permanent ban (users.ban)', () => {
   it('denies a Moderator with 403', async () => {
-    const cookie = await loginAs('moderator@kaziforce.local', 'ModeratorDemo!2026')
+    const cookie = await loginAs('moderator.pamoja@gmail.com', 'ModeratorDemo!2026')
     const list = await request(app).get('/api/v1/users?query=moses').set('Cookie', cookie).expect(200)
     const res = await request(app)
       .post(`/api/v1/users/${list.body.data[0].id}/ban`)
@@ -144,7 +144,7 @@ d('permanent ban (users.ban)', () => {
   })
 
   it('lets a Super Admin ban a platform account (status Terminated) and writes an audit event', async () => {
-    const cookie = await loginAs('superadmin@kaziforce.local', 'SuperDemo!2026')
+    const cookie = await loginAs('superadmin.pamoja@gmail.com', 'SuperDemo!2026')
     const list = await request(app).get('/api/v1/users?query=moses').set('Cookie', cookie).expect(200)
     const id = list.body.data[0].id
     const res = await request(app).post(`/api/v1/users/${id}/ban`).set('Cookie', cookie).expect(200)
@@ -159,13 +159,13 @@ d('permanent ban (users.ban)', () => {
 
 d('suspended operator lifecycle (CON-AUTH-003, BR-USR-005)', () => {
   it('blocks sign-in once the operator is suspended, and restores on reactivation', async () => {
-    const admin = await loginAs('superadmin@kaziforce.local', 'SuperDemo!2026')
-    const list = await request(app).get('/api/v1/users?query=viewer@kaziforce.local').set('Cookie', admin).expect(200)
+    const admin = await loginAs('superadmin.pamoja@gmail.com', 'SuperDemo!2026')
+    const list = await request(app).get('/api/v1/users?query=viewer.pamoja@gmail.com').set('Cookie', admin).expect(200)
     const id = list.body.data[0].id
     await request(app).post(`/api/v1/users/${id}/suspend`).set('Cookie', admin).expect(200)
     const denied = await request(app)
       .post('/api/v1/auth/login')
-      .send({ email: 'viewer@kaziforce.local', password: 'ViewerDemo!2026' })
+      .send({ email: 'viewer.pamoja@gmail.com', password: 'ViewerDemo!2026' })
       .expect(403)
     expect(denied.body.error.code).toBe('AUTH-003')
     // BUG-11 fix: assigning the role the account already holds is the refused
@@ -177,14 +177,14 @@ d('suspended operator lifecycle (CON-AUTH-003, BR-USR-005)', () => {
     await pool.query(`UPDATE users SET status = 'Active' WHERE id = $1`, [id])
     await request(app)
       .post('/api/v1/auth/login')
-      .send({ email: 'viewer@kaziforce.local', password: 'ViewerDemo!2026' })
+      .send({ email: 'viewer.pamoja@gmail.com', password: 'ViewerDemo!2026' })
       .expect(200)
   })
 })
 
 d('role assignment (users.assign_role)', () => {
   it('denies a Moderator with 403', async () => {
-    const cookie = await loginAs('moderator@kaziforce.local', 'ModeratorDemo!2026')
+    const cookie = await loginAs('moderator.pamoja@gmail.com', 'ModeratorDemo!2026')
     const list = await request(app).get('/api/v1/users?query=adwoa').set('Cookie', cookie).expect(200)
     await request(app)
       .post(`/api/v1/users/${list.body.data[0].id}/role`)
@@ -194,7 +194,7 @@ d('role assignment (users.assign_role)', () => {
   })
 
   it('lets a Super Admin assign a role and writes an audit event', async () => {
-    const cookie = await loginAs('superadmin@kaziforce.local', 'SuperDemo!2026')
+    const cookie = await loginAs('superadmin.pamoja@gmail.com', 'SuperDemo!2026')
     const list = await request(app).get('/api/v1/users?query=adwoa').set('Cookie', cookie).expect(200)
     const id = list.body.data[0].id
     const res = await request(app)
@@ -211,7 +211,7 @@ d('role assignment (users.assign_role)', () => {
   })
 
   it('rejects an unknown role with 422', async () => {
-    const cookie = await loginAs('superadmin@kaziforce.local', 'SuperDemo!2026')
+    const cookie = await loginAs('superadmin.pamoja@gmail.com', 'SuperDemo!2026')
     const list = await request(app).get('/api/v1/users?query=adwoa').set('Cookie', cookie).expect(200)
     await request(app)
       .post(`/api/v1/users/${list.body.data[0].id}/role`)
@@ -221,7 +221,7 @@ d('role assignment (users.assign_role)', () => {
   })
 
   it('refuses a Super Admin changing their own role (lockout guard, 422)', async () => {
-    const cookie = await loginAs('superadmin@kaziforce.local', 'SuperDemo!2026')
+    const cookie = await loginAs('superadmin.pamoja@gmail.com', 'SuperDemo!2026')
     const me = await request(app).get('/api/v1/auth/me').set('Cookie', cookie).expect(200)
     await request(app)
       .post(`/api/v1/users/${me.body.data.id}/role`)

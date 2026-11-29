@@ -27,7 +27,7 @@ beforeAll(async () => {
   app = mod.createApp()
   await pool.query(
     `UPDATE users SET status = 'Active'
-     WHERE email IN ('adwoa.mensah@example.com', 'zainab.okafor@example.com', 'moses.kato@example.com')`,
+     WHERE email IN ('adwoa.mensah@gmail.com', 'zainab.okafor@gmail.com', 'moses.kato@gmail.com')`,
   )
 })
 
@@ -35,7 +35,7 @@ afterAll(async () => {
   if (!hasDb) return
   await pool.query(
     `UPDATE users SET status = 'Active'
-     WHERE email IN ('adwoa.mensah@example.com', 'zainab.okafor@example.com', 'moses.kato@example.com')`,
+     WHERE email IN ('adwoa.mensah@gmail.com', 'zainab.okafor@gmail.com', 'moses.kato@gmail.com')`,
   )
   await pool.end()
 })
@@ -73,9 +73,9 @@ async function auditCount(actionType: string, userId: string): Promise<number> {
 
 d('BUG-3: the suspend/ban transition machine', () => {
   it('refuses to suspend a Terminated account (a Moderator cannot reverse a ban)', async () => {
-    const admin = await loginAs('superadmin@kaziforce.local', 'SuperDemo!2026')
-    const moderator = await loginAs('moderator@kaziforce.local', 'ModeratorDemo!2026')
-    const id = await userIdByEmail('moses.kato@example.com')
+    const admin = await loginAs('superadmin.pamoja@gmail.com', 'SuperDemo!2026')
+    const moderator = await loginAs('moderator.pamoja@gmail.com', 'ModeratorDemo!2026')
+    const id = await userIdByEmail('moses.kato@gmail.com')
     await request(app).post(`/api/v1/users/${id}/ban`).set('Cookie', admin).expect(200)
 
     const bansBefore = await auditCount('User Suspended', id)
@@ -87,9 +87,9 @@ d('BUG-3: the suspend/ban transition machine', () => {
   })
 
   it('bans an account from Suspended (legal transition)', async () => {
-    const admin = await loginAs('superadmin@kaziforce.local', 'SuperDemo!2026')
-    const moderator = await loginAs('moderator@kaziforce.local', 'ModeratorDemo!2026')
-    const id = await userIdByEmail('zainab.okafor@example.com')
+    const admin = await loginAs('superadmin.pamoja@gmail.com', 'SuperDemo!2026')
+    const moderator = await loginAs('moderator.pamoja@gmail.com', 'ModeratorDemo!2026')
+    const id = await userIdByEmail('zainab.okafor@gmail.com')
     await request(app).post(`/api/v1/users/${id}/suspend`).set('Cookie', moderator).expect(200)
     const res = await request(app).post(`/api/v1/users/${id}/ban`).set('Cookie', admin).expect(200)
     expect(res.body.data.status).toBe('Terminated')
@@ -97,8 +97,8 @@ d('BUG-3: the suspend/ban transition machine', () => {
   })
 
   it('refuses to ban a Terminated account again with a clear 409', async () => {
-    const admin = await loginAs('superadmin@kaziforce.local', 'SuperDemo!2026')
-    const id = await userIdByEmail('zainab.okafor@example.com') // Terminated by the previous test
+    const admin = await loginAs('superadmin.pamoja@gmail.com', 'SuperDemo!2026')
+    const id = await userIdByEmail('zainab.okafor@gmail.com') // Terminated by the previous test
     const res = await request(app).post(`/api/v1/users/${id}/ban`).set('Cookie', admin)
     expect(res.status).toBe(409)
     expect(res.body.error.code).toBe('USER-003')
@@ -106,8 +106,8 @@ d('BUG-3: the suspend/ban transition machine', () => {
   })
 
   it('applies concurrent suspends exactly once (one 200, one 409, one audit event)', async () => {
-    const moderator = await loginAs('moderator@kaziforce.local', 'ModeratorDemo!2026')
-    const id = await userIdByEmail('adwoa.mensah@example.com')
+    const moderator = await loginAs('moderator.pamoja@gmail.com', 'ModeratorDemo!2026')
+    const id = await userIdByEmail('adwoa.mensah@gmail.com')
     const suspendsBefore = await auditCount('User Suspended', id)
 
     // Deterministic interleaving: hold the account row's lock so both requests

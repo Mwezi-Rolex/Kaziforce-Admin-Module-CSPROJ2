@@ -33,20 +33,20 @@ afterAll(async () => {
 
 d('BUG-12: the session token carries no role or permission claims', () => {
   it('signs only sub and email into the JWT', async () => {
-    const res = await request(app).post('/api/v1/auth/login').send({ email: 'moderator@kaziforce.local', password: 'ModeratorDemo!2026' }).expect(200)
+    const res = await request(app).post('/api/v1/auth/login').send({ email: 'moderator.pamoja@gmail.com', password: 'ModeratorDemo!2026' }).expect(200)
     const cookieHeader = res.headers['set-cookie'][0]
     const token = /kz_session=([^;]+)/.exec(cookieHeader)?.[1]
     expect(token).toBeDefined()
 
     const payload = JSON.parse(Buffer.from(token!.split('.')[1], 'base64url').toString('utf8'))
     expect(payload.sub).toBe(res.body.data.id)
-    expect(payload.email).toBe('moderator@kaziforce.local')
+    expect(payload.email).toBe('moderator.pamoja@gmail.com')
     expect(payload).not.toHaveProperty('role')
     expect(payload).not.toHaveProperty('permissions')
   })
 
   it('still authenticates every request from the fresh DB read (session works)', async () => {
-    const res = await request(app).post('/api/v1/auth/login').send({ email: 'moderator@kaziforce.local', password: 'ModeratorDemo!2026' }).expect(200)
+    const res = await request(app).post('/api/v1/auth/login').send({ email: 'moderator.pamoja@gmail.com', password: 'ModeratorDemo!2026' }).expect(200)
     const cookie = res.headers['set-cookie'][0].split(';')[0]
     const me = await request(app).get('/api/v1/auth/me').set('Cookie', cookie).expect(200)
     expect(me.body.data.role).toBe('moderator')

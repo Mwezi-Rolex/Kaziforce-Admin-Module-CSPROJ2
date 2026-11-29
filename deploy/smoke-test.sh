@@ -23,9 +23,9 @@
 set -uo pipefail
 
 BASE_URL="${BASE_URL:-http://127.0.0.1}"
-VIEWER_EMAIL="${VIEWER_EMAIL:-viewer@kaziforce.local}"
+VIEWER_EMAIL="${VIEWER_EMAIL:-viewer.pamoja@gmail.com}"
 VIEWER_PASSWORD="${VIEWER_PASSWORD:-ViewerDemo!2026}"
-MODERATOR_EMAIL="${MODERATOR_EMAIL:-moderator@kaziforce.local}"
+MODERATOR_EMAIL="${MODERATOR_EMAIL:-moderator.pamoja@gmail.com}"
 MODERATOR_PASSWORD="${MODERATOR_PASSWORD:-ModeratorDemo!2026}"
 
 PASS=0

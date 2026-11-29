@@ -68,7 +68,7 @@ async function ensureEscalatedFlag(): Promise<{ id: string; ownerId: string }> {
 
 d('GET /api/v1/moderation/queue', () => {
   it('is readable by every operator role, rule-ordered by severity', async () => {
-    const cookie = await loginAs('viewer@kaziforce.local', 'ViewerDemo!2026')
+    const cookie = await loginAs('viewer.pamoja@gmail.com', 'ViewerDemo!2026')
     const res = await request(app).get('/api/v1/moderation/queue').set('Cookie', cookie).expect(200)
     expect(res.body.success).toBe(true)
     expect(res.body.data.length).toBeGreaterThan(0)
@@ -76,7 +76,7 @@ d('GET /api/v1/moderation/queue', () => {
   })
 
   it('filters by severity and status', async () => {
-    const cookie = await loginAs('moderator@kaziforce.local', 'ModeratorDemo!2026')
+    const cookie = await loginAs('moderator.pamoja@gmail.com', 'ModeratorDemo!2026')
     const res = await request(app)
       .get('/api/v1/moderation/queue?severity=High&status=Escalated')
       .set('Cookie', cookie)
@@ -92,7 +92,7 @@ d('GET /api/v1/moderation/queue', () => {
 
 d('single decision (moderation.decide)', () => {
   it('denies a Viewer with 403', async () => {
-    const cookie = await loginAs('viewer@kaziforce.local', 'ViewerDemo!2026')
+    const cookie = await loginAs('viewer.pamoja@gmail.com', 'ViewerDemo!2026')
     const queue = await request(app).get('/api/v1/moderation/queue').set('Cookie', cookie).expect(200)
     const pending = queue.body.data.find((f: { flagStatus: string }) => f.flagStatus === 'Pending')
     const res = await request(app)
@@ -104,7 +104,7 @@ d('single decision (moderation.decide)', () => {
   })
 
   it('lets a Moderator approve a Pending flag and writes an audit event', async () => {
-    const cookie = await loginAs('moderator@kaziforce.local', 'ModeratorDemo!2026')
+    const cookie = await loginAs('moderator.pamoja@gmail.com', 'ModeratorDemo!2026')
     const queue = await request(app)
       .get('/api/v1/moderation/queue?status=Pending&severity=High')
       .set('Cookie', cookie)
@@ -123,7 +123,7 @@ d('single decision (moderation.decide)', () => {
   })
 
   it('returns 409 when the flag was already decided', async () => {
-    const cookie = await loginAs('moderator@kaziforce.local', 'ModeratorDemo!2026')
+    const cookie = await loginAs('moderator.pamoja@gmail.com', 'ModeratorDemo!2026')
     const queue = await request(app)
       .get('/api/v1/moderation/queue?status=Pending&severity=High')
       .set('Cookie', cookie)
@@ -148,7 +148,7 @@ d('single decision (moderation.decide)', () => {
     // Rule-2 guarantee: the model only suggests and fails safe. Nothing
     // listens on the model port in the test run, so this exercises the real
     // unreachable-service path through the HTTP handler.
-    const cookie = await loginAs('moderator@kaziforce.local', 'ModeratorDemo!2026')
+    const cookie = await loginAs('moderator.pamoja@gmail.com', 'ModeratorDemo!2026')
     const flag = await ensurePendingFlag('Low')
     const res = await request(app)
       .get(`/api/v1/moderation/flags/${flag.id}/suggestion`)
@@ -163,7 +163,7 @@ d('single decision (moderation.decide)', () => {
   })
 
   it('records the model suggestion (version + followed flag) in the audit payload (CON-ML-A-001)', async () => {
-    const cookie = await loginAs('moderator@kaziforce.local', 'ModeratorDemo!2026')
+    const cookie = await loginAs('moderator.pamoja@gmail.com', 'ModeratorDemo!2026')
     const flag = await ensurePendingFlag('Medium')
     await request(app)
       .post(`/api/v1/moderation/flags/${flag.id}/decision`)
@@ -190,7 +190,7 @@ d('single decision (moderation.decide)', () => {
   })
 
   it('rejects an unknown decision with 422', async () => {
-    const cookie = await loginAs('moderator@kaziforce.local', 'ModeratorDemo!2026')
+    const cookie = await loginAs('moderator.pamoja@gmail.com', 'ModeratorDemo!2026')
     const queue = await request(app).get('/api/v1/moderation/queue?status=Pending').set('Cookie', cookie).expect(200)
     await request(app)
       .post(`/api/v1/moderation/flags/${queue.body.data[0].id}/decision`)
@@ -202,7 +202,7 @@ d('single decision (moderation.decide)', () => {
 
 d('bulk decisions (moderation.decide)', () => {
   it('applies one decision to many flags, reporting per-flag failures', async () => {
-    const cookie = await loginAs('moderator@kaziforce.local', 'ModeratorDemo!2026')
+    const cookie = await loginAs('moderator.pamoja@gmail.com', 'ModeratorDemo!2026')
     // Ensure a Pending flag exists (earlier tests consume the seeded ones).
     const pending = await ensurePendingFlag('Medium')
     const res = await request(app)
@@ -220,14 +220,14 @@ d('bulk decisions (moderation.decide)', () => {
   })
 
   it('rejects an oversized or empty batch with 422', async () => {
-    const cookie = await loginAs('moderator@kaziforce.local', 'ModeratorDemo!2026')
+    const cookie = await loginAs('moderator.pamoja@gmail.com', 'ModeratorDemo!2026')
     await request(app).post('/api/v1/moderation/bulk').set('Cookie', cookie).send({ flagIds: [], decision: 'approve' }).expect(422)
   })
 })
 
 d('escalation lane (moderation.escalation, Super Admin only)', () => {
   it('denies a Moderator with 403', async () => {
-    const cookie = await loginAs('moderator@kaziforce.local', 'ModeratorDemo!2026')
+    const cookie = await loginAs('moderator.pamoja@gmail.com', 'ModeratorDemo!2026')
     const flag = await ensureEscalatedFlag()
     const res = await request(app)
       .post(`/api/v1/moderation/flags/${flag.id}/escalation`)
@@ -238,7 +238,7 @@ d('escalation lane (moderation.escalation, Super Admin only)', () => {
   })
 
   it('lets a Super Admin overrule an escalated flag (flag becomes Approved)', async () => {
-    const cookie = await loginAs('superadmin@kaziforce.local', 'SuperDemo!2026')
+    const cookie = await loginAs('superadmin.pamoja@gmail.com', 'SuperDemo!2026')
     const flag = await ensureEscalatedFlag()
     const res = await request(app)
       .post(`/api/v1/moderation/flags/${flag.id}/escalation`)
@@ -253,7 +253,7 @@ d('escalation lane (moderation.escalation, Super Admin only)', () => {
   })
 
   it('lets a Super Admin uphold with ban (content owner becomes Terminated, audited)', async () => {
-    const moderator = await loginAs('moderator@kaziforce.local', 'ModeratorDemo!2026')
+    const moderator = await loginAs('moderator.pamoja@gmail.com', 'ModeratorDemo!2026')
     // Ensure a Pending flag exists to escalate, then escalate it.
     const pending = await ensurePendingFlag('Low')
     await request(app)
@@ -263,7 +263,7 @@ d('escalation lane (moderation.escalation, Super Admin only)', () => {
       .expect(200)
     const flag = { id: pending.id, ownerId: pending.ownerId }
 
-    const admin = await loginAs('superadmin@kaziforce.local', 'SuperDemo!2026')
+    const admin = await loginAs('superadmin.pamoja@gmail.com', 'SuperDemo!2026')
     const res = await request(app)
       .post(`/api/v1/moderation/flags/${flag.id}/escalation`)
       .set('Cookie', admin)
@@ -279,7 +279,7 @@ d('escalation lane (moderation.escalation, Super Admin only)', () => {
   })
 
   it('refuses escalation resolution on a non-escalated flag (409)', async () => {
-    const admin = await loginAs('superadmin@kaziforce.local', 'SuperDemo!2026')
+    const admin = await loginAs('superadmin.pamoja@gmail.com', 'SuperDemo!2026')
     const queue = await request(app).get('/api/v1/moderation/queue?status=Pending').set('Cookie', admin).expect(200)
     if (!queue.body.data.length) return
     const res = await request(app)

@@ -26,9 +26,14 @@ Seeded demo accounts (printed by `npm run seed`):
 
 | Role | Email | Password |
 |---|---|---|
-| Viewer | `viewer@kaziforce.local` | `ViewerDemo!2026` |
-| Moderator | `moderator@kaziforce.local` | `ModeratorDemo!2026` |
-| Super Admin | `superadmin@kaziforce.local` | `SuperDemo!2026` |
+| Viewer | `viewer.pamoja@gmail.com` | `ViewerDemo!2026` |
+| Moderator | `moderator.pamoja@gmail.com` | `ModeratorDemo!2026` |
+| Super Admin | `superadmin.pamoja@gmail.com` | `SuperDemo!2026` |
+| Moderator (2nd) | `moderator2.pamoja@gmail.com` | `ModeratorDemo!2026` |
+| Viewer (2nd) | `viewer2.pamoja@gmail.com` | `ViewerDemo!2026` |
+
+Every seeded account carries a profile picture (Pexels portraits, credited in
+`public/images/CREDITS.md`); accounts without a picture fall back to initials.
 
 Clear cookies before each browser pass (**F12 → Application → Cookies → delete
 `kz_session`**), otherwise a previous session carries over.
@@ -42,8 +47,8 @@ Clear cookies before each browser pass (**F12 → Application → Cookies → de
 | 1.1 | Landing renders | Open `http://localhost:8443/` | Kaziforce header, hero, three feature blocks, "Operator sign in" button. No console errors in F12. | |
 | 1.2 | No legacy branding | Search the page for "Tendaji" (Ctrl+F) | **No match.** Brand is "Kaziforce". | |
 | 1.3 | Login validates | Submit the empty form | Two inline messages (email + password). No request sent (Network tab). | |
-| 1.4 | Bad credentials | `viewer@kaziforce.local` / `wrong` | Red error panel: "Invalid credentials". Page does not navigate. | |
-| 1.5 | Viewer login | `viewer@kaziforce.local` / `ViewerDemo!2026` | Lands on `/console/dashboard`. Header shows role pill "Viewer". | |
+| 1.4 | Bad credentials | `viewer.pamoja@gmail.com` / `wrong` | Red error panel: "Invalid credentials". Page does not navigate. | |
+| 1.5 | Viewer login | `viewer.pamoja@gmail.com` / `ViewerDemo!2026` | Lands on `/console/dashboard`. Header shows role pill "Viewer". | |
 | 1.6 | No role switcher | Inspect the sidebar | **There is no role dropdown anywhere.** Only "Sign out". | |
 | 1.7 | Role-driven nav | Look at the sidebar | No "System Settings" entry (Viewer lacks it). | |
 | 1.8 | Viewer read-only — users | User Control Centre → select an account | "Suspend account" is absent; text says the role can view records only. No "Assign role" or ban control. | |
@@ -73,7 +78,7 @@ Clear cookies before each browser pass (**F12 → Application → Cookies → de
 | 1.32 | Responsive — desktop | **1440×900** | Full layout; content capped at 1440px and centred. | |
 | 1.33 | Responsive — narrow | **375×812** (optional, beyond stated scope) | Usable if imperfect; record honestly. | |
 | 1.34 | No console errors | F12 → Console, walk all six screens | No red errors (a favicon or font warning is acceptable). | |
-| 1.35 | **Lockout: lock an account** | Sign out, then submit a wrong password for `viewer@kaziforce.local` **5 times** | All five attempts look identical ("Invalid credentials"). No hint that a lock exists. | |
+| 1.35 | **Lockout: lock an account** | Sign out, then submit a wrong password for `viewer.pamoja@gmail.com` **5 times** | All five attempts look identical ("Invalid credentials"). No hint that a lock exists. | |
 | 1.36 | **Lockout: locked out** | Now try the **correct** password for the Viewer | Still refused with the same generic error. This is intended (no account-state disclosure). | |
 | 1.37 | **Lockout: visible to Super Admin** | Sign in as Super Admin → User Control Centre | The Viewer row shows an extra "Locked" pill, and an "Unlock" button appears in its row. | |
 | 1.38 | **Lockout: unlock works** | Click "Unlock" (or open the record and use "Clear login lockout") | Success notice; the "Locked" pill disappears; the Viewer can sign in again. | |

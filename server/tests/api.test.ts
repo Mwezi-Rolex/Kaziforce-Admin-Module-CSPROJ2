@@ -53,7 +53,7 @@ d('auth', () => {
   it('logs the demo super admin in, issues the session cookie, and exposes /me', async () => {
     const login = await request(app)
       .post('/api/v1/auth/login')
-      .send({ email: 'superadmin@kaziforce.local', password: 'SuperDemo!2026' })
+      .send({ email: 'superadmin.pamoja@gmail.com', password: 'SuperDemo!2026' })
       .expect(200)
     expect(login.body.data.role).toBe('super_admin')
     expect(login.body.data.permissions).toContain('settings.manage')
@@ -62,7 +62,7 @@ d('auth', () => {
     expect(setCookie[0]).toMatch(/HttpOnly/i)
 
     const me = await request(app).get('/api/v1/auth/me').set('Cookie', setCookie).expect(200)
-    expect(me.body.data.email).toBe('superadmin@kaziforce.local')
+    expect(me.body.data.email).toBe('superadmin.pamoja@gmail.com')
   })
 
   it('denies /me without a session (401)', async () => {
@@ -76,10 +76,10 @@ d('auth', () => {
     // refused exactly like an invalid one — expiry is not just cosmetic.
     const jwt = require2('jsonwebtoken')
     const operator = await pool.query<{ id: string }>(
-      `SELECT id FROM users WHERE email = 'moderator@kaziforce.local'`,
+      `SELECT id FROM users WHERE email = 'moderator.pamoja@gmail.com'`,
     )
     const expired = jwt.sign(
-      { sub: operator.rows[0].id, email: 'moderator@kaziforce.local' },
+      { sub: operator.rows[0].id, email: 'moderator.pamoja@gmail.com' },
       process.env.JWT_SECRET,
       { expiresIn: '-1s', issuer: 'kaziforce-auth', audience: 'kaziforce-api' },
     )
@@ -93,7 +93,7 @@ d('auth', () => {
   it('logout clears the session cookie and writes the Operator Logout audit row', async () => {
     const login = await request(app)
       .post('/api/v1/auth/login')
-      .send({ email: 'moderator@kaziforce.local', password: 'ModeratorDemo!2026' })
+      .send({ email: 'moderator.pamoja@gmail.com', password: 'ModeratorDemo!2026' })
       .expect(200)
     const cookie = login.headers['set-cookie'][0]
     const res = await request(app).post('/api/v1/auth/logout').set('Cookie', cookie).expect(200)

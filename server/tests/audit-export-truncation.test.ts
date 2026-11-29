@@ -55,7 +55,7 @@ async function loginAs(email: string, password: string): Promise<string> {
 
 d('BUG-8: a truncated export says so', () => {
   it('caps the CSV at the configured rows and appends an explicit marker', async () => {
-    const cookie = await loginAs('moderator@kaziforce.local', 'ModeratorDemo!2026')
+    const cookie = await loginAs('moderator.pamoja@gmail.com', 'ModeratorDemo!2026')
     const res = await request(app)
       .get(`/api/v1/audit/export.csv?action=${encodeURIComponent(PROBE)}`)
       .set('Cookie', cookie)

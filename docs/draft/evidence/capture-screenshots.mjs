@@ -25,9 +25,9 @@ const CHROME = process.env.CHROME_PATH || 'C:\\Program Files\\Google\\Chrome\\Ap
 // written to disk. Production passwords live in the VM's root-only file.
 const env = process.env
 const ACCOUNTS = {
-  viewer: [env.CAPTURE_VIEWER_EMAIL || 'viewer@kaziforce.local', env.CAPTURE_VIEWER_PASSWORD || 'ViewerDemo!2026'],
-  moderator: [env.CAPTURE_MODERATOR_EMAIL || 'moderator@kaziforce.local', env.CAPTURE_MODERATOR_PASSWORD || 'ModeratorDemo!2026'],
-  superadmin: [env.CAPTURE_SUPERADMIN_EMAIL || 'superadmin@kaziforce.local', env.CAPTURE_SUPERADMIN_PASSWORD || 'SuperDemo!2026'],
+  viewer: [env.CAPTURE_VIEWER_EMAIL || 'viewer.pamoja@gmail.com', env.CAPTURE_VIEWER_PASSWORD || 'ViewerDemo!2026'],
+  moderator: [env.CAPTURE_MODERATOR_EMAIL || 'moderator.pamoja@gmail.com', env.CAPTURE_MODERATOR_PASSWORD || 'ModeratorDemo!2026'],
+  superadmin: [env.CAPTURE_SUPERADMIN_EMAIL || 'superadmin.pamoja@gmail.com', env.CAPTURE_SUPERADMIN_PASSWORD || 'SuperDemo!2026'],
 }
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 const browser = await puppeteer.launch({ executablePath: CHROME, headless: true, args: ['--no-sandbox'] })

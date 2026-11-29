@@ -18,6 +18,8 @@ export type Account = {
   role: Role
   status: AccountStatus
   createdAt: string
+  /** Static profile-picture path; null when the account has no picture. */
+  avatarUrl?: string | null
   /** ISO timestamp while a login lockout is active; null/absent when not locked. */
   lockedUntil?: string | null
   failedAttempts?: number

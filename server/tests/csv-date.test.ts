@@ -67,7 +67,7 @@ describe('formula injection guard: leading = + - @ tab CR get a quote prefix', (
 
   it('does not prefix safe cells', () => {
     expect(csvCell('2026-11-20T10:30:00.000Z')).toBe('2026-11-20T10:30:00.000Z')
-    expect(csvCell('moderator@kaziforce.local')).toBe('moderator@kaziforce.local')
+    expect(csvCell('moderator.pamoja@gmail.com')).toBe('moderator.pamoja@gmail.com')
     expect(csvCell('{decision:1}')).toBe('{decision:1}')
     expect(csvCell('')).toBe('')
   })
