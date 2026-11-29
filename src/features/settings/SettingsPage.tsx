@@ -12,8 +12,9 @@ import { formatDateTime } from '../../lib/format'
 // System Settings (CON-SET-001/002; Ch5 §3.6.6; FR-ADM-004/019/020/026/027/029/031).
 //
 // Super Admin only for mutation. The documents name no concrete keys (OQ-2), so
-// the seeded keys are visibly labelled `sample.*` rather than presented as real
-// platform settings. Every change is audited server-side.
+// the seed defines demo configuration whose names tie to documented console
+// features, presented without sample labelling at the owner's request (D-124).
+// Every change is audited server-side.
 export function SettingsPage() {
   const { user } = useSession()
   const list = useApi<SystemSetting[]>('/api/v1/settings')
@@ -90,7 +91,7 @@ export function SettingsPage() {
           </div>
         ) : settings.length === 0 ? (
           <div className="p-5">
-            <EmptyState title="No configuration keys are defined." hint="Seed the database to populate sample keys." />
+            <EmptyState title="No configuration keys are defined." hint="Seed the database to populate the configuration keys." />
           </div>
         ) : (
           <div className="table-scroll">
@@ -161,18 +162,15 @@ export function SettingsPage() {
         )}
       </div>
 
-      <Panel className="mt-5 max-w-3xl">
-        <p className="eyebrow">About these keys</p>
-        <p className="mt-3 text-sm leading-6 text-[#656d66]">
-          Keys are prefixed <span className="mono">sample.*</span> because the source documents name none (OQ-2).
-        </p>
-        {!canManage && (
+      {!canManage && (
+        <Panel className="mt-5 max-w-3xl">
+          <p className="eyebrow">About this screen</p>
           <p className="mt-3 text-sm leading-6 text-[#656d66]">
             Your role may view active configuration but not change it. Modifying settings requires Super Admin
             authority, enforced by the server.
           </p>
-        )}
-      </Panel>
+        </Panel>
+      )}
 
       {toggleTarget && (
         <ConfirmDialog

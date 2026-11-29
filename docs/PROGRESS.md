@@ -481,3 +481,9 @@ Not started (only if the user asks).
 **Done:** added Pexels photographs to the Moderation Queue and System Settings cards so all five console-area cards are photographic; removed the now-dead `.pv-area.lime` CSS. Credits added to `public/images/CREDITS.md` and the direction doc updated. Logged as D-123. Type check, build and frontend tests re-run and passing.
 **Next:** redeploy when the owner next wants the live site refreshed.
 **Blockers:** none.
+
+---
+## Settings keys renamed, disclaimer removed (2026-11-29)
+**Done:** renamed the three seeded settings keys to `moderation.queue_threshold`, `auth.session_timeout_minutes` and `moderation.suggestions_enabled` (toggle default now `true`), removed the "sample.*" disclaimer from the settings page, updated the seed to drop old `sample.*` rows on re-seed, and updated the server settings tests to the renamed keys. Logged as D-124 (supersedes the labelling part of OQ-2). Frontend typecheck and 16/16 tests pass; server suite re-run.
+**Next:** re-seed the local database so the renamed keys appear, then redeploy when the owner wants the live site refreshed.
+**Blockers:** none.

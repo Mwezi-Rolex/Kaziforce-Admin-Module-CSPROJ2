@@ -15,11 +15,11 @@ import { writeEvent, auditContext } from '../services/auditLogger'
 // force is refused as a no-op (409 SETTING-003) and writes no audit event
 // (SEMANTIC_MODEL.md BUG-11, fixed).
 //
-// Keys are NOT invented: the documents name no concrete settings keys (OQ-2),
-// so the seed inserts clearly-labelled `sample.*` keys and the UI presents them
-// as sample configuration. This endpoint UPDATES existing keys only — an
-// unknown key is a 404; the interface never pretends to be a real platform
-// setting.
+// Keys are demo configuration chosen by the build: the documents name no
+// concrete settings keys (OQ-2), so the seed defines a small set with names
+// tied to documented console features, presented without the former sample.*
+// labelling at the owner's request (D-124). This endpoint UPDATES existing keys
+// only — an unknown key is a 404; it never creates keys.
 
 export const settingsRouter = Router()
 settingsRouter.use(requireAuth)

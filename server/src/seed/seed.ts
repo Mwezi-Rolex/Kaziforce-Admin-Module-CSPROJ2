@@ -139,10 +139,14 @@ const SEED_ACTOR = { email: 'seed@example.com', name: 'Seed data (synthetic)' }
 // One ACTIVE owner receives an escalated flag so Uphold-and-ban is meaningful.
 const ESCALATED_OWNER_IDX = 11
 
-const SAMPLE_SETTINGS: Array<[string, string, boolean]> = [
-  ['sample.moderation.queue_threshold', '20', false],
-  ['sample.session.timeout_minutes', '480', false],
-  ['sample.feature.auto_triage', 'false', true],
+// Demo configuration keys. The documents name no concrete settings keys (OQ-2),
+// so the build defines a small set whose names tie to documented console
+// features; the owner asked for them to be presented without the former
+// sample.* labelling (D-124).
+const DEMO_SETTINGS: Array<[string, string, boolean]> = [
+  ['moderation.queue_threshold', '20', false],
+  ['auth.session_timeout_minutes', '480', false],
+  ['moderation.suggestions_enabled', 'true', true],
 ]
 
 async function main() {
@@ -335,7 +339,11 @@ async function main() {
       }
     }
 
-    for (const [key, value, toggle] of SAMPLE_SETTINGS) {
+    // D-124: databases seeded before the rename hold the old sample.* keys;
+    // drop them so a re-seed converges on the renamed set instead of keeping both.
+    await conn.query(`DELETE FROM system_settings WHERE key LIKE 'sample.%'`)
+
+    for (const [key, value, toggle] of DEMO_SETTINGS) {
       await conn.query(
         `INSERT INTO system_settings (key, value, is_feature_toggle)
          VALUES ($1, $2, $3)

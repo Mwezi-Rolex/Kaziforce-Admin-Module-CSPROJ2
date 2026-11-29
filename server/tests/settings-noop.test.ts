@@ -8,13 +8,13 @@ import { createPool, hasDb as envHasDb } from './helpers/db'
 // feature-toggle state that is ALREADY in force used to rewrite the row and
 // append a from==to audit event. The fixed contract refuses the no-op with
 // 409 SETTING-003 and writes nothing. Non-no-op writes keep working and keep
-// being audited. Sample key values are restored in afterAll.
+// being audited. Seeded key values are restored in afterAll.
 
 const hasDb = envHasDb
 const d = hasDb ? describe : describe.skip
 
-const VALUE_KEY = 'sample.moderation.queue_threshold'
-const TOGGLE_KEY = 'sample.feature.auto_triage'
+const VALUE_KEY = 'moderation.queue_threshold'
+const TOGGLE_KEY = 'moderation.suggestions_enabled'
 
 let pool: Pool
 let app: Express
@@ -28,7 +28,7 @@ beforeAll(async () => {
 
 afterAll(async () => {
   if (!hasDb) return
-  // Restore the seeded sample values (the tests below change both keys).
+  // Restore the seeded demo values (the tests below change both keys).
   await pool.query(`UPDATE system_settings SET value = '20' WHERE key = $1`, [VALUE_KEY])
   await pool.query(`UPDATE system_settings SET value = 'false' WHERE key = $1`, [TOGGLE_KEY])
   await pool.end()
