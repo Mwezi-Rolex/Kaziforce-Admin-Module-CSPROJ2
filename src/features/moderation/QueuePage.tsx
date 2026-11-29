@@ -621,7 +621,7 @@ export function QueuePage() {
                       <p className="kz-band-label"><span /> Model suggestion</p>
                       <SuggestionCell suggestion={sug} loading={suggestionsLoading} />
                       {sug?.available && sug.story ? (
-                        <p className="mt-2 text-[13px] leading-6 text-[#3c4a42]">{sug.story}</p>
+                        <p className="explanation-card mt-3">{sug.story}</p>
                       ) : null}
                     </div>
                     <div className="flag-detail-block">
@@ -665,7 +665,7 @@ export function QueuePage() {
                           </div>
                         </div>
                       ) : (
-                        <p className="mt-2 text-xs text-[#656d66]">Read-only: your tier can view this case but not decide it.</p>
+                        <p className="explanation-card mt-3">Read-only: your tier can view this case but not decide it.</p>
                       )}
                     </div>
                   </div>

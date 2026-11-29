@@ -553,3 +553,9 @@ Not started (only if the user asks).
 **Done:** suggestions payload now carries a per-flag narrative story composed server-side from the prediction inputs; the expanded card renders it in place of the generic method paragraph, and the suggest-only disclaimer is removed from the UI (D-135). Server 133/133, frontend 16/16, story verified live.
 **Next:** none.
 **Blockers:** none.
+
+---
+## Queue explanations cardified (2026-11-30)
+**Done:** escalation note, decision explanation rows, suggestion story and read-only note restyled as dark tier-style cards (D-136). Verified live in both lanes as Moderator and Super Admin. Frontend 16/16, typecheck + build clean.
+**Next:** none.
+**Blockers:** none.
