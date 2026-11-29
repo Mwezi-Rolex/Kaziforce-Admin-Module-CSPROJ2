@@ -523,3 +523,9 @@ Not started (only if the user asks).
 **Done:** built `PamojaView - Final Defense (Green Minimalist).pptx` from the owner-supplied template: 6 pages (cover, problem, objectives, architecture, demonstration, thank-you) with the defense content within text budgets and the D-121 speaker notes carried over. Logged as D-131. Verified: no leftover placeholders, notes on all slides, file reopens.
 **Next:** the student previews the deck in PowerPoint (LibreOffice render unavailable here) and rehearses with defense-script.md.
 **Blockers:** LibreOffice render unavailable; PowerPoint preview is an owner action.
+
+---
+## Moderation queue redesigned as expandable case cards (2026-11-29)
+**Done:** rebuilt the queue from a table into case cards per the owner's reference screenshots: case codes (PV-XXXX) hide the UUIDs, severity chips, explained target content (server now returns the owner), split Approve dropdown with Reject/Escalate + explanations, Details expansion with the report, model-suggestion and decision blocks, "Checking model…" loading state for suggestions. Verified live (Moderator session) and server 133/133, frontend 16/16, build clean. Logged as D-132.
+**Next:** redeploy when the owner wants the live site refreshed; recapture the queue figure in the documentation (it shows the old table).
+**Blockers:** none.

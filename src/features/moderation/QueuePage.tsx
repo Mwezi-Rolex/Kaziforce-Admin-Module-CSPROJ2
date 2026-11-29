@@ -26,13 +26,43 @@ type Suggestion = { available: true; severity: Severity; action: string; confide
 
 const SEVERITY_ORDER: Record<Severity, number> = { High: 3, Medium: 2, Low: 1 }
 
+// Human-readable case code (D-132): the UUID stays in the audit trail; the
+// queue shows a short deterministic letters-and-numbers code, like SAF-1565.
+const caseCode = (id: string) => {
+  let h = 0
+  for (let i = 0; i < id.length; i += 1) h = (h * 31 + id.charCodeAt(i)) >>> 0
+  return `PV-${h.toString(36).toUpperCase().padStart(4, '0').slice(-4)}`
+}
+
+// Relative age for the card meta row ("4 hr ago").
+const ageLabel = (iso: string) => {
+  const mins = Math.max(0, Math.floor((Date.now() - new Date(iso).getTime()) / 60000))
+  if (mins < 1) return 'just now'
+  if (mins < 60) return `${mins} min ago`
+  const hrs = Math.floor(mins / 60)
+  if (hrs < 24) return `${hrs} hr ago`
+  return `${Math.floor(hrs / 24)} d ago`
+}
+
+// Explanations shown in the expanded card, one per decision. The moderator
+// always decides; these say what each decision does before it is confirmed.
+const DECISION_INFO: Record<'approve' | 'reject' | 'escalate', { title: string; detail: string }> = {
+  approve: { title: 'Approve content', detail: 'The content stays live and the flag closes as not actionable. Recorded in the immutable audit log.' },
+  reject: { title: 'Reject content', detail: 'The content is removed from the platform. Recorded in the immutable audit log.' },
+  escalate: { title: 'Escalate to Super Admin', detail: 'Sends the case upward: a Super Admin can overrule it to approved, or uphold it with a permanent account ban.' },
+}
+
 // Shape of the queue listing's meta block (page/size/total from the API).
 type QueueMeta = { page: number; size: number; total: number }
 
 // Suggestion-only display. Never a decision: the moderator approves, rejects or
-// escalates. When the model service is unavailable this shows the fail-safe text
-// and the queue is unaffected (CON-ML-A-001).
-export function SuggestionCell({ suggestion }: { suggestion: Suggestion | undefined }) {
+// escalates. While the batch fetch is in flight this shows a neutral "checking"
+// line — "Suggestion unavailable" is reserved for the fail-safe state (the
+// service answered and could not help, CON-ML-A-001).
+export function SuggestionCell({ suggestion, loading }: { suggestion?: Suggestion; loading?: boolean }) {
+  if (loading) {
+    return <span className="mono text-[#8c938c]">Checking model…</span>
+  }
   if (!suggestion || !suggestion.available) {
     return <span className="mono text-[#666b66]">Suggestion unavailable</span>
   }
@@ -65,8 +95,11 @@ export function QueuePage() {
   const [error, setError] = useState<string | null>(null)
   const [acting, setActing] = useState(false)
   const [suggestions, setSuggestions] = useState<Record<string, Suggestion>>({})
+  const [suggestionsLoading, setSuggestionsLoading] = useState(false)
   const [sortByPredicted, setSortByPredicted] = useState(false)
   const [page, setPage] = useState(1)
+  const [expanded, setExpanded] = useState<string | null>(null)
+  const [menuFor, setMenuFor] = useState<string | null>(null)
 
   const canDecide = can(user?.permissions, PERMISSIONS.moderationDecide)
   const canEscalate = can(user?.permissions, PERMISSIONS.moderationEscalate)
@@ -81,6 +114,21 @@ export function QueuePage() {
   useEffect(() => {
     setPage(1)
   }, [severity, status, lane])
+
+  // The per-card decision menu closes on any outside click or Escape.
+  useEffect(() => {
+    if (!menuFor) return
+    const close = () => setMenuFor(null)
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMenuFor(null)
+    }
+    window.addEventListener('click', close)
+    window.addEventListener('keydown', onKey)
+    return () => {
+      window.removeEventListener('click', close)
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [menuFor])
 
   const listPath = useMemo(
     () => `/api/v1/moderation/queue?severity=${severity}&status=${effectiveStatus}&page=${page}&size=20`,
@@ -105,6 +153,7 @@ export function QueuePage() {
     }
 
     let cancelled = false
+    setSuggestionsLoading(true)
     api<Record<string, Suggestion>>('/api/v1/moderation/suggestions', {
       method: 'POST',
       body: JSON.stringify({ flagIds: ids }),
@@ -114,6 +163,9 @@ export function QueuePage() {
       })
       .catch(() => {
         if (!cancelled) setSuggestions({})
+      })
+      .finally(() => {
+        if (!cancelled) setSuggestionsLoading(false)
       })
 
     return () => {
@@ -170,7 +222,7 @@ export function QueuePage() {
     setPending({
       title:
         decision === 'approve' ? 'Approve this content?' : decision === 'reject' ? 'Reject this content?' : 'Escalate to Super Admin?',
-      target: (flag ? flag.contentType + ' · ' : '') + id.slice(0, 8),
+      target: (flag ? flag.contentType + ' · ' : '') + caseCode(id),
       detail: 'This is recorded in the immutable audit log.',
       confirmLabel: decision === 'approve' ? 'Approve content' : decision === 'reject' ? 'Reject content' : 'Escalate',
       destructive: decision === 'reject',
@@ -206,7 +258,7 @@ export function QueuePage() {
   const escalate = (id: string, resolution: 'overrule' | 'uphold') => {
     setPending({
       title: resolution === 'overrule' ? 'Overrule this escalation?' : 'Uphold and ban?',
-      target: id.slice(0, 8),
+      target: caseCode(id),
       detail:
         resolution === 'overrule'
           ? 'The flag is approved. This is recorded in the immutable audit log.'
@@ -289,6 +341,17 @@ export function QueuePage() {
           />
           Sort by predicted severity
         </label>
+        {lane === 'queue' && !list.loading && flags.length > 0 && (
+          <label className="inline-label">
+            <input
+              type="checkbox"
+              aria-label="Select all flags on this page"
+              checked={allSelected}
+              onChange={() => setSelected(allSelected ? [] : flags.map((f) => f.id))}
+            />
+            Select all
+          </label>
+        )}
         <span className="ml-auto font-mono text-[10px] uppercase tracking-wider text-[#646d65]">
           {list.loading ? 'Loading…' : `${list.meta?.total ?? 0} flagged items`}
         </span>
@@ -334,110 +397,215 @@ export function QueuePage() {
         </div>
       )}
 
-      <div className="mt-5 overflow-hidden border border-[#d8d9cf] bg-[#fcfbf7]">
+      <div className="mt-3 flex flex-col gap-3">
         {list.loading ? (
           <Loading label="Loading queue…" />
         ) : list.error ? (
-          <div className="p-5">
-            <ErrorState message={list.error} />
-          </div>
+          <ErrorState message={list.error} />
         ) : flags.length === 0 ? (
-          <div className="p-5">
-            <EmptyState title="No flagged items match." hint="Try clearing the severity or status filter." />
-          </div>
+          <EmptyState title="No flagged items match." hint="Try clearing the severity or status filter." />
         ) : (
-          <div className="table-scroll">
-            <table className="queue-table">
-              <thead>
-                <tr>
-                  <th>
+          displayedFlags.map((f) => {
+            const isOpen = expanded === f.id
+            return (
+              <article key={f.id} className="flag-card">
+                <div className="flag-card-top">
+                  {lane === 'queue' && (
                     <input
                       type="checkbox"
-                      aria-label="Select all flags"
-                      checked={allSelected}
-                      onChange={() => setSelected(allSelected ? [] : flags.map((f) => f.id))}
+                      aria-label={`Select case ${caseCode(f.id)}`}
+                      checked={selected.includes(f.id)}
+                      onChange={() => toggle(f.id)}
                     />
-                  </th>
-                  <th>Target content item</th>
-                  <th>Reporting user</th>
-                  <th>Severity</th>
-                  <th>Model suggestion</th>
-                  <th>Status</th>
-                  <th>Created</th>
-                  <th className="text-right">Actions</th>
-                </tr>
-              </thead>
-              <tbody>
-                {displayedFlags.map((f) => (
-                  <tr key={f.id}>
-                    <td>
-                      <input
-                        type="checkbox"
-                        aria-label={`Select ${f.contentType} flag`}
-                        checked={selected.includes(f.id)}
-                        onChange={() => toggle(f.id)}
-                      />
-                    </td>
-                    <td>
-                      <p className="font-medium">{f.contentType}</p>
-                      <p className="mono mt-1 text-[#666c66]">{f.id.slice(0, 8)}… · {f.reason || 'No reason recorded'}</p>
-                    </td>
-                    <td>
+                  )}
+                  <span className="flag-icon" data-sev={f.severity} aria-hidden="true">
+                    <span /><span /><span />
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <p className="flag-id-line">
+                      <span className="case-code">{caseCode(f.id)}</span>
+                      <span aria-hidden="true">·</span>
+                      <span>{f.contentType}</span>
+                      <span aria-hidden="true">· reported by</span>
                       <button
-                        className="mono hover:underline"
+                        className="reporter-link"
                         onClick={() => navigate(`/console/users?focus=${f.reportedBy}`)}
-                        title="Open account record"
+                        title="Open the reporter's account record"
                       >
                         {f.reporterEmail ?? f.reportedBy.slice(0, 8)}
                       </button>
-                    </td>
-                    <td>
-                      <Pill label="Severity" tone={SEVERITY_TONE[f.severity]}>
-                        {f.severity}
-                      </Pill>
-                    </td>
-                    <td data-testid={`suggestion-${f.id}`}>
-                      <SuggestionCell suggestion={suggestions[f.id]} />
-                    </td>
-                    <td>
-                      <Pill tone={STATUS_TONE[f.flagStatus] ?? 'neutral'}>{f.flagStatus}</Pill>
-                    </td>
-                    <td className="text-[#626c66]">{formatDateTime(f.createdAt)}</td>
-                    <td>
-                      <div className="flex justify-end gap-2">
-                        {lane === 'queue' && canDecide && f.flagStatus === 'Pending' && (
-                          <>
-                            <Button variant="minor" disabled={acting} onClick={() => decide(f.id, 'approve')} className="decision approve">
-                              Approve
-                            </Button>
-                            <Button variant="minor" disabled={acting} onClick={() => decide(f.id, 'reject')} className="decision reject">
-                              Reject
-                            </Button>
-                            <Button variant="minor" disabled={acting} onClick={() => decide(f.id, 'escalate')}>
-                              Escalate
-                            </Button>
-                          </>
+                    </p>
+                    <p className="flag-title">{f.reason || 'No reason recorded'}</p>
+                    {f.ownerEmail && (
+                      <p className="flag-snippet">
+                        A {f.contentType.toLowerCase()} owned by <span className="mono">{f.ownerEmail}</span> — open
+                        Details for the full report and decisions.
+                      </p>
+                    )}
+                  </div>
+                  <div className="flag-badges">
+                    <Pill label="Severity" tone={SEVERITY_TONE[f.severity]}>
+                      {f.severity}
+                    </Pill>
+                    <Pill tone={STATUS_TONE[f.flagStatus] ?? 'neutral'}>{f.flagStatus}</Pill>
+                  </div>
+                </div>
+                <div className="flag-meta">
+                  <span data-testid={`suggestion-${f.id}`}>
+                    <SuggestionCell suggestion={suggestions[f.id]} loading={suggestionsLoading} />
+                  </span>
+                  <span className="mono text-[#646d65]">{ageLabel(f.createdAt)}</span>
+                  <span className="ml-auto flex items-center gap-2">
+                    {lane === 'queue' && canDecide && f.flagStatus === 'Pending' && (
+                      <span className="decision-split" onClick={(e) => e.stopPropagation()}>
+                        <Button variant="minor" disabled={acting} className="decision approve" onClick={() => decide(f.id, 'approve')}>
+                          Approve
+                        </Button>
+                        <button
+                          className="decision-caret"
+                          aria-label={`More decisions for case ${caseCode(f.id)}`}
+                          aria-expanded={menuFor === f.id}
+                          onClick={(e) => {
+                            e.stopPropagation()
+                            setMenuFor(menuFor === f.id ? null : f.id)
+                          }}
+                        >
+                          <span className="caret" aria-hidden="true" />
+                        </button>
+                        {menuFor === f.id && (
+                          <div className="decision-menu" role="menu">
+                            <button role="menuitem" onClick={() => { setMenuFor(null); decide(f.id, 'reject') }}>
+                              <strong>Reject content</strong>
+                              <span>{DECISION_INFO.reject.detail}</span>
+                            </button>
+                            <button role="menuitem" disabled={!canEscalate} onClick={() => { setMenuFor(null); decide(f.id, 'escalate') }}>
+                              <strong>Escalate to Super Admin</strong>
+                              <span>{canEscalate ? DECISION_INFO.escalate.detail : 'Requires Super Admin authority.'}</span>
+                            </button>
+                          </div>
                         )}
-                        {lane === 'escalated' && canEscalate && (
-                          <>
+                      </span>
+                    )}
+                    {lane === 'escalated' && canEscalate && (
+                      <>
+                        <Button variant="minor" disabled={acting} onClick={() => escalate(f.id, 'overrule')}>
+                          Overrule
+                        </Button>
+                        <Button variant="danger" disabled={acting} onClick={() => escalate(f.id, 'uphold')}>
+                          Uphold and ban
+                        </Button>
+                      </>
+                    )}
+                    <button className="details-toggle" aria-expanded={isOpen} onClick={() => setExpanded(isOpen ? null : f.id)}>
+                      {isOpen ? 'Hide details' : 'Details'}
+                    </button>
+                    {((lane === 'queue' && (!canDecide || f.flagStatus !== 'Pending')) || (lane === 'escalated' && !canEscalate)) && (
+                      <span className="mono text-[#666b66]">Read-only</span>
+                    )}
+                  </span>
+                </div>
+                {isOpen && (
+                  <div className="flag-detail">
+                    <div className="flag-detail-block">
+                      <p className="kz-band-label"><span /> The report</p>
+                      <dl className="detail-list">
+                        <div><dt>Case</dt><dd className="mono">{caseCode(f.id)}</dd></div>
+                        <div><dt>Report</dt><dd>{f.reason || 'No reason recorded'}</dd></div>
+                        <div>
+                          <dt>Target content</dt>
+                          <dd>
+                            {f.contentType}
+                            {f.ownerEmail && (
+                              <>
+                                {' '}owned by{' '}
+                                <button
+                                  className="reporter-link"
+                                  onClick={() => navigate(`/console/users?focus=${f.ownerId ?? ''}`)}
+                                  title="Open the content owner's account record"
+                                >
+                                  {f.ownerEmail}
+                                </button>
+                              </>
+                            )}
+                            {f.contentCreatedAt ? ` · created ${formatDateTime(f.contentCreatedAt)}` : ''}
+                          </dd>
+                        </div>
+                        <div>
+                          <dt>Reported by</dt>
+                          <dd>
+                            <button
+                              className="reporter-link"
+                              onClick={() => navigate(`/console/users?focus=${f.reportedBy}`)}
+                              title="Open the reporter's account record"
+                            >
+                              {f.reporterEmail ?? f.reportedBy.slice(0, 8)}
+                            </button>
+                          </dd>
+                        </div>
+                        <div><dt>Created</dt><dd>{formatDateTime(f.createdAt)}</dd></div>
+                        <div><dt>Status</dt><dd><Pill tone={STATUS_TONE[f.flagStatus] ?? 'neutral'}>{f.flagStatus}</Pill></dd></div>
+                      </dl>
+                      <p className="mt-2 text-xs text-[#656d66]">
+                        The queue shows a short case code; the full internal identifier stays in the audit trail.
+                      </p>
+                    </div>
+                    <div className="flag-detail-block">
+                      <p className="kz-band-label"><span /> Model suggestion</p>
+                      <SuggestionCell suggestion={suggestions[f.id]} loading={suggestionsLoading} />
+                      <p className="mt-2 text-xs text-[#656d66]">
+                        Suggestion only — the model recommends, the moderator decides. If the service is unavailable the
+                        fail-safe text appears and every decision still works.
+                      </p>
+                    </div>
+                    <div className="flag-detail-block">
+                      <p className="kz-band-label"><span /> Decisions</p>
+                      {lane === 'queue' && canDecide && f.flagStatus === 'Pending' ? (
+                        <div className="mt-2 flex flex-col gap-2">
+                          {(['approve', 'reject', 'escalate'] as const).map((d) => (
+                            <div key={d} className="decision-row">
+                              <div className="min-w-0">
+                                <p className="decision-row-title">{DECISION_INFO[d].title}</p>
+                                <p className="decision-row-detail">
+                                  {DECISION_INFO[d].detail}
+                                  {d === 'escalate' && !canEscalate ? ' Requires Super Admin authority.' : ''}
+                                </p>
+                              </div>
+                              <Button variant="minor" disabled={acting || (d === 'escalate' && !canEscalate)} onClick={() => decide(f.id, d)}>
+                                Choose
+                              </Button>
+                            </div>
+                          ))}
+                        </div>
+                      ) : lane === 'escalated' && canEscalate ? (
+                        <div className="mt-2 flex flex-col gap-2">
+                          <div className="decision-row">
+                            <div className="min-w-0">
+                              <p className="decision-row-title">Overrule</p>
+                              <p className="decision-row-detail">Closes the flag as approved — the content stays live. Recorded in the audit log.</p>
+                            </div>
                             <Button variant="minor" disabled={acting} onClick={() => escalate(f.id, 'overrule')}>
-                              Overrule
+                              Choose
                             </Button>
+                          </div>
+                          <div className="decision-row">
+                            <div className="min-w-0">
+                              <p className="decision-row-title">Uphold and ban</p>
+                              <p className="decision-row-detail">Closes the flag as rejected and permanently bans the content owner. Destructive.</p>
+                            </div>
                             <Button variant="danger" disabled={acting} onClick={() => escalate(f.id, 'uphold')}>
-                              Uphold and ban
+                              Choose
                             </Button>
-                          </>
-                        )}
-                        {((lane === 'queue' && (!canDecide || f.flagStatus !== 'Pending')) || (lane === 'escalated' && !canEscalate)) && (
-                          <span className="mono text-[#666b66]">Read-only</span>
-                        )}
-                      </div>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                          </div>
+                        </div>
+                      ) : (
+                        <p className="mt-2 text-xs text-[#656d66]">Read-only: your tier can view this case but not decide it.</p>
+                      )}
+                    </div>
+                  </div>
+                )}
+              </article>
+            )
+          })
         )}
       </div>
       {notice && <Notice message={notice} onDone={() => setNotice('')} />}

@@ -32,9 +32,12 @@ const FLAG_SELECT = `
          f.reason, f.reported_by AS "reportedBy", f.created_at AS "createdAt",
          f.decided_by AS "decidedBy", f.decided_at AS "decidedAt",
          c.content_type AS "contentType", c.owner_id AS "ownerId",
+         c.created_at AS "contentCreatedAt",
+         owner.email AS "ownerEmail",
          reporter.email AS "reporterEmail"
   FROM flags f
   JOIN content_items c ON c.id = f.content_item_id
+  LEFT JOIN users owner ON owner.id = c.owner_id
   LEFT JOIN users reporter ON reporter.id = f.reported_by`
 
 const SEVERITY_RANK = `CASE f.severity WHEN 'High' THEN 3 WHEN 'Medium' THEN 2 ELSE 1 END`

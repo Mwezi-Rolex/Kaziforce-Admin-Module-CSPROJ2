@@ -35,6 +35,10 @@ export type Flag = {
   contentSummary: string
   reportedBy: string
   reporterEmail?: string | null
+  /** Target content's author, id and creation time — the expanded card explains the target. */
+  ownerId?: string | null
+  ownerEmail?: string | null
+  contentCreatedAt?: string | null
   severity: Severity
   flagStatus: FlagStatus
   reason: string
