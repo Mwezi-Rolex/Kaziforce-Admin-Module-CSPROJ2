@@ -69,21 +69,38 @@ These are candidates only. AGENTS.md requires that no citation be added to the r
   Bhatia, R. (2018, May 15). Can synthetic data solve the bulk data problem in deep learning? *Analytics India Magazine*.
   *This is a magazine article, not an academic source. Prefer a peer-reviewed synthetic-data source if the supervisor allows changing the in-text citation.*
 
+## Second browse pass (29 November) — additional candidates
+
+- **Roth et al. (2013) — Verified, author-list mismatch** (AUA library catalogue, Wiley front matter):
+  Dennis, A., Wixom, B. H., & Roth, R. M. (2013). *Systems analysis and design* (5th ed.). John Wiley & Sons.
+  *The in-text form "Roth et al. (2013)" does not match this book; it should be "Dennis et al. (2013)".*
+
+- **Sankar (2016) — Verified, author-list mismatch** (ResearchGate, AR Publications):
+  Shangaranarayanee, N. P., & Sankar, P. K. (2016). *Object oriented analysis and design*. AR Publications, Chennai. ISBN 978-93-84634-72-8.
+  *The in-text form "Sankar (2016)" omits the first author.*
+
+- **Oladimeji (2007) — Verified, author-list mismatch** (Swansea University report, Google Scholar):
+  Oladimeji, P., Roggenbach, M., & Schlingloff, H. (2007). *Levels of testing*. Advanced Topics in Computer Science, University of Wales Swansea.
+  *The in-text form "Oladimeji (2007)" should be "Oladimeji et al. (2007)".*
+
+- **Meiryani (2019) — Candidate, needs check** (Google Scholar profile, IJSTR):
+  Susanto, A., & Meiryani. (2019). System development method with the prototype method. *International Journal of Scientific and Technology Research, 8*(7), 141–144.
+  *Meiryani has many 2019 papers; this one best matches the Chapter 3 methodology claim. Confirm before use.*
+
+- **Kalinga (2017) — Verified** (African Virtual University open resource, 6 December 2017):
+  Kalinga, E. A. (2017). *Object oriented analysis and design*. African Virtual University.
+  *This open learning module covers use case and class diagrams, matching the Chapter 3 citations.*
+
 ## Still [reference needed] — no matching full entry found
 
 | In-text citation | Where cited | Action |
 |---|---|---|
-| Roth et al. (2013) | Chapter 3 methodology; SDLC structure | Supply full title/venue or replace with a verified SDLC source |
-| Meiryani (2019) | Chapter 3 Agile justification | No matching paper found |
-| Sankar (2016) | OOAD, schema, sprint planning | No matching paper found |
-| Mahadik et al. (2023) | Chapter 4 system design | No matching paper found |
-| Gregory et al. (2020) | Chapter 3 iterative development | A 2020 single-author article by Elizabeth Gregory exists, but it does not match "et al." or the claim; do not substitute |
+| Mahadik et al. (2023) | Chapter 4 system design | Found S. Mahadik (2023) on HetIoT intrusion detection — unrelated topic; do not substitute |
+| Gregory et al. (2020) | Chapter 3 iterative development | No matching "et al." paper found |
 | Sarkar et al. (2017) | Chapter 3 three-tier architecture | No matching paper found |
 | McClintock (n.d.) | Chapter 3 requirements elicitation | No matching source found |
 | Herron (2020) | Chapter 3 security configuration, UUIDs | No matching source found |
-| Oladimeji (2007) | Chapter 3 continuous testing | A 2007 "Levels of testing" entry exists in a Google Scholar profile but lacks full publication data |
-| Kalinga (2017) | Chapter 3 use case and class diagrams | Verified Kalinga sources are 2018 and 2021, not 2017 |
-| Jacob (2012) | Chapter 3 system deliverables | No matching source found |
+| Jacob (2012) | Chapter 3 system deliverables | Found I. Jacobson (2012), *The Essence of Software Engineering: The SEMAT Kernel* — author and title differ; do not substitute |
 
 ## Insertion rule
 
