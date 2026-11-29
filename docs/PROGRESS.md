@@ -555,6 +555,18 @@ Not started (only if the user asks).
 **Blockers:** none.
 
 ---
+## Defense sheet exported to HTML and PDF (2026-11-30)
+**Done:** docs/draft/defense-answer-sheet.html (self-contained, 174 KB — MathML equations, mermaid diagrams pre-rendered to inline SVG, collapsible diagram sources) and docs/draft/defense-answer-sheet.pdf (18 pages, A4, 602 KB, vector text, metadata set). Build pipeline: pandoc → mermaid SVG pre-render in headless Chrome → print CSS → Chrome --print-to-pdf; validated with poster_validate (pass) and pdf_qa (warn-only: English quote-initial table cells, short references page). Pipeline and CRISP-DM mermaid diagrams switched LR→TB for A4 readability in the markdown too.
+**Next:** none.
+**Blockers:** none.
+
+---
+## Defense answer sheet drafted (2026-11-30)
+**Done:** docs/draft/defense-answer-sheet.md — answers to the 13 panel questions recorded in the 26–27 Nov WhatsApp export (Khakata + Kirui panel), each backed by repo code with file paths, LaTeX metric definitions, 4 charts generated from ml/reports/metrics.json (docs/draft/diagrams/gen_charts.py), and 3 draw.io diagram sources (pipeline, oversight, method) with mermaid renderables.
+**Next:** the student rehearses the sheet before the Monday 08:00 panel; open ml/reports/metrics.json and docs/draft/diagrams/chart_confusion_matrix.png in the editor beforehand.
+**Blockers:** none.
+
+---
 ## Queue explanations cardified (2026-11-30)
 **Done:** escalation note, decision explanation rows, suggestion story and read-only note restyled as dark tier-style cards (D-136). Verified live in both lanes as Moderator and Super Admin. Frontend 16/16, typecheck + build clean.
 **Next:** none.

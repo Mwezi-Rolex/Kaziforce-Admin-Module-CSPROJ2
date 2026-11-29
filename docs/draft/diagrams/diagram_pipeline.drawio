@@ -1,0 +1,67 @@
+<mxfile host="app.diagrams.net" agent="ZCode" version="24.7.7">
+  <diagram id="pipeline" name="Moderation decision pipeline">
+    <mxGraphModel dx="1100" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1160" pageHeight="560" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="PamojaView moderation decision pipeline (suggestion-only ML)" style="text;html=1;fontSize=16;fontStyle=1;fontColor=#26312b;align=left;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="700" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="flag" value="Flag arrives&#10;(marketplace platform)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#26312b;fontColor=#ffffff;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="40" y="120" width="150" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="queue" value="Moderation queue&#10;(ranked by severity)&#10;React SPA" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#2e7d4f;fontColor=#ffffff;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="240" y="120" width="160" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="features" value="Feature builder&#10;2 categorical + 14 numeric&#10;ml/features.py" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ddefe4;fontColor=#26312b;strokeColor=#2e7d4f;" vertex="1" parent="1">
+          <mxGeometry x="450" y="220" width="170" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="model" value="Random Forest&#10;severity-action-rf-1.0.0&#10;ml/service.py (FastAPI)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#4d9e70;fontColor=#ffffff;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="670" y="220" width="180" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="card" value="Suggestion card&#10;severity + action + confidence&#10;+ model inputs story (D-135)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ddefe4;fontColor=#26312b;strokeColor=#2e7d4f;" vertex="1" parent="1">
+          <mxGeometry x="450" y="120" width="170" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="unavail" value="&quot;Suggestion unavailable&quot;&#10;fail-safe: queue keeps working&#10;3 s timeout (modelClient.ts)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f4f4f4;fontColor=#b3552e;strokeColor=#b3552e;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="670" y="120" width="180" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="operator" value="Operator decides&#10;approve / reject / escalate&#10;two-step ConfirmDialog" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#2e7d4f;fontColor=#ffffff;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="450" y="360" width="170" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="state" value="Flag state machine&#10;UPDATE re-checks status&#10;409 if already decided" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ddefe4;fontColor=#26312b;strokeColor=#2e7d4f;" vertex="1" parent="1">
+          <mxGeometry x="670" y="360" width="180" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="audit" value="Audit log (INSERT-only)&#10;model version + followed / overrode&#10;actor, IP, outcome, correlation id" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#26312b;fontColor=#ffffff;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="900" y="360" width="210" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#26312b;" edge="1" parent="1" source="flag" target="queue">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="POST /api/v1/moderation/suggestions" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#2e7d4f;fontSize=9;" edge="1" parent="1" source="queue" target="card">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="predict inputs" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#2e7d4f;fontSize=9;" edge="1" parent="1" source="card" target="features">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="loopback only,&#10;never through Nginx" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#2e7d4f;fontSize=9;" edge="1" parent="1" source="features" target="model">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="down or slow" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#b3552e;dashed=1;fontSize=9;" edge="1" parent="1" source="model" target="unavail">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="renders regardless" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#b3552e;dashed=1;fontSize=9;" edge="1" parent="1" source="unavail" target="queue">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="human confirms" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#26312b;fontSize=9;" edge="1" parent="1" source="card" target="operator">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#26312b;" edge="1" parent="1" source="operator" target="state">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" value="audit event" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#26312b;fontSize=9;" edge="1" parent="1" source="state" target="audit">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,82 @@
+<mxfile host="app.diagrams.net" agent="ZCode" version="24.7.7">
+  <diagram id="oversight" name="Human oversight and fail-safe paths">
+    <mxGraphModel dx="1100" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1160" pageHeight="620" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Human oversight: the model recommends, the operator decides, the audit records" style="text;html=1;fontSize=16;fontStyle=1;fontColor=#26312b;align=left;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="800" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="laneUi" value="Browser (React)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f4f4f4;strokeColor=#666b66;verticalAlign=top;fontStyle=1;fontColor=#26312b;" vertex="1" parent="1">
+          <mxGeometry x="40" y="80" width="1040" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="queueUi" value="Moderation queue" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ddefe4;strokeColor=#2e7d4f;" vertex="1" parent="laneUi">
+          <mxGeometry x="30" y="40" width="180" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="sugCell" value="SuggestionCell:&#10;Pill + action + confidence" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ddefe4;strokeColor=#2e7d4f;" vertex="1" parent="laneUi">
+          <mxGeometry x="260" y="40" width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="unavailUi" value="available:false &#8594; &quot;Suggestion unavailable&quot;&#10;queue still sorts and decides" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#b3552e;dashed=1;fontColor=#b3552e;" vertex="1" parent="laneUi">
+          <mxGeometry x="260" y="70" width="200" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="dialog" value="ConfirmDialog (two-step)&#10;operator approves / rejects / escalates" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#2e7d4f;fontColor=#ffffff;strokeColor=none;" vertex="1" parent="laneUi">
+          <mxGeometry x="540" y="40" width="220" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="laneApi" value="Node API (BED envelope, zod validation)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f4f4f4;strokeColor=#666b66;verticalAlign=top;fontStyle=1;fontColor=#26312b;" vertex="1" parent="1">
+          <mxGeometry x="40" y="250" width="1040" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="decision" value="POST /flags/:id/decision&#10;requirePermission(moderationDecide)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ddefe4;strokeColor=#2e7d4f;" vertex="1" parent="laneApi">
+          <mxGeometry x="30" y="45" width="240" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="client" value="modelClient.predict()&#10;3 s AbortController timeout&#10;loopback 127.0.0.1 only" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ddefe4;strokeColor=#2e7d4f;" vertex="1" parent="laneApi">
+          <mxGeometry x="320" y="45" width="220" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="meta" value="suggestionMeta:&#10;severity, action, confidence,&#10;modelVersion, followed" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#2e7d4f;fontColor=#ffffff;strokeColor=none;" vertex="1" parent="laneApi">
+          <mxGeometry x="600" y="45" width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="writeEvent" value="writeEvent(audit)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#2e7d4f;fontColor=#ffffff;strokeColor=none;" vertex="1" parent="laneApi">
+          <mxGeometry x="860" y="45" width="150" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="laneSvc" value="Model service (Python)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f4f4f4;strokeColor=#666b66;verticalAlign=top;fontStyle=1;fontColor=#26312b;" vertex="1" parent="1">
+          <mxGeometry x="40" y="430" width="620" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="fastapi" value="FastAPI /predict (ml/service.py)&#10;severity + action + confidence + model_version&#10;503 when model absent" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#4d9e70;fontColor=#ffffff;strokeColor=none;" vertex="1" parent="laneSvc">
+          <mxGeometry x="30" y="40" width="300" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="rf" value="models.joblib&#10;Random Forest x2" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#26312b;fontColor=#ffffff;strokeColor=none;" vertex="1" parent="laneSvc">
+          <mxGeometry x="400" y="40" width="180" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="db" value="PostgreSQL&#10;audit_log INSERT-only&#10;(app role cannot UPDATE / DELETE)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#26312b;fontColor=#ffffff;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="740" y="470" width="340" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="o1" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#26312b;" edge="1" parent="1" source="queueUi" target="sugCell">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="o2" value="operator confirms" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#26312b;fontSize=9;" edge="1" parent="1" source="sugCell" target="dialog">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="o3" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#26312b;" edge="1" parent="1" source="dialog" target="decision">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="o4" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#2e7d4f;" edge="1" parent="1" source="decision" target="client">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="o5" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#2e7d4f;" edge="1" parent="1" source="client" target="meta">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="o6" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#26312b;" edge="1" parent="1" source="meta" target="writeEvent">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="o7" value="fail-safe: decision never blocked" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#b3552e;dashed=1;fontSize=9;" edge="1" parent="1" source="client" target="fastapi">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="o8" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#26312b;" edge="1" parent="1" source="fastapi" target="rf">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="o9" value="audit row" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#26312b;fontSize=9;" edge="1" parent="1" source="writeEvent" target="db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
