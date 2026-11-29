@@ -559,3 +559,9 @@ Not started (only if the user asks).
 **Done:** escalation note, decision explanation rows, suggestion story and read-only note restyled as dark tier-style cards (D-136). Verified live in both lanes as Moderator and Super Admin. Frontend 16/16, typecheck + build clean.
 **Next:** none.
 **Blockers:** none.
+
+---
+## Tier cards restyled to the how-it-works pattern (2026-11-30)
+**Done:** operator tier cards on the landing page now hold their permissions as prose inside an inner rounded glass panel (the how-this-works card pattern, D-136 direction) instead of loose bullet lists; panel CSS swapped for the old bullet rules. Verified live on the landing page. Frontend 16/16, typecheck + build clean.
+**Next:** none.
+**Blockers:** none.

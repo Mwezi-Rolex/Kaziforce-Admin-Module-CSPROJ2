@@ -32,17 +32,17 @@ const TIERS = [
   {
     img: '/images/operator-portrait-2.jpg',
     tier: 'Viewer',
-    points: ['Reads the dashboard, users, queue and audit log', 'Cannot decide, sanction, export or change settings'],
+    prose: 'Reads the dashboard, the user control centre, the moderation queue and the audit log — but cannot decide, sanction, export or change settings.',
   },
   {
     img: '/images/operator-portrait-1.jpg',
     tier: 'Moderator',
-    points: ['Approves, rejects or escalates flagged content', 'Suspends accounts and exports the audit log as CSV'],
+    prose: 'Approves, rejects or escalates flagged content, suspends platform accounts and exports the audit log as CSV.',
   },
   {
     img: '/images/operator-portrait-3.jpg',
     tier: 'Super Admin',
-    points: ['Rules on escalated flags, including permanent bans', 'Assigns roles, unlocks logins and manages settings'],
+    prose: 'Rules on escalated flags — including permanent bans — assigns roles, unlocks logins and manages system settings.',
   },
 ]
 
@@ -198,11 +198,9 @@ export function LandingPage() {
                   decoding="async"
                 />
                 <h3>{t.tier}</h3>
-                <ul>
-                  {t.points.map((p) => (
-                    <li key={p}>{p}</li>
-                  ))}
-                </ul>
+                <div className="pv-glass pv-tier-panel">
+                  <p>{t.prose}</p>
+                </div>
               </article>
             ))}
           </div>
