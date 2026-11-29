@@ -15,7 +15,7 @@ import { SessionProvider } from '../src/app/SessionContext'
 
 const user = {
   id: 'op',
-  email: 'viewer@kaziforce.local',
+  email: 'viewer.pamoja@gmail.com',
   fullName: 'Vera Operator (Demo)',
   role: 'viewer',
   permissions: ['users.view', 'audit.view'],
@@ -32,7 +32,7 @@ const analyticsPayload = {
 const recentAudit = Array.from({ length: 4 }, (_, i) => ({
   id: `00000000-0000-0000-0000-${String(i).padStart(12, '0')}`,
   operatorId: 'op',
-  operatorEmail: 'viewer@kaziforce.local',
+  operatorEmail: 'viewer.pamoja@gmail.com',
   actionType: 'Operator Login',
   targetEntityType: 'operator',
   targetEntityId: 'op',

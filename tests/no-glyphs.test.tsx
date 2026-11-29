@@ -12,7 +12,7 @@ import { SessionProvider } from '../src/app/SessionContext'
 
 const superAdmin = {
   id: 'op',
-  email: 'superadmin@kaziforce.local',
+  email: 'superadmin.pamoja@gmail.com',
   fullName: 'Sam Super (Demo)',
   role: 'super_admin',
   permissions: ['users.view', 'users.suspend', 'users.ban', 'users.assign_role', 'users.unlock', 'audit.view', 'audit.export', 'moderation.decide', 'moderation.escalate', 'settings.manage'],

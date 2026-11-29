@@ -13,7 +13,7 @@ import { SessionProvider } from '../src/app/SessionContext'
 
 const superAdmin = {
   id: 'op',
-  email: 'superadmin@kaziforce.local',
+  email: 'superadmin.pamoja@gmail.com',
   fullName: 'Sasha Super Admin',
   role: 'super_admin',
   permissions: ['users.view', 'moderation.decide', 'moderation.escalation', 'audit.view', 'audit.export', 'settings.manage'],
@@ -36,7 +36,7 @@ function installFetchStub() {
           data: Array.from({ length: 25 }, (_, i) => ({
             id: `00000000-0000-0000-0000-${String(i).padStart(12, '0')}`,
             operatorId: 'op',
-            operatorEmail: 'superadmin@kaziforce.local',
+            operatorEmail: 'superadmin.pamoja@gmail.com',
             actionType: 'Operator Login',
             targetEntityType: 'operator',
             targetEntityId: 'op',
