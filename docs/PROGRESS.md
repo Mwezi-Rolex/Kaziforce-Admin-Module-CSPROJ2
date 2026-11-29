@@ -499,3 +499,9 @@ Not started (only if the user asks).
 **Done:** five seeded operators on gmail.com (two new: Tunde, Aisha), all 14 platform accounts on gmail.com, profile pictures on every demo account (migration 010: avatar_url + is_demo_account; User Control Centre table and record panel show avatars with an initials fallback), flags 27 → 45, seeded audit rows 60 → 120 across the five operators, legacy demo rows cleaned by the new marker, docs and deploy scripts updated. Logged as D-128. Server 133/133, frontend 16/16, build clean, live API smoke passed.
 **Next:** redeploy when the owner wants the live site refreshed (production re-seed stays deferred with the password rotation per D-119); recapture screenshots that show the old accounts if desired.
 **Blockers:** none.
+
+---
+## References list completed in v4.docx (2026-11-29)
+**Done:** synced the References section of `PamojaView - Final Documentation v4.docx` with the rebuilt list (D-126): inserted the nine substituted entries in alphabetical order and replaced the outdated closing note, copying entry paragraphs verbatim from the rebuilt v3 so both documents match exactly (30 paragraphs each, verified identical by key diff). Tool: `word-build/sync_references_v4.py`. Logged as D-129. Postcheck 0 errors.
+**Next:** the student refreshes fields (F9) and checks the References pages in Word; the eighteen `[reference needed]` citations still await confirmation per the updated references.md Section C.
+**Blockers:** LibreOffice render still unavailable; owner review required.
