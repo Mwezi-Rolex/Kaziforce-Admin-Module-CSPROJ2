@@ -44,6 +44,39 @@ const ageLabel = (iso: string) => {
   return `${Math.floor(hrs / 24)} d ago`
 }
 
+// Inline SVG icons (D-132/D-133): decorative, never text glyphs (D-104), and
+// never the only label on a control.
+const TriangleWarnIcon = () => (
+  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M10.3 4.1 2.9 17a1.9 1.9 0 0 0 1.7 2.9h14.8a1.9 1.9 0 0 0 1.7-2.9L13.7 4.1a1.9 1.9 0 0 0-3.4 0Z" />
+    <line x1="12" y1="9.5" x2="12" y2="13.8" />
+    <circle cx="12" cy="16.8" r="0.6" fill="currentColor" stroke="none" />
+  </svg>
+)
+
+const CheckCircleIcon = () => (
+  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <circle cx="12" cy="12" r="9" />
+    <path d="m8.5 12.2 2.4 2.4 4.6-5" />
+  </svg>
+)
+
+const XCircleIcon = () => (
+  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <circle cx="12" cy="12" r="9" />
+    <path d="m9.2 9.2 5.6 5.6M14.8 9.2l-5.6 5.6" />
+  </svg>
+)
+
+const EscalateIcon = () => (
+  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M7 17 17 7" />
+    <path d="M9.5 7H17v7.5" />
+  </svg>
+)
+
+const DECISION_ICON = { approve: CheckCircleIcon, reject: XCircleIcon, escalate: EscalateIcon }
+
 // Explanations shown in the expanded card, one per decision. The moderator
 // always decides; these say what each decision does before it is confirmed.
 const DECISION_INFO: Record<'approve' | 'reject' | 'escalate', { title: string; detail: string }> = {
@@ -68,15 +101,10 @@ export function SuggestionCell({ suggestion, loading }: { suggestion?: Suggestio
   }
 
   return (
-    <span className="flex flex-col gap-1">
-      <span className="eyebrow" style={{ color: '#8a661d' }}>
-        Suggestion only
-      </span>
-      <span className="flex items-center gap-2">
-        <Pill tone={SEVERITY_TONE[suggestion.severity]}>{suggestion.severity}</Pill>
-        <span className="mono text-[#5d6961]">{suggestion.action}</span>
-        <span className="mono text-[#666b66]">{Math.round(suggestion.confidence * 100)}%</span>
-      </span>
+    <span className="flex items-center gap-2">
+      <Pill tone={SEVERITY_TONE[suggestion.severity]}>{suggestion.severity}</Pill>
+      <span className="mono text-[#5d6961]">{suggestion.action}</span>
+      <span className="mono text-[#666b66]">{Math.round(suggestion.confidence * 100)}%</span>
     </span>
   )
 }
@@ -100,6 +128,7 @@ export function QueuePage() {
   const [page, setPage] = useState(1)
   const [expanded, setExpanded] = useState<string | null>(null)
   const [menuFor, setMenuFor] = useState<string | null>(null)
+  const [menuChoice, setMenuChoice] = useState<'approve' | 'reject' | 'escalate'>('approve')
 
   const canDecide = can(user?.permissions, PERMISSIONS.moderationDecide)
   const canEscalate = can(user?.permissions, PERMISSIONS.moderationEscalate)
@@ -232,6 +261,17 @@ export function QueuePage() {
         return `Decision recorded. Immutable audit event created.`
       },
     })
+  }
+
+  // The decision dropdown's own two-step (D-133): pick an option, then press
+  // Change. The Change press is the confirmation on this path — the second
+  // dialog is not shown here, while bulk actions keep it.
+  const applyDecision = (id: string, decision: 'approve' | 'reject' | 'escalate') => {
+    void run(async () => {
+      await api(`/api/v1/moderation/flags/${id}/decision`, { method: 'POST', body: JSON.stringify({ decision }) })
+
+      return `${DECISION_INFO[decision].title} recorded for ${caseCode(id)}. Immutable audit event created.`
+    }, 'Decision failed')
   }
 
   const bulk = (decision: 'approve' | 'reject' | 'escalate') => {
@@ -419,7 +459,7 @@ export function QueuePage() {
                     />
                   )}
                   <span className="flag-icon" data-sev={f.severity} aria-hidden="true">
-                    <span /><span /><span />
+                    <TriangleWarnIcon />
                   </span>
                   <div className="min-w-0 flex-1">
                     <p className="flag-id-line">
@@ -458,29 +498,55 @@ export function QueuePage() {
                   <span className="ml-auto flex items-center gap-2">
                     {lane === 'queue' && canDecide && f.flagStatus === 'Pending' && (
                       <span className="decision-split" onClick={(e) => e.stopPropagation()}>
-                        <Button variant="minor" disabled={acting} className="decision approve" onClick={() => decide(f.id, 'approve')}>
-                          Approve
-                        </Button>
                         <button
-                          className="decision-caret"
-                          aria-label={`More decisions for case ${caseCode(f.id)}`}
+                          className="decision-btn"
+                          aria-label={`Decide case ${caseCode(f.id)}`}
                           aria-expanded={menuFor === f.id}
                           onClick={(e) => {
                             e.stopPropagation()
+                            if (menuFor !== f.id) {
+                              const sug = suggestions[f.id]
+                              const suggested = sug && sug.available && ['approve', 'reject', 'escalate'].includes(sug.action)
+                                ? (sug.action as 'approve' | 'reject' | 'escalate')
+                                : 'approve'
+                              setMenuChoice(suggested)
+                            }
                             setMenuFor(menuFor === f.id ? null : f.id)
                           }}
                         >
+                          Decide
                           <span className="caret" aria-hidden="true" />
                         </button>
                         {menuFor === f.id && (
-                          <div className="decision-menu" role="menu">
-                            <button role="menuitem" onClick={() => { setMenuFor(null); decide(f.id, 'reject') }}>
-                              <strong>Reject content</strong>
-                              <span>{DECISION_INFO.reject.detail}</span>
-                            </button>
-                            <button role="menuitem" disabled={!canEscalate} onClick={() => { setMenuFor(null); decide(f.id, 'escalate') }}>
-                              <strong>Escalate to Super Admin</strong>
-                              <span>{canEscalate ? DECISION_INFO.escalate.detail : 'Requires Super Admin authority.'}</span>
+                          <div className="decision-menu" onClick={(e) => e.stopPropagation()}>
+                            {(['approve', 'reject', 'escalate'] as const).map((d) => {
+                              const Icon = DECISION_ICON[d]
+                              return (
+                                <button
+                                  key={d}
+                                  role="menuitemradio"
+                                  aria-checked={menuChoice === d}
+                                  className={`decision-option${menuChoice === d ? ' selected' : ''}`}
+                                  data-kind={d}
+                                  disabled={d === 'escalate' && !canEscalate}
+                                  onClick={() => setMenuChoice(d)}
+                                >
+                                  <span className="decision-radio" aria-hidden="true" />
+                                  <span className="decision-option-icon" aria-hidden="true"><Icon /></span>
+                                  <span className="decision-option-label">{DECISION_INFO[d].title}</span>
+                                </button>
+                              )
+                            })}
+                            <button
+                              className="decision-change"
+                              disabled={acting || (menuChoice === 'escalate' && !canEscalate)}
+                              onClick={() => {
+                                const choice = menuChoice
+                                setMenuFor(null)
+                                applyDecision(f.id, choice)
+                              }}
+                            >
+                              Change
                             </button>
                           </div>
                         )}
@@ -553,8 +619,10 @@ export function QueuePage() {
                       <p className="kz-band-label"><span /> Model suggestion</p>
                       <SuggestionCell suggestion={suggestions[f.id]} loading={suggestionsLoading} />
                       <p className="mt-2 text-xs text-[#656d66]">
-                        Suggestion only — the model recommends, the moderator decides. If the service is unavailable the
-                        fail-safe text appears and every decision still works.
+                        Why this suggestion: the model compares the report text, its reason, the content type and the
+                        reporter's history against the patterns it learned from simulated moderation data, then suggests
+                        the action with the highest confidence. It recommends — the moderator decides. If the service is
+                        unavailable the fail-safe text appears and every decision still works.
                       </p>
                     </div>
                     <div className="flag-detail-block">

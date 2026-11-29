@@ -8,13 +8,12 @@ import { SessionProvider } from '../src/app/SessionContext'
 // shown instead. No live server: global.fetch is stubbed.
 
 describe('SuggestionCell', () => {
-  it('shows the "Suggestion only" label with severity, action and confidence', () => {
+  it('shows the severity, suggested action and confidence', () => {
     render(
       <SuggestionCell
         suggestion={{ available: true, severity: 'High', action: 'reject', confidence: 0.61, modelVersion: 'v1' }}
       />,
     )
-    expect(screen.getByText(/Suggestion only/i)).toBeInTheDocument()
     expect(screen.getByText('High')).toBeInTheDocument()
     expect(screen.getByText('reject')).toBeInTheDocument()
     expect(screen.getByText('61%')).toBeInTheDocument()
@@ -23,7 +22,6 @@ describe('SuggestionCell', () => {
   it('shows "Suggestion unavailable" when the model is down', () => {
     render(<SuggestionCell suggestion={{ available: false, reason: 'AbortError' }} />)
     expect(screen.getByText(/Suggestion unavailable/i)).toBeInTheDocument()
-    expect(screen.queryByText(/Suggestion only/i)).not.toBeInTheDocument()
   })
 
   it('shows "Suggestion unavailable" when no suggestion was returned at all', () => {
@@ -57,7 +55,7 @@ describe('QueuePage with the model service unavailable', () => {
         return new Response(
           JSON.stringify({
             success: true,
-            data: { id: 'op', email: 'moderator@kaziforce.local', fullName: 'Marta', role: 'moderator', permissions: ['moderation.decide', 'audit.view'] },
+            data: { id: 'op', email: 'moderator.pamoja@gmail.com', fullName: 'Marta', role: 'moderator', permissions: ['moderation.decide', 'audit.view'] },
             timestamp: '',
           }),
           { status: 200 },
@@ -96,7 +94,7 @@ describe('QueuePage with the model service unavailable', () => {
     await waitFor(() => expect(screen.getByText('Gig listing')).toBeInTheDocument())
     const cell = screen.getByTestId(`suggestion-${flag.id}`)
     expect(within(cell).getByText(/Suggestion unavailable/i)).toBeInTheDocument()
-    // The queue itself still works: the decision controls are present for a Moderator.
-    expect(screen.getByRole('button', { name: 'Approve' })).toBeInTheDocument()
+    // The queue itself still works: the decision dropdown is present for a Moderator.
+    expect(screen.getByRole('button', { name: /Decide case/ })).toBeInTheDocument()
   })
 })

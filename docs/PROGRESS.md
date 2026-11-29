@@ -535,3 +535,9 @@ Not started (only if the user asks).
 **Done:** removed the "Demo operators are seeded by the server…" statement and the "Every action is recorded" glass card from the sign-in page at the owner's request; the photo panel stays. Verified live (both strings absent) and frontend typecheck + 16/16 tests + build pass.
 **Next:** none.
 **Blockers:** none.
+
+---
+## Queue decision dropdown with icons and Change confirmation (2026-11-29)
+**Done:** warning-triangle flag chips, iconed radio decision dropdown with a Change confirmation button, "Suggestion only" eyebrow removed, why-explanation added to the expanded model-suggestion block, rounder card styling. Verified live (select Reject + Change applied and audited). Frontend 16/16, typecheck + build clean. Logged as D-133.
+**Next:** none.
+**Blockers:** none.
