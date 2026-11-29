@@ -22,7 +22,15 @@ const STATUS_TONE: Partial<Record<FlagStatus, 'neutral' | 'active' | 'suspended'
 }
 
 // Shape returned by POST /api/v1/moderation/suggestions (per flag).
-type Suggestion = { available: true; severity: Severity; action: string; confidence: number; modelVersion: string } | { available: false; reason: string }
+type Suggestion = {
+  available: true
+  severity: Severity
+  action: string
+  confidence: number
+  modelVersion: string
+  /** Narrative explanation composed from the model's actual inputs (D-135). */
+  story?: string
+} | { available: false; reason: string }
 
 const SEVERITY_ORDER: Record<Severity, number> = { High: 3, Medium: 2, Low: 1 }
 
@@ -444,6 +452,7 @@ export function QueuePage() {
         ) : (
           displayedFlags.map((f) => {
             const isOpen = expanded === f.id
+            const sug = suggestions[f.id]
             return (
               <article key={f.id} className="flag-card">
                 <div className="flag-card-top">
@@ -489,7 +498,7 @@ export function QueuePage() {
                 </div>
                 <div className="flag-meta">
                   <span data-testid={`suggestion-${f.id}`}>
-                    <SuggestionCell suggestion={suggestions[f.id]} loading={suggestionsLoading} />
+                    <SuggestionCell suggestion={sug} loading={suggestionsLoading} />
                   </span>
                   <span className="mono text-[#646d65]">{ageLabel(f.createdAt)}</span>
                   <span className="ml-auto flex items-center gap-2">
@@ -610,13 +619,10 @@ export function QueuePage() {
                     </div>
                     <div className="flag-detail-block">
                       <p className="kz-band-label"><span /> Model suggestion</p>
-                      <SuggestionCell suggestion={suggestions[f.id]} loading={suggestionsLoading} />
-                      <p className="mt-2 text-xs text-[#656d66]">
-                        Why this suggestion: the model compares the report text, its reason, the content type and the
-                        reporter's history against the patterns it learned from simulated moderation data, then suggests
-                        the action with the highest confidence. It recommends — the moderator decides. If the service is
-                        unavailable the fail-safe text appears and every decision still works.
-                      </p>
+                      <SuggestionCell suggestion={sug} loading={suggestionsLoading} />
+                      {sug?.available && sug.story ? (
+                        <p className="mt-2 text-[13px] leading-6 text-[#3c4a42]">{sug.story}</p>
+                      ) : null}
                     </div>
                     <div className="flag-detail-block">
                       <p className="kz-band-label"><span /> Decisions</p>

@@ -13,6 +13,8 @@ export type Suggestion = {
   severity: Severity
   action: 'approve' | 'reject' | 'escalate'
   confidence: number
+  /** Narrative explanation composed from the prediction input (D-135). */
+  story?: string
 }
 
 export type SuggestionUnavailable = { available: false; reason: string }

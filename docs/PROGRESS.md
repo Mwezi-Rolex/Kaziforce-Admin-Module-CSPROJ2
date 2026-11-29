@@ -547,3 +547,9 @@ Not started (only if the user asks).
 **Done:** renamed the dropdown's Change button to Confirm and restored the two-step confirmation dialog on the dropdown path (D-134); the direct-apply shortcut was removed. Verified live end-to-end: dropdown → Reject → Confirm → step 1 → Continue → finalize → audit toast. Frontend 16/16, typecheck + build clean.
 **Next:** none.
 **Blockers:** none.
+
+---
+## Suggestion story in the expanded queue card (2026-11-30)
+**Done:** suggestions payload now carries a per-flag narrative story composed server-side from the prediction inputs; the expanded card renders it in place of the generic method paragraph, and the suggest-only disclaimer is removed from the UI (D-135). Server 133/133, frontend 16/16, story verified live.
+**Next:** none.
+**Blockers:** none.

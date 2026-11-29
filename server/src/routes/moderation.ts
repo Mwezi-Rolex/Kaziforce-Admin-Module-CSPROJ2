@@ -145,6 +145,43 @@ moderationRouter.get('/flags/:id/suggestion', async (req: AuthedRequest, res, ne
 
 const suggestionsSchema = z.object({ flagIds: z.array(uuidParamSchema('Flag ID')).min(1).max(100) })
 
+// Narrative explanation (D-135): the story restates the model's actual inputs —
+// reason, category, content type, reporter history, prior flags on the owner —
+// as short sentences and ends in the suggestion. Nothing is invented: every
+// clause comes from the prediction input or the model's own output.
+const REASON_LABELS: Record<string, string> = {
+  off_platform_payment: 'off-platform payment',
+  abusive_language: 'abusive language',
+  spam_or_promotion: 'spam or promotion',
+  credential_misrepresentation: 'credential misrepresentation',
+  ip_infringement: 'intellectual-property misuse',
+  other: 'policy',
+}
+
+function describeSuggestion(
+  input: PredictInput,
+  prediction: Extract<SuggestionResult, { available: true }>,
+): string {
+  const category = REASON_LABELS[input.reason_category] ?? 'policy'
+  const reporterPart =
+    input.reporter_history === 0
+      ? 'a first-time reporter'
+      : `a reporter who has filed ${input.reporter_history} flag${input.reporter_history === 1 ? '' : 's'} before`
+  const ownerPart =
+    input.prior_flags_account === 0
+      ? 'the content owner has no earlier flags on this account'
+      : `the content owner has ${input.prior_flags_account} earlier flag${input.prior_flags_account === 1 ? '' : 's'} on this account`
+  const linkClause = /https?:\/\/|www\./i.test(input.report_text) ? ' It links outside the platform.' : ''
+  const ageClause = input.account_age_days < 14 ? ' The account behind the content is new.' : ''
+  const confidence = Math.round(prediction.confidence * 100)
+  return (
+    `A ${category} report on a ${input.content_type.toLowerCase()}, filed by ${reporterPart}; ${ownerPart}.` +
+    `${linkClause}${ageClause} ` +
+    `Reading those signals against the patterns it learned from simulated moderation history, the model scores ` +
+    `this ${prediction.severity} severity and suggests ${prediction.action} (${confidence}% confidence).`
+  )
+}
+
 // Batch suggestions for the queue view. Each flag resolves independently and
 // fails safe, so one model failure never blocks the moderation workflow.
 moderationRouter.post('/suggestions', async (req: AuthedRequest, res, next) => {
@@ -155,7 +192,11 @@ moderationRouter.post('/suggestions', async (req: AuthedRequest, res, next) => {
       parsed.data.flagIds.map(async (id) => {
         const input = await buildPredictionInput(id)
         if (!input) return [id, { available: false, reason: 'flag not found' } satisfies SuggestionResult] as const
-        return [id, await modelClient.predict(input)] as const
+        const prediction = await modelClient.predict(input)
+        const result = prediction.available
+          ? { ...prediction, story: describeSuggestion(input, prediction) }
+          : prediction
+        return [id, result] as const
       }),
     )
     res.json({
