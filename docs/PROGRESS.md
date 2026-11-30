@@ -583,3 +583,9 @@ Not started (only if the user asks).
 **Done:** full deploy to the Azure site — new bundles uploaded (hashes verified), installer exit 0 with migration 010_user_profiles applied, exposed operator passwords rotated (D-119 closed), production seed re-run (gmail accounts, avatars, 45 flags, renamed settings), services restarted, smoke test 13/0 on HTTPS. Every change from D-122 to D-136 is now live. Logged as D-137.
 **Next:** the student stores a copy of /root/kaziforce-operator-passwords.txt outside the VM and rehearses with the new credentials; documentation screenshots can now be recaptured against the refreshed site.
 **Blockers:** none.
+
+---
+## References corrected through Zotero (2026-11-30)
+**Done:** applied the substitution mapping as live Zotero fields — 10 in-text citations re-pointed to verified library entries, bibliography rebuilt as a ZOTERO_BIBL field with Altman removed and four verified entries added, Dennis year corrected, note reduced to five outstanding citations (D-138). Postcheck 0 errors, fields balanced.
+**Next:** student refreshes fields in Word with Zotero (this drops the two now-uncited entries), then confirms or removes the five remaining [reference needed] citations.
+**Blockers:** none.

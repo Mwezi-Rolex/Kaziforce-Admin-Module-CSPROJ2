@@ -7,6 +7,8 @@ listed in Section B as `[reference needed]` so the gap is visible rather than
 papered over.
 
 Style: APA 7th edition, alphabetical by author, as required by the writing guide.
+The Word file carries these as live Zotero fields (D-138); this markdown is the
+human-readable mirror.
 
 ## A. Sources with full entries in the project documents
 
@@ -110,18 +112,12 @@ match the new author and year.
 
 ## C. Still `[reference needed]`
 
-The following older citations have no verified full entry; verified candidates
-are recorded in `docs/draft/reference-candidates.md`, but the student has not yet
-confirmed them:
+Five citations have no verified source yet. The entries for Jones et al. (2015)
+and Shobhit (2025) are now supplied by the owner's Zotero import and appear in
+the list; the rest remain outstanding:
 
-(Roth/Sankar/Oladimeji/Meiryani were substituted above.)
-
-- Shelly et al. (2012), Kothari (2004), Creswell and Plano (2011), Bhatia (2018),
-  Amasyali and El-Gohary (2017), Radford et al. (2021), Mikolov et al. (2013),
-  Breiman (2001), Liu et al. (2008), Despa (2014), Alnaghaimshi et al. (2020),
-  Brown (2010), Chandramouli and Sandhu (1998), Faden (1999), Jones et al. (2015),
-  Provos and Mazières (1999), PostgreSQL Global Development Group (n.d.),
-  Shobhit (2025).
+- Kothari (2004), Bhatia (2018), Amasyali and El-Gohary (2017), Shelly et al.
+  (2012), Creswell and Plano Clark (2011).
 
 The writing guide prohibits undated and unverifiable sources. Confirm the
 candidates in `reference-candidates.md` or remove the in-text citation before
