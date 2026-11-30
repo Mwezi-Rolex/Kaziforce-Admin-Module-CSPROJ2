@@ -595,3 +595,9 @@ Not started (only if the user asks).
 **Done:** verified the D-138 note against the body — all five named citations were absent from the text. Added the two genuinely missing works (PostgreSQL docs; Provos and Mazières 1999) as Zotero fields and list entries, and replaced the note (D-139).
 **Next:** student refreshes fields in Word with Zotero.
 **Blockers:** none.
+
+---
+## All citations field-coded; bibliography restored to the cited set (2026-11-30)
+**Done:** the Zotero refresh dropped every plain-text citation from the list. Converted all 44 in-text citations to Zotero fields with real numeric ids, rebuilt the bibliography (22 cited works, APA, alphabetical), fixed punctuation and two missing proceedings titles (D-140). Postcheck 0 errors, fields balanced.
+**Next:** student refreshes Zotero again — the list should now be stable — and saves.
+**Blockers:** none.
