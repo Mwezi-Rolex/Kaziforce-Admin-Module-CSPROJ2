@@ -601,3 +601,9 @@ Not started (only if the user asks).
 **Done:** the Zotero refresh dropped every plain-text citation from the list. Converted all 44 in-text citations to Zotero fields with real numeric ids, rebuilt the bibliography (22 cited works, APA, alphabetical), fixed punctuation and two missing proceedings titles (D-140). Postcheck 0 errors, fields balanced.
 **Next:** student refreshes Zotero again — the list should now be stable — and saves.
 **Blockers:** none.
+
+---
+## Chapter 5 screenshots refreshed (2026-11-30)
+**Done:** re-captured the ten interface figures with the project script and swapped them into v4 (heights recomputed, two cropped), rewrote Figure 5.3's caption and five prose passages describing the old interface, corrected the capture note (D-141). Postcheck 0 errors, all 32 images correct ratio.
+**Next:** student reviews the figure pages in Word and refreshes fields; screenshots can be re-taken against the deployed origin if the panel prefers it.
+**Blockers:** none.
