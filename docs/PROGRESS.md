@@ -607,3 +607,9 @@ Not started (only if the user asks).
 **Done:** re-captured the ten interface figures with the project script and swapped them into v4 (heights recomputed, two cropped), rewrote Figure 5.3's caption and five prose passages describing the old interface, corrected the capture note (D-141). Postcheck 0 errors, all 32 images correct ratio.
 **Next:** student reviews the figure pages in Word and refreshes fields; screenshots can be re-taken against the deployed origin if the panel prefers it.
 **Blockers:** none.
+
+---
+## Dashboard figure re-captured with data (2026-11-30)
+**Done:** the dashboard shot caught the skeleton state. Added a readiness wait to the capture script, re-captured (KPIs and 14 trend bars confirmed in the DOM), re-embedded Figure 5.9 with a recomputed height (D-142).
+**Next:** swap the staged file in once Word releases it.
+**Blockers:** Word had v4 open, so the change sits in `docs/draft/fix4.docx` (validated, 0 errors) until it can be moved over.

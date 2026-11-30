@@ -97,6 +97,11 @@ await shot('10-not-found.png', '/documentation-not-a-page', 'Public', 'Unknown r
 // Viewer
 p = await newPage()
 await login(p, 'viewer')
+await p.goto(`${BASE}/console/dashboard`, { waitUntil: 'networkidle0' })
+// Wait for the analytics to replace their skeletons, otherwise the figure shows
+// an empty dashboard (D-142).
+await p.waitForFunction(() => !document.querySelector('.kz-skeleton'), { timeout: 15000 })
+await sleep(600)
 await shot('03-dashboard-viewer.png', '/console/dashboard', 'Viewer', 'Viewer dashboard with live analytics cards and 14-day trend (D-098).', p)
 await nav(p, 'Audit Explorer')
 await shot('07-audit-viewer-no-export.png', '/console/audit', 'Viewer', 'Audit Explorer as Viewer; export control must be absent from the DOM.', p)
