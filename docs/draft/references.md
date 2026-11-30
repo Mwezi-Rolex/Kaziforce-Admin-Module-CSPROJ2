@@ -110,14 +110,13 @@ match the new author and year.
 | (Oladimeji, 2007) | (Oladimeji et al., 2007) | Oladimeji, P., Roggenbach, M., & Schlingloff, H. (2007). *Levels of testing*. Advanced Topics in Computer Science, University of Wales Swansea. |
 | (Meiryani, 2019) | (Alsaqqa et al., 2020) | Alsaqqa, S., Sawalha, S., & Abdel-Nabi, H. (2020). Agile software development: Methodologies and trends. *International Journal of Interactive Mobile Technologies, 14*(11), 246–270. https://doi.org/10.3991/ijim.v14i11.13269 |
 
-## C. Still `[reference needed]`
+## C. Status
 
-Five citations have no verified source yet. The entries for Jones et al. (2015)
-and Shobhit (2025) are now supplied by the owner's Zotero import and appear in
-the list; the rest remain outstanding:
-
-- Kothari (2004), Bhatia (2018), Amasyali and El-Gohary (2017), Shelly et al.
-  (2012), Creswell and Plano Clark (2011).
+Every citation in the text has a verified full entry in the list. The five names
+that used to sit here (Kothari, Bhatia, Amasyali and El-Gohary, Shelly et al.,
+Creswell and Plano Clark) were checked on 30 November and no longer appear in
+the narrative; PostgreSQL Global Development Group (n.d.) and Provos and
+Mazières (1999) were cited but unlisted, so both were added (D-139).
 
 The writing guide prohibits undated and unverifiable sources. Confirm the
 candidates in `reference-candidates.md` or remove the in-text citation before

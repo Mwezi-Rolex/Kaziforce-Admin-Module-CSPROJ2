@@ -589,3 +589,9 @@ Not started (only if the user asks).
 **Done:** applied the substitution mapping as live Zotero fields — 10 in-text citations re-pointed to verified library entries, bibliography rebuilt as a ZOTERO_BIBL field with Altman removed and four verified entries added, Dennis year corrected, note reduced to five outstanding citations (D-138). Postcheck 0 errors, fields balanced.
 **Next:** student refreshes fields in Word with Zotero (this drops the two now-uncited entries), then confirms or removes the five remaining [reference needed] citations.
 **Blockers:** none.
+
+---
+## Citation sweep: two missing entries added, note corrected (2026-11-30)
+**Done:** verified the D-138 note against the body — all five named citations were absent from the text. Added the two genuinely missing works (PostgreSQL docs; Provos and Mazières 1999) as Zotero fields and list entries, and replaced the note (D-139).
+**Next:** student refreshes fields in Word with Zotero.
+**Blockers:** none.
