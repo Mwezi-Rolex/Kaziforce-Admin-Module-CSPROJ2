@@ -613,3 +613,9 @@ Not started (only if the user asks).
 **Done:** the dashboard shot caught the skeleton state. Added a readiness wait to the capture script, re-captured (KPIs and 14 trend bars confirmed in the DOM), re-embedded Figure 5.9 with a recomputed height (D-142).
 **Next:** swap the staged file in once Word releases it.
 **Blockers:** Word had v4 open, so the change sits in `docs/draft/fix4.docx` (validated, 0 errors) until it can be moved over.
+
+---
+## Final report v2 edits (2026-12-01)
+**Done:** applied the owner's Chapter 5 directive to the current Word report without rebuilding it: Colab added to Tables 3.1 and 5.2, model results and Figures 5.11–5.18 moved into new 5.4.7/5.4.8, List of Figures renumbered for the split ROC and precision–recall figures, standalone Limitations heading removed and its prose folded into 5.5, and the GitHub repository link added with prose in 3.6.1 and 5.6. Saved as `SamuelMwesigwa_167999_Prof.DOwuor_v2.docx` (D-143); validator passed, Zotero fields balanced.
+**Next:** student opens v2 in Word, refreshes Zotero fields, updates the TOC/figure lists with F9, and regenerates the PDF; then submits the approved version.
+**Blockers:** PDF regeneration needs Word or LibreOffice on the student's machine; no cloud or credential action was taken.
