@@ -4,7 +4,7 @@ import type { Pool } from 'pg'
 import { createRequire } from 'module'
 import { createPool, hasDb as envHasDb } from './helpers/db'
 
-const require2 = createRequire(import.meta.url)
+const require2 = createRequire(__filename)
 
 // Skips cleanly when the database has not been bootstrapped yet (CI/dev without
 // server/.env). Runs once `npm run bootstrap && npm run migrate && npm run seed` completed.

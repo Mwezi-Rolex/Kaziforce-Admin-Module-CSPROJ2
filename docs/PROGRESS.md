@@ -631,3 +631,9 @@ Not started (only if the user asks).
 **Done:** frontend typecheck passed; Vitest passed **16/16**; Vite build succeeded; server typecheck passed; the disposable `kaziforce_test` schema reset and seeded successfully; model pytest passed **7/7 in 5.68 seconds**; scoped `git diff --check` reported no whitespace errors. The server Jest run did not complete: it stalled at `tests/lockout.test.ts` without a Jest result or exit code, so no server test pass is claimed.
 **Next:** owner reviews and stages only the scoped release-preparation files, then pushes canonical `main`, verifies the Actions run, and optionally tags the published commit.
 **Blockers:** the local server Jest hang needs a separate debugging pass if a complete local API test result is required; GitHub publication, Actions evidence and deployment-to-commit mapping remain owner actions.
+
+## API checks CI correction (2026-12-02)
+
+**Done:** replaced `import.meta.url` with `__filename` in `server/tests/api.test.ts` so Jest's CommonJS transform can compile the test; server typecheck passed and Jest passed 3 suites (21 tests), with database-backed suites skipped because no local database is configured.
+**Next:** rerun the database-backed API checks in CI.
+**Blockers:** no local database is configured, so the API integration suites were not exercised here.
