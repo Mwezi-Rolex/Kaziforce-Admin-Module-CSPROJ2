@@ -203,8 +203,9 @@ PR, tag, repository-setting change or GitHub Actions run was performed by the
 agent.
 
 Evidence in this working copy shows `mwezi/main` at `310f0ff` and local `main`
-at `bec374c`; `mwezi/main` is an ancestor of local `main`, and local `main` and
-`feat/visual-upgrade` point to the same commit. The working tree also contains
+at `0b3e0a2`; `mwezi/main` is an ancestor of local `main`. Local `main` now
+contains the feature tip `bec374c` plus the scoped release-preparation commit;
+`feat/visual-upgrade` remains at `bec374c`. The working tree also contains
 unrelated report and deliverable changes, so only explicitly scoped files may
 be staged. The owner still must push the prepared state, verify the workflow,
 and create a tag if desired.

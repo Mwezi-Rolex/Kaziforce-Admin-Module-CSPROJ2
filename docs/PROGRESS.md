@@ -622,7 +622,7 @@ Not started (only if the user asks).
 
 ## Release-preparation correction (2026-12-01)
 
-**Done:** created the corrected report copy `docs/draft/SamuelMwesigwa_167999_Prof.DOwuor_v2_corrected.docx` without overwriting the source; added the canonical Mwezi clone/setup instructions to `README.md`; removed hard-coded demo passwords from the README; added `.github/workflows/ci.yml`; appended dated canonical-repository evidence to `docs/GITHUB_HANDOVER.md`; validated the corrected DOCX with the skill validator (`All validations PASSED!`). Local `main` already descends from fetched `mwezi/main` (`310f0ff`) and `feat/visual-upgrade` points to the same local tip (`bec374c`), so no merge or history rewrite was needed.
+**Done:** created the corrected report copy `docs/draft/SamuelMwesigwa_167999_Prof.DOwuor_v2_corrected.docx` without overwriting the source; added the canonical Mwezi clone/setup instructions to `README.md`; removed hard-coded demo passwords from the README; added `.github/workflows/ci.yml`; appended dated canonical-repository evidence to `docs/GITHUB_HANDOVER.md`; validated the corrected DOCX with the skill validator (`All validations PASSED!`). Local `main` already descends from fetched `mwezi/main` (`310f0ff`); the feature tip remains `bec374c` and the scoped release-preparation commit is now local `main` at `0b3e0a2`, so no merge or history rewrite was needed.
 **Next:** run the workflow-equivalent local checks, inspect the scoped diff and status, and commit only the release-preparation files.
 **Blockers:** GitHub publication, pull request/review evidence, Actions execution, tag creation and exact deployment-to-commit mapping remain owner actions; unrelated report and deliverable changes remain unstaged.
 
