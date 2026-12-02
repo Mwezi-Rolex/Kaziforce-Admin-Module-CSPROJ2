@@ -619,3 +619,15 @@ Not started (only if the user asks).
 **Done:** applied the owner's Chapter 5 directive to the current Word report without rebuilding it: Colab added to Tables 3.1 and 5.2, model results and Figures 5.11–5.18 moved into new 5.4.7/5.4.8, List of Figures renumbered for the split ROC and precision–recall figures, standalone Limitations heading removed and its prose folded into 5.5, and the GitHub repository link added with prose in 3.6.1 and 5.6. Saved as `SamuelMwesigwa_167999_Prof.DOwuor_v2.docx` (D-143); validator passed, Zotero fields balanced.
 **Next:** student opens v2 in Word, refreshes Zotero fields, updates the TOC/figure lists with F9, and regenerates the PDF; then submits the approved version.
 **Blockers:** PDF regeneration needs Word or LibreOffice on the student's machine; no cloud or credential action was taken.
+
+## Release-preparation correction (2026-12-01)
+
+**Done:** created the corrected report copy `docs/draft/SamuelMwesigwa_167999_Prof.DOwuor_v2_corrected.docx` without overwriting the source; added the canonical Mwezi clone/setup instructions to `README.md`; removed hard-coded demo passwords from the README; added `.github/workflows/ci.yml`; appended dated canonical-repository evidence to `docs/GITHUB_HANDOVER.md`; validated the corrected DOCX with the skill validator (`All validations PASSED!`). Local `main` already descends from fetched `mwezi/main` (`310f0ff`) and `feat/visual-upgrade` points to the same local tip (`bec374c`), so no merge or history rewrite was needed.
+**Next:** run the workflow-equivalent local checks, inspect the scoped diff and status, and commit only the release-preparation files.
+**Blockers:** GitHub publication, pull request/review evidence, Actions execution, tag creation and exact deployment-to-commit mapping remain owner actions; unrelated report and deliverable changes remain unstaged.
+
+## Release-preparation verification (2026-12-01)
+
+**Done:** frontend typecheck passed; Vitest passed **16/16**; Vite build succeeded; server typecheck passed; the disposable `kaziforce_test` schema reset and seeded successfully; model pytest passed **7/7 in 5.68 seconds**; scoped `git diff --check` reported no whitespace errors. The server Jest run did not complete: it stalled at `tests/lockout.test.ts` without a Jest result or exit code, so no server test pass is claimed.
+**Next:** owner reviews and stages only the scoped release-preparation files, then pushes canonical `main`, verifies the Actions run, and optionally tags the published commit.
+**Blockers:** the local server Jest hang needs a separate debugging pass if a complete local API test result is required; GitHub publication, Actions evidence and deployment-to-commit mapping remain owner actions.

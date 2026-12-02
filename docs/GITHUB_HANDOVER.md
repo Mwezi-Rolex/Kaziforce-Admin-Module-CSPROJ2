@@ -193,3 +193,18 @@ branch `restyle/figma-make` (10 commits from base `2676015`) and
 3. Decide option A or B for `mwezi`; record it in `docs/DECISIONS.md`.
 4. Re-read `docs/HANDOVER.md` §5 before the redeploy — the pushed code is the
    redeploy source.
+
+## 9. Canonical repository correction — 1 December 2026
+
+Sections 1–8 preserve the earlier handover state. The owner subsequently
+selected `https://github.com/Mwezi-Rolex/Kaziforce-Admin-Module-CSPROJ2` as the
+canonical repository and requested publication to its `main` branch. No push,
+PR, tag, repository-setting change or GitHub Actions run was performed by the
+agent.
+
+Evidence in this working copy shows `mwezi/main` at `310f0ff` and local `main`
+at `bec374c`; `mwezi/main` is an ancestor of local `main`, and local `main` and
+`feat/visual-upgrade` point to the same commit. The working tree also contains
+unrelated report and deliverable changes, so only explicitly scoped files may
+be staged. The owner still must push the prepared state, verify the workflow,
+and create a tag if desired.

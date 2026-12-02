@@ -23,12 +23,36 @@ wrapped in a minimal public site (landing, login, 404).
 
 ---
 
-## 1. Prerequisites
+## 1. Fresh clone and dependency installation
+
+The canonical repository is:
+
+```text
+https://github.com/Mwezi-Rolex/Kaziforce-Admin-Module-CSPROJ2.git
+```
+
+From a clean checkout, install the root and API dependencies separately because
+both directories have their own lockfile:
+
+```bash
+git clone https://github.com/Mwezi-Rolex/Kaziforce-Admin-Module-CSPROJ2.git
+cd Kaziforce-Admin-Module-CSPROJ2
+pnpm install --frozen-lockfile
+cd server
+pnpm install --frozen-lockfile
+cd ..
+```
+
+The repository is currently prepared for the owner to publish to its canonical
+`main` branch. A successful GitHub Actions run is not claimed until the owner
+pushes the branch and Actions executes `.github/workflows/ci.yml`.
+
+## 2. Prerequisites
 
 | Tool | Version used | Notes |
 |---|---|---|
-| Node.js | 20.x LTS (tested on 20.15) | API and frontend. Vite 8 prints a warning below 20.19; it still runs. |
-| pnpm | 10.x (`npx pnpm@10` works) | The repo has `pnpm-lock.yaml`. npm also works. |
+| Node.js | 22.23.5 (Node 22) | API and frontend. Vite 8 uses the Node 22 toolchain recorded in `.mise.toml`. |
+| pnpm | 10.34.3 | The root and `server/` each have a `pnpm-lock.yaml`; use `--frozen-lockfile` for reproducible installs. |
 | PostgreSQL | 16+ (tested on 18) | Local server on port 5432 |
 | Python | 3.12 | Model service only |
 | `psql` | matching the server | Needed for the role setup and the smoke test |
@@ -46,7 +70,7 @@ treat the values as secrets.
 
 ---
 
-## 2. Database setup — **two roles, deliberately different**
+## 3. Database setup — **two roles, deliberately different**
 
 The ledger's immutability depends on the application role **not** being able to
 modify `audit_log`. Two roles are therefore required:
@@ -100,7 +124,7 @@ If `upd` or `del` is `t`, the immutability guarantee is broken — re-run
 
 ---
 
-## 3. Environment variables
+## 4. Environment variables
 
 Copy `server/.env.example` to `server/.env` (or let `npm run bootstrap` write it).
 
@@ -139,7 +163,7 @@ cd server && npm run demo:reset
 
 ---
 
-## 4. Running it
+## 5. Running it
 
 ### One command (recommended)
 
@@ -178,16 +202,17 @@ python -m venv .venv
 .venv/Scripts/python -m uvicorn service:app --host 127.0.0.1 --port 8000
 ```
 
-Open `http://localhost:8443`. Sign in with a seeded operator (printed by
-`npm run seed`):
+Sign in with a seeded development operator. The seed command prints the
+current development credentials; do not copy those credentials into a commit,
+issue, or deployment. The production seed refuses demo passwords.
 
-| Role | Email | Password |
-|---|---|---|
-| Viewer | `viewer.pamoja@gmail.com` | `ViewerDemo!2026` |
-| Moderator | `moderator.pamoja@gmail.com` | `ModeratorDemo!2026` |
-| Super Admin | `superadmin.pamoja@gmail.com` | `SuperDemo!2026` |
-| Moderator (2nd) | `moderator2.pamoja@gmail.com` | `ModeratorDemo!2026` |
-| Viewer (2nd) | `viewer2.pamoja@gmail.com` | `ViewerDemo!2026` |
+| Role | Email |
+|---|---|
+| Viewer | `viewer.pamoja@gmail.com` |
+| Moderator | `moderator.pamoja@gmail.com` |
+| Super Admin | `superadmin.pamoja@gmail.com` |
+| Moderator (2nd) | `moderator2.pamoja@gmail.com` |
+| Viewer (2nd) | `viewer2.pamoja@gmail.com` |
 
 Every seeded account carries a profile picture (Pexels portraits, credited in
 `public/images/CREDITS.md`); accounts without a picture fall back to initials.
@@ -198,7 +223,7 @@ tested.
 
 ---
 
-## 5. Testing
+## 6. Testing
 
 ```bash
 # Frontend (Vitest + React Testing Library)
@@ -231,7 +256,7 @@ Coverage is **not measured** unless you run it yourself with
 
 ---
 
-## 6. Retraining and using the model
+## 7. Retraining and using the model
 
 Everything under `ml/` is deterministic given the seed in `ml/generate_data.py`:
 
@@ -268,19 +293,19 @@ Rebuild everything with the four commands above.
 
 ---
 
-## 7. Deployment
+## 8. Deployment
 
 See `docs/DEPLOY.md` — numbered steps for a fresh Ubuntu VPS with Nginx, HTTPS
 via certbot (and what to do without a domain), a rollback procedure, and an
 explicit list of what remains unverified because it cannot be tested without a
 provisioned server.
 
-## 8. Verifying the UI by hand
+## 9. Verifying the UI by hand
 
 `docs/BROWSER_CHECKLIST.md` has step-by-step checks for Chrome, Firefox and Edge
 with a Result column to fill in.
 
-## 9. Project state
+## 10. Project state
 
 - `docs/PROGRESS.md` — what is done, next, blocked
 - `docs/DECISIONS.md` — every decision and deviation, with reasons
